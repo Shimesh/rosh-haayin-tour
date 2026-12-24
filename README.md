@@ -7,3 +7,5 @@
 - `download/`: אנדרואיד (apk) ווינדוס (exe)
 
 נתוני המפה: © OpenStreetMap contributors (ODbL). גובה: NASA SRTM. שאר הרישיונות: `app/licenses.txt`.
+
+גובה הבניינים: GlobalBuildingAtlas, האוניברסיטה הטכנית של מינכן, CC BY-NC 4.0 (לא מסחרי). מבנים נוספים: Microsoft Building Footprints, ODbL.
