@@ -1,0 +1,9 @@
+# סיור בראש העין
+
+סיור תלת-ממדי בכל ראש העין: https://shimesh.github.io/rosh-haayin-tour/
+
+- `index.html`: עמוד ההתקנה
+- `app/`: הסיור עצמו, עובד גם בלי אינטרנט אחרי טעינה ראשונה
+- `download/`: אנדרואיד (apk) ווינדוס (exe)
+
+נתוני המפה: © OpenStreetMap contributors (ODbL). גובה: NASA SRTM. שאר הרישיונות: `app/licenses.txt`.

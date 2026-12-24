@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>סיור בראש העין</title><meta name="description" content="כל ראש העין בתלת-ממד: טסים מעל העיר והולכים ברחובות.">
+<meta property="og:title" content="סיור בראש העין"><meta property="og:description" content="כל ראש העין בתלת-ממד: טסים מעל העיר והולכים ברחובות."><meta property="og:type" content="website"><meta property="og:url" content="https://shimesh.github.io/rosh-haayin-tour/"><meta property="og:image" content="https://shimesh.github.io/rosh-haayin-tour/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#12489c"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="ראש העין">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/180.png"><link rel="icon" href="icons/192.png">
+<style>@font-face{font-family:Rubik;font-weight:400;src:url(app/a/rubik-hebrew-400-normal.woff2);unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+FB1D-FB4F}@font-face{font-family:Rubik;font-weight:400;src:url(app/a/rubik-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+2000-200B,U+2011-206F,U+00D7}@font-face{font-family:Rubik;font-weight:500;src:url(app/a/rubik-hebrew-500-normal.woff2);unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+FB1D-FB4F}@font-face{font-family:Rubik;font-weight:500;src:url(app/a/rubik-latin-500-normal.woff2);unicode-range:U+0000-00FF,U+2000-200B,U+2011-206F,U+00D7}@font-face{font-family:Rubik;font-weight:700;src:url(app/a/rubik-hebrew-700-normal.woff2);unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+FB1D-FB4F}@font-face{font-family:Rubik;font-weight:700;src:url(app/a/rubik-latin-700-normal.woff2);unicode-range:U+0000-00FF,U+2000-200B,U+2011-206F,U+00D7}
+*{box-sizing:border-box}body{margin:0;min-height:100svh;background:#fffdf8;color:#14202e;font:17px/1.5 Rubik,Arial,sans-serif;display:grid;grid-template-rows:minmax(34svh,1fr) auto}
+#pic{background:#6d7350 url(hero.webp) 50% 60%/cover}main{width:min(560px,100%);margin:0 auto;padding:26px 24px calc(28px + env(safe-area-inset-bottom,0px))}
+h1{font-size:clamp(36px,9vw,54px);line-height:1.05;margin:0 0 8px;font-weight:700}p{margin:0 0 20px}a{color:#12489c}
+.b{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border:0;border-radius:12px;font:500 19px Rubik,Arial,sans-serif;text-decoration:none;cursor:pointer;margin-bottom:10px;background:#ece8de;color:#14202e;text-align:center}.b.m{background:#c4532d;color:#fff}
+:focus-visible{outline:3px solid #ffb300;outline-offset:2px}#tip{background:#eef2f8;border-radius:12px;padding:12px 16px;margin:0 0 14px;font-size:16px}#tip ol{margin:0;padding-inline-start:20px}
+#all{font-size:15px;margin:14px 0 6px}small{font-size:13px;color:#5b6675}[hidden]{display:none!important}
+@media(min-width:900px){body{grid-template:1fr/1fr minmax(480px,40%)}#pic{grid-column:1;grid-row:1;min-height:100svh}main{grid-column:2;grid-row:1;align-self:center;padding:48px}}
+</style></head><body>
+<div id="pic" role="img" aria-label="מבט מלמעלה על שכונות ראש העין בתלת-ממד"></div>
+<main><h1>סיור בראש העין</h1><p>כל העיר בתלת-ממד: 348 רחובות, מהאוויר ומהמדרכה.</p>
+<a class="b m" id="get" href="app/">להתחיל סיור</a><div id="tip" hidden></div><a class="b" id="web" href="app/" hidden>לפתוח בלי להתקין</a>
+<p id="all">גרסאות נוספות: <a href="download/rosh-haayin-tour.apk" download>אנדרואיד</a>, <a href="download/rosh-haayin-tour.exe" download>ווינדוס</a>, <a href="#iphone" id="ip">אייפון</a></p>
+<small>מפה: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. החזיתות, הצמחייה והתנועה הן הדמיה. <a href="app/licenses.txt">רישיונות</a></small></main>
+<script>
+(()=>{const $=i=>document.getElementById(i),ua=navigator.userAgent,get=$('get'),tip=$('tip'),web=$('web');
+const T={ios:'<ol><li>פותחים את העמוד הזה ב-Safari</li><li>לוחצים על כפתור השיתוף</li><li>בוחרים "הוספה למסך הבית"</li></ol>',and:'אחרי ההורדה פותחים את הקובץ ומאשרים התקנה ממקור לא ידוע. ייתכן ש-Google תציג אזהרה, כי האפליקציה לא מגיעה מהחנות.',win:'אחרי ההורדה לוחצים פעמיים על הקובץ. אם ווינדוס מזהיר: "מידע נוסף" ואז "הפעל בכל זאת".'};
+const show=k=>{tip.innerHTML=T[k];tip.hidden=false};
+const ios=/iP(hone|ad|od)/.test(ua)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
+if(ios){get.textContent='להתקין באייפון';get.href='#iphone';get.onclick=e=>{e.preventDefault();show('ios')};web.hidden=false}
+else if(/Android/.test(ua)){get.textContent='להוריד לאנדרואיד';get.href='download/rosh-haayin-tour.apk';get.download='';get.addEventListener('click',()=>show('and'));web.hidden=false}
+else if(/Windows/.test(ua)){get.textContent='להוריד לווינדוס';get.href='download/rosh-haayin-tour.exe';get.download='';get.addEventListener('click',()=>show('win'));web.hidden=false}
+$('ip').onclick=e=>{e.preventDefault();show('ios');tip.scrollIntoView({block:'center'})};if(location.hash==='#iphone')show('ios')})();
+</script></body></html>

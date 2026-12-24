@@ -1,0 +1,39 @@
+{
+ "id": "./app/",
+ "name": "סיור בראש העין",
+ "short_name": "ראש העין",
+ "description": "סיור תלת-ממדי בכל ראש העין",
+ "lang": "he",
+ "dir": "rtl",
+ "start_url": "./app/",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0c1826",
+ "theme_color": "#0c1826",
+ "icons": [
+  {
+   "src": "icons/192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "icons/512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icons/512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
