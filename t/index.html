@@ -1,7 +1,31 @@
-<!DOCTYPE html><meta charset=utf-8><meta name=robots content=noindex><title>feeds</title><pre id=o>start</pre><script>
-const now=new Date(),iso=m=>new Date(now-m*6e4).toISOString();const U={
-adsblol:'https://api.adsb.lol/v2/point/32.09/34.96/40',adsbfi:'https://opendata.adsb.fi/api/v3/lat/32.09/lon/34.96/dist/40',airplaneslive:'https://api.airplanes.live/v2/point/32.09/34.96/40',opensky:'https://opensky-network.org/api/states/all?lamin=31.7&lomin=34.5&lamax=32.5&lomax=35.4',
-meteo:'https://api.open-meteo.com/v1/forecast?latitude=32.096&longitude=34.962&current=temperature_2m,precipitation,rain,cloud_cover,cloud_cover_low,wind_speed_10m,wind_direction_10m,weather_code,visibility,is_day&timezone=auto',
-rain:'https://api.rainviewer.com/public/weather-maps.json',
-bus:'https://open-bus-stride-api.hasadna.org.il/siri_vehicle_locations/list?limit=2000&lon__greater_or_equal=34.92&lon__lower_or_equal=35.0&lat__greater_or_equal=32.07&lat__lower_or_equal=32.12&recorded_at_time_from='+encodeURIComponent(iso(12))+'&recorded_at_time_to='+encodeURIComponent(iso(0))+'&order_by=recorded_at_time%20desc'};
-o.textContent='';for(const k in U)(async()=>{const t=Date.now();let s;try{const r=await fetch(U[k]);const x=await r.text();s=r.status+' len '+x.length+' '+(Date.now()-t)+'ms\n   '+x.slice(0,1500)}catch(e){s='FAIL '+e}o.textContent+='== '+k+' '+s+'\n'})()</script>
+<!DOCTYPE html><meta charset=utf-8><meta name=robots content=noindex><title>feeds</title><pre id=o style="white-space:pre-wrap;word-break:break-all"></pre><script>
+const A='https://open-bus-stride-api.hasadna.org.il/',BB='lon__greater_or_equal=34.932&lon__lower_or_equal=34.994&lat__greater_or_equal=32.0725&lat__lower_or_equal=32.118';
+const P=(o,...a)=>{document.getElementById('o').textContent+=a.join(' ')+'\n'};const log=(...a)=>P(0,...a);
+const j=async(u,n=3)=>{for(;;)try{const r=await fetch(A+u);if(!r.ok)throw r.status;return await r.json()}catch(e){if(!n--)throw e;await new Promise(r=>setTimeout(r,3000))}};
+const KX=94304,KY=110900,XY=(lon,lat)=>[Math.round((lon-34.9621599)*KX),Math.round((lat-32.0961997)*KY)];
+(async()=>{try{
+ const day=new URLSearchParams(location.search).get('d')||'2026-12-22',mode=new URLSearchParams(location.search).get('m')||'probe',T0=Date.parse(day+'T02:00:00Z');
+ if(mode==='probe'){
+  const t=x=>encodeURIComponent(new Date(x).toISOString());
+  log('count hour 05-06Z',JSON.stringify(await j('siri_vehicle_locations/list?get_count=true&'+BB+'&recorded_at_time_from='+t(T0+3*36e5)+'&recorded_at_time_to='+t(T0+4*36e5))));
+  const v=await j('siri_vehicle_locations/list?limit=400&'+BB+'&recorded_at_time_from='+t(Date.now()-6*6e4)+'&recorded_at_time_to='+t(Date.now())+'&order_by=recorded_at_time%20desc');
+  log('live',v.length,'vehicles',new Set(v.map(q=>q.siri_ride__vehicle_ref)).size,'newest',v[0]&&v[0].recorded_at_time,'now',new Date().toISOString());
+  const L=[...new Set(v.map(q=>q.siri_route__line_ref))];log('lines',L.join());
+  const r=await j('gtfs_routes/list?limit=50&date_from='+day+'&date_to='+day+'&line_refs='+L.slice(0,30).join());log('routes',r.length,JSON.stringify(r[0]));log(r.map(q=>q.line_ref+':'+q.route_short_name+':'+q.agency_name).join(' | '));
+  const s=await j('gtfs_stops/list?limit=3&date_from='+day+'&date_to='+day+'&city='+encodeURIComponent('ראש העין'));log('stops',s.length,JSON.stringify(s));
+  log('END');return}
+ const t=x=>encodeURIComponent(new Date(x).toISOString()),rides=new Map;let n=0;
+ for(let h=0;h<24*2;h++){const a=T0+h*18e5,b=a+18e5;for(let off=0;;off+=4000){const v=await j('siri_vehicle_locations/list?limit=4000&offset='+off+'&'+BB+'&recorded_at_time_from='+t(a)+'&recorded_at_time_to='+t(b-1)+'&order_by=id%20asc');n+=v.length;for(const q of v){if(q.siri_route__operator_ref===2)continue;const k=q.siri_ride__id;let R=rides.get(k);R||rides.set(k,R={l:q.siri_route__line_ref,p:[]});R.p.push([(Date.parse(q.recorded_at_time)-T0)/1000,...XY(q.lon,q.lat)])}if(v.length<4000)break}document.title='h'+h}
+ // one path for each line (from its best sampled ride), and for each ride when it enters and leaves it
+ const L=new Map;for(const R of rides.values()){R.p.sort((a,b)=>a[0]-b[0]);R.p=R.p.filter((q,i)=>!i||q[0]!==R.p[i-1][0]);if(R.p.length<3)continue;L.has(R.l)?L.get(R.l).push(R):L.set(R.l,[R])}
+ const lines=[...L.keys()],nm={};for(let i=0;i<lines.length;i+=40)for(const q of await j('gtfs_routes/list?limit=200&date_from='+day+'&date_to='+day+'&line_refs='+lines.slice(i,i+40).join()))nm[q.line_ref]=[q.route_short_name,q.agency_name,q.route_long_name];
+ const hist=Array(96).fill(0),veh=Array.from({length:96},()=>new Set);for(const [k,R] of rides)for(const q of R.p){const s=Math.floor(q[0]/900);if(s>=0&&s<96)veh[s].add(k)}
+ log('n',n,'rides',rides.size,'lines',lines.length);log('HIST',veh.map(s=>s.size).join());
+ const out=[];for(const l of lines){const Q=L.get(l),len=R=>{let s=0;for(let i=1;i<R.p.length;i++)s+=Math.hypot(R.p[i][1]-R.p[i-1][1],R.p[i][2]-R.p[i-1][2]);return s};
+  // all fixes of the line, ordered along the longest ride
+  const M=Q.reduce((a,b)=>len(b)>len(a)?b:a);if(len(M)<500)continue;const path=[];let last=null;for(const q of M.p){if(!last||Math.hypot(q[1]-last[1],q[2]-last[2])>25){path.push(q);last=q}}
+  const e0=path[0],e1=path[path.length-1],near=(R,e)=>R.p.reduce((a,b)=>Math.hypot(b[1]-e[1],b[2]-e[2])<Math.hypot(a[1]-e[1],a[2]-e[2])?b:a);
+  const T=Q.map(R=>[near(R,e0)[0],near(R,e1)[0]]).filter(q=>q[1]-q[0]>60).sort((a,b)=>a[0]-b[0]);if(!T.length)continue;
+  const a0=path[0][0],a1=e1[0]-a0;out.push([l,(nm[l]||['?'])[0],path.map(q=>q[1]+','+q[2]+','+Math.round((q[0]-a0)/a1*99)).join(' '),T.map(q=>Math.round(q[0]/60).toString(36)+'.'+Math.round((q[1]-q[0])/60).toString(36)).join(' ')])}
+ log('LINES',out.length);window.OUT=out.map(q=>q.join('|')).join('\n');log(OUT);log('NAMES',lines.map(l=>l+':'+(nm[l]||[]).join('/')).join(' ; '));log('END')
+}catch(e){log('ERR',e,e&&e.stack)}})()</script>
