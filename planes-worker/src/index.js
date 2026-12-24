@@ -1,52 +1,50 @@
-// Live aircraft around Rosh HaAyin for the 3D tour.
+// Live aircraft around Rosh HaAyin for the 3D tour, from adsb.lol (data: ODbL 1.0, contributors of adsb.lol).
 // Browsers may not read adsb.lol from another site (it sends no CORS permission), so this small Worker asks for them.
-// It serves one fixed area only, and one answer is shared by everybody for a few seconds, to be gentle on the volunteers' service.
-const readsb = d => (d.ac || d.aircraft || []).filter(a => a.lat && a.lon && typeof a.alt_baro === 'number').map(a => [
+// The key is a secret of the Worker, ADSBLOL_KEY. A free key gets about 1,000 requests a day, so one answer serves everybody for 25 seconds.
+const URL_ = 'https://api.adsb.lol/v2/point/32.096/34.962/25';
+const HEAD = { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': '*' };
+const FRESH = 25000, KEEP = 'https://planes.cache/last';
+let last = { at: 0, body: null }, rest = 0, why = '';
+
+const read = d => (d.ac || []).filter(a => a.lat && a.lon && typeof a.alt_baro === 'number').map(a => [
   a.hex, (a.flight || '').trim(), a.t || '', a.r || '', +a.lat.toFixed(5), +a.lon.toFixed(5),
   a.alt_geom ?? a.alt_baro, Math.round(a.gs || 0), Math.round(a.track ?? a.true_heading ?? 0), Math.round(a.baro_rate ?? a.geom_rate ?? 0),
-  Math.round((a.seen_pos || 0) * 1000), a.category || '',
+  Date.now() - Math.round((a.seen_pos || 0) * 1000), a.category || '',
 ]);
-// OpenSky: metres and metres per second
-const opensky = d => (d.states || []).filter(s => s[5] && s[6] && !s[8] && (s[13] ?? s[7]) != null).map(s => [
-  s[0], (s[1] || '').trim(), '', '', +s[6].toFixed(5), +s[5].toFixed(5), Math.round((s[13] ?? s[7]) / .3048), Math.round((s[9] || 0) / .5144),
-  Math.round(s[10] || 0), Math.round((s[11] || 0) / .00508), Math.max(0, Date.now() - (s[3] || d.time) * 1000), '',
-]);
-const SOURCES = [
-  ['adsb.lol', 'https://api.adsb.lol/v2/point/32.096/34.962/25', readsb],
-  ['adsb.fi', 'https://opendata.adsb.fi/api/v3/lat/32.096/lon/34.962/dist/25', readsb],
-  ['adsb.one', 'https://api.adsb.one/v2/point/32.096/34.962/25', readsb],
-  ['opensky', 'https://opensky-network.org/api/states/all?lamin=31.68&lomin=34.47&lamax=32.51&lomax=35.45', opensky],
-];
-const HEAD = { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': '*' };
-const FRESH = 5000;
-let last = { at: 0, body: null }, good = 0;
 
-async function load() {
-  const why = [];
-  for (let i = 0; i < SOURCES.length; i++) {
-    const n = (good + i) % SOURCES.length, [name, url, read] = SOURCES[n];
-    try {
-      const r = await fetch(url, { headers: { 'user-agent': 'rosh-haayin-tour/1.8 (+https://github.com/Shimesh/rosh-haayin-tour)', accept: 'application/json' }, signal: AbortSignal.timeout(6000) });
-      const text = await r.text();
-      if (!r.ok) { why.push(`${name}: ${r.status} ${text.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').slice(0, 90)}`); continue; }
-      const now = Date.now(), ac = read(JSON.parse(text)).map(a => { a[10] = now - a[10]; return a; });
-      good = n;
-      return { body: JSON.stringify({ now, src: name, ac }) };
-    } catch (e) { why.push(`${name}: ${e}`); }
-  }
-  return { why };
+async function load(key) {
+  try {
+    const r = await fetch(URL_, { headers: { 'user-agent': 'rosh-haayin-tour (+https://github.com/Shimesh/rosh-haayin-tour)', ...(key ? { 'x-api-key': key.trim() } : {}) }, signal: AbortSignal.timeout(8000) });
+    if (!r.ok) {
+      why = `adsb.lol ${r.status}`;
+      // asked to slow down: do so, for as long as it says (up to an hour)
+      rest = Date.now() + Math.min(3600, Math.max(30, +r.headers.get('retry-after') || 60)) * 1000;
+      return null;
+    }
+    const ac = read(await r.json());
+    why = '';
+    return JSON.stringify({ now: Date.now(), src: 'adsb.lol', ac });
+  } catch (e) { why = String(e); rest = Date.now() + 20000; return null; }
 }
 
 export default {
-  async fetch(request) {
+  async fetch(request, env, ctx) {
     if (request.method === 'OPTIONS') return new Response(null, { headers: { ...HEAD, 'access-control-allow-methods': 'GET' } });
     if (request.method !== 'GET') return new Response('{}', { status: 405, headers: HEAD });
-    let why = [];
+    const cache = globalThis.caches?.default;
     if (Date.now() - last.at > FRESH) {
-      const r = await load();
-      if (r.body) last = { at: Date.now(), body: r.body }; else why = r.why;
+      const c = await cache?.match(KEEP);
+      if (c) { const at = +c.headers.get('x-at'); if (at > last.at) last = { at, body: await c.text() }; }
     }
-    if (!last.body || Date.now() - last.at > 60000) return new Response(JSON.stringify({ error: 'no source', why }), { status: 502, headers: HEAD });
-    return new Response(last.body, { headers: { ...HEAD, 'cache-control': 'public, max-age=4' } });
+    if (Date.now() - last.at > FRESH && Date.now() > rest) {
+      const body = await load(env?.ADSBLOL_KEY);
+      if (body) {
+        last = { at: Date.now(), body };
+        if (cache) ctx.waitUntil(cache.put(KEEP, new Response(body, { headers: { 'cache-control': 'max-age=60', 'x-at': String(last.at) } })));
+      }
+    }
+    if (!last.body || Date.now() - last.at > 70000) return new Response(JSON.stringify({ error: 'no data', why, key: !!env?.ADSBLOL_KEY }), { status: 502, headers: HEAD });
+    // the clock of the answer is the moment it leaves, so that the app can tell how old each position is
+    return new Response(last.body.replace(/^\{"now":\d+/, `{"now":${Date.now()}`), { headers: { ...HEAD, 'cache-control': 'no-store' } });
   },
 };
