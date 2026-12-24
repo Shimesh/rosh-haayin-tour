@@ -17,7 +17,7 @@ function Nor(x,z){const u=lim((x-HT.x0)/HG,0,HW-1.001),v=lim((-z-HT.y0)/HG,0,HH-
 const LAT=z=>32.0961997-z/110900, LON=x=>34.9621599+x/(111320*Math.cos(32.0961997*Math.PI/180));
 
 /* ---------- renderer ---------- */
-const ren=new THREE.WebGLRenderer({canvas:$('gl'),antialias:true,powerPreference:'high-performance'});
+const ren=(()=>{try{return new THREE.WebGLRenderer({canvas:$('gl'),antialias:true,powerPreference:'high-performance'})}catch(e){say('הדפדפן הזה לא מציג תלת-ממד. כדאי לנסות ב-Chrome, ב-Safari או ב-Edge מעודכן, ולוודא שהאצת חומרה מופעלת.');throw e}})();
 const gpu=(()=>{try{const g=ren.getContext(),e=g.getExtension('WEBGL_debug_renderer_info');return String(g.getParameter(e?e.UNMASKED_RENDERER_WEBGL:g.RENDERER))}catch{return''}})(),weak=/Intel.*(U?HD) Graphics|Mali|Adreno \(TM\) [1-6]/i.test(gpu)||!!window.__weak;
 let dpr=Math.min(devicePixelRatio,weak?1:touch?1.25:1.5),tier=weak?1:0; ren.setPixelRatio(dpr); ren.shadowMap.enabled=true; ren.shadowMap.type=THREE.PCFSoftShadowMap; ren.shadowMap.autoUpdate=false; ren.toneMapping=THREE.ACESFilmicToneMapping;
 const scene=new THREE.Scene(), cam=new THREE.PerspectiveCamera(62,1,2,12000); cam.rotation.order='YXZ'; scene.fog=new THREE.Fog(0xffffff,200,1500);
