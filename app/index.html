@@ -38,6 +38,12 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 .sw::after{width:46px;height:26px;border-radius:13px;background:radial-gradient(circle at 33px 13px,#fff 9.5px,#0000 10.5px) #b9b9b2}.sw[aria-pressed=true]::after{background:radial-gradient(circle at 13px 13px,#fff 9.5px,#0000 10.5px) var(--sign)}
 #sheet small{display:block;font-size:13px;color:#5b6675;margin-top:14px}#sheet small a{color:inherit}#pos{direction:ltr;unicode-bidi:isolate}
 #shot{position:fixed;margin:0;z-index:2;left:50%;transform:translateX(-50%);bottom:calc(92px + var(--b));width:min(340px,calc(100vw - 28px));background:var(--paper);border-radius:16px;overflow:hidden;box-shadow:0 4px 22px #0007}#shot.big{width:min(1000px,calc(100vw - 16px));z-index:4}#shot img{display:block;width:100%;max-height:34vh;object-fit:cover;background:#dcd6c8;cursor:zoom-in}#shot.big img{max-height:72vh;object-fit:contain;background:#0c1826}#shot p{margin:14px 14px 0;font-size:14px}#shot figcaption{padding:8px 14px 10px;padding-inline-end:92px;line-height:1.3}#shot b{display:block}#shot a{font-size:12px;color:#5b6675}#shx{position:absolute;bottom:8px;inset-inline-end:8px;background:#ece8de;font-size:14px}
+#wx{display:block;font-style:normal;font-size:13px;margin-top:2px;color:#ffe08a}#labels .r6{font-size:13px;font-weight:700;color:#14202e;background:#ffd45c;border-radius:9px;padding:2px 8px;text-shadow:none;box-shadow:0 1px 5px #0007}
+#play,#day{position:fixed;z-index:2;background:#0f1b2beb;color:#fff;border-radius:18px;box-shadow:0 6px 26px #0007}#play button,#day button{background:#ffffff1f;color:#fff}#play [aria-pressed=true]{background:#ffd45c;color:#14202e}
+#play{left:50%;transform:translateX(-50%);bottom:calc(92px + var(--b));width:min(440px,calc(100vw - 20px));max-height:46vh;overflow-y:auto;padding:12px 14px 14px}#play header{display:flex;justify-content:space-between;align-items:center;font-size:18px;margin-bottom:8px}.playing #hint,.playing #stick,.playing #zoom{display:none}
+.pills{display:flex;flex-wrap:wrap;gap:7px}.pills button{min-height:42px;padding:0 13px;border-radius:21px;font-size:15px}#sl{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;margin:10px 0}#sl label{display:grid;grid-template-columns:auto 1fr;gap:0 8px;align-items:center;font-size:14px}#sl output{text-align:left;opacity:.8;order:1}#sl input{order:2;grid-column:1/-1;width:100%;height:30px;margin:0;accent-color:#ffd45c}
+#day{left:50%;transform:translateX(-50%);bottom:calc(14px + var(--b));width:min(720px,calc(100vw - 20px));padding:12px 14px 9px}#d1{display:flex;align-items:center;gap:10px}#d1>span{flex:1;font-size:14px;line-height:1.3;min-width:0}#d1 small{display:block;opacity:.75;font-size:12px}#dt{font-size:30px;font-variant-numeric:tabular-nums;direction:ltr}#dp{width:48px;height:48px;border-radius:50%;padding:0;background:#ffd45c!important;color:#14202e!important;flex:none}#d1 button{padding:0 12px;font-size:14px;white-space:nowrap}#dh{width:100%;height:34px;margin-top:9px;display:block;touch-action:none;cursor:pointer;direction:ltr}#d2{display:flex;justify-content:space-between;direction:ltr;font-size:11px;opacity:.7}.replay #hint{display:none}
+@media(max-width:560px){#d1{gap:8px}#dt{font-size:25px}#d1 button{padding:0 9px}}
 #shade{position:fixed;inset:0;background:#0c182666;z-index:3}
 #panel{top:0;bottom:0;right:0;width:min(360px,100vw);display:flex;flex-direction:column;padding:calc(14px + var(--t)) calc(16px + var(--r)) calc(8px + var(--b)) 16px}#panel>div:first-child{display:flex;gap:8px}#find{flex:1;border:2px solid #b9c2cf;font-size:16px;user-select:text;-webkit-user-select:text}#list{overflow-y:auto;flex:1;margin-top:8px}#list h3{font-size:15px;margin:14px 0 2px;color:var(--sign)}#list>button{display:block;width:100%;text-align:start;border-bottom:1px solid #ebe6da;border-radius:0;padding:7px 6px;line-height:1.25}#list small{display:block;font-size:13px;color:#5b6675}.chips{display:flex;flex-wrap:wrap;gap:8px;padding:4px 0 6px}.chips button{background:#e6ecf6;color:var(--sign);min-height:40px;border-radius:20px;padding:0 14px}
 #tmap{position:fixed;inset:0;background:#0c1826;z-index:5}#tmap>div{direction:ltr;height:100%;overflow:auto;background:#dfe8d8;position:relative}#tmap img{display:block;width:3014px;height:2717px;max-width:none;cursor:crosshair}#me{position:absolute;width:22px;height:22px;margin:-11px;border-radius:50%;background:var(--sign);border:4px solid #fff;box-shadow:0 0 0 3px var(--sign);pointer-events:none}#tx{position:fixed;top:calc(16px + var(--t));right:calc(16px + var(--r));background:var(--paper);box-shadow:0 2px 10px #0006}
@@ -51,7 +57,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 <canvas id="gl" tabindex="0" aria-label="תצוגה תלת-ממדית של ראש העין"></canvas>
 <div id="labels" hidden></div>
 <div id="hud" hidden>
-  <div id="sign" aria-live="polite"><b id="st"></b><span id="sub"></span></div>
+  <div id="sign" aria-live="polite"><b id="st"></b><span id="sub"></span><i id="wx" hidden></i></div>
   <canvas id="map" width="380" height="380" role="button" tabindex="0" aria-label="פתיחת המפה הגדולה"></canvas>
   <div id="osm"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></div>
   <div id="stick" aria-hidden="true"><i></i></div>
@@ -66,9 +72,18 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 <button id="zoom" hidden aria-label="איפוס הזום"></button><button id="fresh" hidden>יש גרסה חדשה, נגיעה לעדכון</button>
 <figure id="shot" hidden><img alt="" referrerpolicy="no-referrer"><p hidden>התמונה נטענת מהאינטרנט ואינה זמינה כרגע. אפשר לפתוח אותה בקישור.</p><figcaption><b></b><a target="_blank" rel="noopener"></a></figcaption><button id="shx" aria-label="סגירת הצילום">סגירה</button></figure>
 <div id="shade" hidden></div>
+<section id="play" hidden aria-label="מצב משחק"><header><b>מצב משחק</b><button id="plx">סגירה</button></header><div id="scn" class="pills"></div><div id="sl"></div><div id="gst" class="pills"></div></section>
+<section id="day" hidden aria-label="שחזור של יום שלם"><div id="d1"><button id="dp" aria-label="הפעלה או השהיה">❚❚</button><b id="dt">05:00</b><span><span id="dn"></span><small>נתוני אמת מ-22 בדצמבר</small></span><button id="ds" aria-label="מהירות">×1</button><button id="dx">יציאה</button></div><canvas id="dh" height="68" tabindex="0" role="slider" aria-label="השעה ביום"></canvas><div id="d2"><span>05:00</span><span>12:00</span><span>19:00</span><span>02:00</span></div></section>
 <section id="sheet" hidden role="dialog" aria-label="אפשרויות">
   <header><h2>אפשרויות</h2><button id="sx">סגירה</button></header>
   <h3>שעה ביום</h3><div id="sky"><button data-t="now" aria-pressed="true">עכשיו</button><button data-t="day" aria-pressed="false">יום</button><button data-t="dusk" aria-pressed="false">שקיעה</button><button data-t="night" aria-pressed="false">לילה</button></div>
+  <h3>העיר החיה</h3>
+  <button id="dayb" class="row">יום שלם בעיר ב-2 דקות</button>
+  <button id="gplay" class="row">מצב משחק: מזג אוויר, סצנות ואורחים</button>
+  <button id="busb" class="row sw" aria-pressed="true">אוטובוסים בזמן אמת</button>
+  <button id="orb" class="row sw" aria-pressed="false">סיבוב איטי סביב המקום</button>
+  <button id="snd" class="row sw" aria-pressed="false">צלילי העיר</button>
+  <button id="share" class="row">שיתוף המבט הזה</button>
   <h3>מסלול הסיור</h3><div class="two"><select id="which" aria-label="בחירת סיור"></select><button id="speed">מהירות ×1</button></div>
   <h3>תצוגה</h3>
   <button id="names" class="row sw" aria-pressed="true">שמות רחובות ושכונות מלמעלה</button>
@@ -77,7 +92,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
   <button id="topo" class="row">מפה טופוגרפית</button>
   <a id="real" class="row" target="_blank" rel="noopener" href="https://www.google.com/maps">המקום הזה ב-Street View</a>
   <button id="inst" class="row" hidden>להתקין כאפליקציה</button>
-  <small>מיקום: <span id="pos"></span><br>מפה: © OpenStreetMap contributors. גובה פני השטח: NASA SRTM. גובה הבניינים: GlobalBuildingAtlas (TUM), לשימוש לא מסחרי. מבנים נוספים: Microsoft, Overture Maps. מגרשים, גני ילדים, בתי ספר, מקלטים ועצי רחוב: המידע הגאוגרפי הפתוח של עיריית ראש העין. שמות רחובות: data.gov.il. צמחייה ובנייה חדשה: Copernicus Sentinel 2026. תוכניות: מינהל התכנון. חומרים: Poly Haven, ambientCG. עלים: EZ-Tree. החזיתות, הצמחייה והתנועה הן הדמיה. <a href="licenses.txt">רישיונות</a></small>
+  <small>מיקום: <span id="pos"></span><br>אוטובוסים: משרד התחבורה דרך Open Bus Stride של הסדנא לידע ציבורי, באיחור של כשלוש דקות. מזג אוויר: MET Norway (CC BY 4.0) ו-Open-Meteo.<br>מפה: © OpenStreetMap contributors. גובה פני השטח: NASA SRTM. גובה הבניינים: GlobalBuildingAtlas (TUM), לשימוש לא מסחרי. מבנים נוספים: Microsoft, Overture Maps. מגרשים, גני ילדים, בתי ספר, מקלטים ועצי רחוב: המידע הגאוגרפי הפתוח של עיריית ראש העין. שמות רחובות: data.gov.il. צמחייה ובנייה חדשה: Copernicus Sentinel 2026. תוכניות: מינהל התכנון. חומרים: Poly Haven, ambientCG. עלים: EZ-Tree. החזיתות, הצמחייה והתנועה הן הדמיה. <a href="licenses.txt">רישיונות</a></small>
 </section>
 <div id="panel" hidden role="dialog" aria-label="רחובות, שכונות ומקומות"><div><input id="find" type="search" placeholder="כתובת, בית ספר, גן, עסק…" aria-label="חיפוש כתובת, רחוב או מקום" autocomplete="off"><button id="px">סגירה</button></div><div id="list"></div></div>
 <div id="tmap" hidden role="dialog" aria-label="מפה טופוגרפית"><div><img alt="מפה טופוגרפית של ראש העין עם קווי גובה כל 5 מטר וקווי אורך ורוחב. לחיצה מעבירה לנקודה"><i id="me"></i></div><button id="tx">סגירה</button></div>
