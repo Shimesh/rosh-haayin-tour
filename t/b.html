@@ -13,7 +13,7 @@ const KX=94304,KY=110900,XY=(lon,lat)=>[Math.round((lon-34.9621599)*KX),Math.rou
   const L=[...new Set(v.map(q=>q.siri_route__line_ref))];log('lines',L.join());
   const r=await j('gtfs_routes/list?limit=50&date_from='+day+'&date_to='+day+'&line_refs='+L.slice(0,30).join());log('routes',r.length,JSON.stringify(r[0]));log(r.map(q=>q.line_ref+':'+q.route_short_name+':'+q.agency_name).join(' | '));
   const s=await j('gtfs_stops/list?limit=3&date_from='+day+'&date_to='+day+'&city='+encodeURIComponent('ראש העין'));log('stops',s.length,JSON.stringify(s));
-  log('END');return}
+  try{const r=await fetch('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=32.096&lon=34.962');const q=await r.json();log('METNO',r.status,JSON.stringify(q.properties.timeseries[0]))}catch(e){log('METNO fail',e)}log('END');return}
  const t=x=>encodeURIComponent(new Date(x).toISOString()),rides=new Map;let n=0;
  for(let h=0;h<24*2;h++){const a=T0+h*18e5,b=a+18e5;for(let off=0;;off+=4000){const v=await j('siri_vehicle_locations/list?limit=4000&offset='+off+'&'+BB+'&recorded_at_time_from='+t(a)+'&recorded_at_time_to='+t(b-1)+'&order_by=id%20asc');n+=v.length;for(const q of v){if(q.siri_route__operator_ref===2)continue;const k=q.siri_ride__id;let R=rides.get(k);R||rides.set(k,R={l:q.siri_route__line_ref,p:[]});R.p.push([(Date.parse(q.recorded_at_time)-T0)/1000,...XY(q.lon,q.lat)])}if(v.length<4000)break}document.title='h'+h}
  // one path for each line (from its best sampled ride), and for each ride when it enters and leaves it
