@@ -1,0 +1,7 @@
+{
+  // Cloudflare builds this repository from its root: only the aircraft relay is deployed, not the site itself (GitHub Pages serves that)
+  "name": "rosh-haayin-tour",
+  "main": "planes-worker/src/index.js",
+  "compatibility_date": "2026-01-01",
+  "workers_dev": true
+}
