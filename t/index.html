@@ -1,0 +1,7 @@
+<!DOCTYPE html><meta charset=utf-8><meta name=robots content=noindex><title>feeds</title><pre id=o>start</pre><script>
+const now=new Date(),iso=m=>new Date(now-m*6e4).toISOString();const U={
+adsblol:'https://api.adsb.lol/v2/point/32.09/34.96/40',adsbfi:'https://opendata.adsb.fi/api/v3/lat/32.09/lon/34.96/dist/40',airplaneslive:'https://api.airplanes.live/v2/point/32.09/34.96/40',opensky:'https://opensky-network.org/api/states/all?lamin=31.7&lomin=34.5&lamax=32.5&lomax=35.4',
+meteo:'https://api.open-meteo.com/v1/forecast?latitude=32.096&longitude=34.962&current=temperature_2m,precipitation,rain,cloud_cover,cloud_cover_low,wind_speed_10m,wind_direction_10m,weather_code,visibility,is_day&timezone=auto',
+rain:'https://api.rainviewer.com/public/weather-maps.json',
+bus:'https://open-bus-stride-api.hasadna.org.il/siri_vehicle_locations/list?limit=2000&lon__greater_or_equal=34.92&lon__lower_or_equal=35.0&lat__greater_or_equal=32.07&lat__lower_or_equal=32.12&recorded_at_time_from='+encodeURIComponent(iso(12))+'&recorded_at_time_to='+encodeURIComponent(iso(0))+'&order_by=recorded_at_time%20desc'};
+o.textContent='';for(const k in U)(async()=>{const t=Date.now();let s;try{const r=await fetch(U[k]);const x=await r.text();s=r.status+' len '+x.length+' '+(Date.now()-t)+'ms\n   '+x.slice(0,1500)}catch(e){s='FAIL '+e}o.textContent+='== '+k+' '+s+'\n'})()</script>
