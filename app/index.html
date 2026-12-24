@@ -23,6 +23,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 #dock button{display:grid;justify-items:center;align-content:center;gap:3px;width:76px;height:58px;padding:0;border-radius:13px;font-size:14px}#dock svg,#sheet svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 #dock [aria-pressed=true]{background:var(--sign);color:#fff}
 #hint{position:fixed;bottom:calc(98px + var(--b));left:50%;transform:translateX(-50%);background:#14202ed9;color:#fff;border-radius:10px;padding:7px 14px;font-size:15px;text-align:center;width:max-content;max-width:min(420px,calc(100vw - 32px));pointer-events:none;transition:opacity .6s}
+#zoom{position:fixed;right:calc(20px + var(--r));bottom:calc(112px + var(--b));background:#0c1826cc;color:#fff;border:0;border-radius:20px;min-height:40px;min-width:60px;font:500 16px Rubik,Arial,sans-serif;direction:ltr}#fresh{position:fixed;left:50%;transform:translateX(-50%);top:calc(146px + var(--t,0px));background:#12489c;color:#fff;border:0;border-radius:24px;min-height:48px;padding:0 20px;font:500 16px Rubik,Arial,sans-serif;white-space:nowrap;z-index:9}
 #stick{position:fixed;left:calc(20px + var(--l));bottom:calc(104px + var(--b));width:104px;height:104px;border-radius:50%;background:#fff3;border:2px solid #fff9;touch-action:none;display:none}#stick i{position:absolute;left:31px;top:31px;width:38px;height:38px;border-radius:50%;background:#fffd}
 @media(pointer:coarse){.walk #stick{display:block}.walk #hint{bottom:calc(222px + var(--b))}}
 .idle #dock{transform:translate(-50%,calc(100% + 30px));opacity:0;pointer-events:none}
@@ -62,6 +63,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
     <button id="more" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="15.5" cy="7" r="2.3"/><circle cx="8.5" cy="17" r="2.3"/></svg><span>עוד</span></button>
   </nav>
 </div>
+<button id="zoom" hidden aria-label="איפוס הזום"></button><button id="fresh" hidden>יש גרסה חדשה, נגיעה לעדכון</button>
 <figure id="shot" hidden><img alt="" referrerpolicy="no-referrer"><p hidden>התמונה נטענת מהאינטרנט ואינה זמינה כרגע. אפשר לפתוח אותה בקישור.</p><figcaption><b></b><a target="_blank" rel="noopener"></a></figcaption><button id="shx" aria-label="סגירת הצילום">סגירה</button></figure>
 <div id="shade" hidden></div>
 <section id="sheet" hidden role="dialog" aria-label="אפשרויות">
@@ -86,7 +88,10 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 <script>
 // install as an app, and keep working with no network
 (()=>{const b=document.getElementById('inst'),native=location.hostname==='127.0.0.1'&&!!window.openExt,alone=matchMedia('(display-mode:standalone)').matches||navigator.standalone,ios=/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
-if('serviceWorker'in navigator&&!native)navigator.serviceWorker.register('sw.js').catch(()=>{});
+// a new version comes down by itself: at start, on return to the app and every half hour
+if('serviceWorker'in navigator&&!native&&!/\.invalid$/.test(location.hostname)){const s=navigator.serviceWorker;let had=!!s.controller,last=Date.now();
+s.register('sw.js',{updateViaCache:'none'}).then(r=>{const u=()=>{if(Date.now()-last>6e4){last=Date.now();r.update().catch(()=>{})}};document.addEventListener('visibilitychange',()=>document.hidden||u());setInterval(u,18e5)}).catch(()=>{});
+s.addEventListener('controllerchange',()=>{const w=had;had=true;if(w)(function f(n){window.__fresh?window.__fresh():n&&setTimeout(f,500,n-1)})(120)})}
 let ask;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;b.hidden=false});addEventListener('appinstalled',()=>b.hidden=true);
 if(ios&&!alone)b.hidden=false;
 b.onclick=()=>{if(ask){ask.prompt();ask=null;b.hidden=true}else b.textContent='ב-Safari: כפתור השיתוף, ואז "הוספה למסך הבית"'};
