@@ -142,3 +142,7 @@ SOFTWARE.
 Map data (c) OpenStreetMap contributors, ODbL 1.0, openstreetmap.org/copyright. Elevation: NASA SRTM. Materials and skies: Poly Haven and ambientCG, CC0.
 
 Building heights: GlobalBuildingAtlas, Technical University of Munich (Zhu et al. 2025, doi 10.14459/2025mp1782307), CC BY-NC 4.0 (non-commercial use only); converted here to floor counts. Additional building outlines: Microsoft Global ML Building Footprints, ODbL 1.0.
+
+Parcels, kindergartens, schools, shelters, playgrounds, street trees and neighbourhood borders: open GIS layers of the Municipality of Rosh HaAyin. Street register and schools: data.gov.il. Places and extra building outlines: Overture Maps Foundation (ODbL / CDLA Permissive 2.0).
+
+Photographs are loaded from Wikimedia Commons when opened and are credited beside each picture: Davidi Vardi via PikiWiki Israel (CC BY 2.5); Hagai Agmon-Snir, Giladtop, Ovedc, "עיר להאיר" (CC BY-SA 4.0).
