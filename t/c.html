@@ -1,0 +1,16 @@
+<!DOCTYPE html><meta charset=utf-8><meta name=robots content=noindex><title>day</title><pre id=o style="white-space:pre-wrap;word-break:break-all;font-size:9px"></pre><script>
+const A='https://open-bus-stride-api.hasadna.org.il/',BB='lon__greater_or_equal=34.935&lon__lower_or_equal=34.9925&lat__greater_or_equal=32.0735&lat__lower_or_equal=32.1135';
+let buf='';const log=(...a)=>{buf+=a.join(' ')+'\n'};
+const j=async(u,n=4)=>{for(;;)try{const r=await fetch(A+u);if(!r.ok)throw r.status;return await r.json()}catch(e){if(!n--)throw e;await new Promise(r=>setTimeout(r,3000))}};
+const KX=94304,KY=110900,XY=(lon,lat)=>[Math.round((lon-34.9621599)*KX),Math.round((lat-32.0961997)*KY)];
+(async()=>{try{const day='2026-12-22',T0=Date.parse(day+'T02:00:00Z'),t=x=>encodeURIComponent(new Date(x).toISOString()),rides=new Map;let n=0;
+ for(let h=0;h<44;h++){const a=T0+h*18e5,b=a+18e5;for(let off=0;;off+=3000){const v=await j('siri_vehicle_locations/list?limit=3000&offset='+off+'&'+BB+'&recorded_at_time_from='+t(a)+'&recorded_at_time_to='+t(b-1)+'&order_by=id%20asc');n+=v.length;for(const q of v){if(q.siri_route__operator_ref===2)continue;const k=q.siri_ride__id;let R=rides.get(k);R||rides.set(k,R={l:q.siri_route__line_ref,p:[]});R.p.push([(Date.parse(q.recorded_at_time)-T0)/1000,...XY(q.lon,q.lat)])}if(v.length<3000)break}document.getElementById('o').textContent='working '+h+' '+n}
+ const L=new Map;for(const R of rides.values()){R.p.sort((a,b)=>a[0]-b[0]);R.p=R.p.filter((q,i)=>!i||q[0]!==R.p[i-1][0]);if(R.p.length<4)continue;L.has(R.l)?L.get(R.l).push(R):L.set(R.l,[R])}
+ const lines=[...L.keys()],nm={};for(let i=0;i<lines.length;i+=40)for(const q of await j('gtfs_routes/list?limit=200&date_from='+day+'&date_to='+day+'&line_refs='+lines.slice(i,i+40).join()))nm[q.line_ref]=q.route_short_name;
+ const veh=Array.from({length:44},()=>new Set);for(const [k,R] of rides)for(const q of R.p){const s=Math.floor(q[0]/1800);if(s>=0&&s<44)veh[s].add(k)}
+ log('N',n,rides.size,lines.length,'HIST',veh.map(s=>s.size).join());let tot=0;
+ const len=R=>{let s=0;for(let i=1;i<R.p.length;i++)s+=Math.hypot(R.p[i][1]-R.p[i-1][1],R.p[i][2]-R.p[i-1][2]);return s},out=[];
+ for(const l of lines){const Q=L.get(l),M=Q.slice().sort((a,b)=>len(b)-len(a))[Math.min(1,Q.length-1)];if(len(M)<700)continue;const w=[M.p[0]];let acc=0;for(let i=1;i<M.p.length;i++){acc+=Math.hypot(M.p[i][1]-M.p[i-1][1],M.p[i][2]-M.p[i-1][2]);if(acc>=450){w.push(M.p[i]);acc=0}}if(acc>120)w.push(M.p[M.p.length-1]);if(w.length<2)continue;
+  const e0=w[0],e1=w[w.length-1],near=(R,e)=>R.p.reduce((a,b)=>Math.hypot(b[1]-e[1],b[2]-e[2])<Math.hypot(a[1]-e[1],a[2]-e[2])?b:a),T=Q.map(R=>[near(R,e0)[0],near(R,e1)[0]]).filter(q=>q[1]-q[0]>50).map(q=>[Math.round(q[0]/60),Math.max(1,Math.min(35,Math.round((q[1]-q[0])/60)))]).sort((a,b)=>a[0]-b[0]);if(!T.length)continue;tot+=T.length;
+  out.push((nm[l]||'?')+'|'+w.map(q=>Math.round(q[1]/10)+','+Math.round(q[2]/10)).join(' ')+'|'+T.map(q=>q[0].toString(36)+'.'+q[1].toString(36)).join(' '))}
+ out.sort();log('LINES',out.length,'RIDES',tot);log(out.join('\n'));log('END');document.getElementById('o').textContent=buf}catch(e){document.getElementById('o').textContent=buf+'ERR '+e+' '+(e.stack||'')}})()</script>
