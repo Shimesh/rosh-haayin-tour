@@ -146,3 +146,11 @@ Building heights: GlobalBuildingAtlas, Technical University of Munich (Zhu et al
 Parcels, kindergartens, schools, shelters, playgrounds, street trees and neighbourhood borders: open GIS layers of the Municipality of Rosh HaAyin. Street register and schools: data.gov.il. Places and extra building outlines: Overture Maps Foundation (ODbL / CDLA Permissive 2.0).
 
 Photographs are loaded from Wikimedia Commons when opened and are credited beside each picture: Davidi Vardi via PikiWiki Israel (CC BY 2.5); Hagai Agmon-Snir, Giladtop, Ovedc, "עיר להאיר" (CC BY-SA 4.0).
+
+
+Sentinel-2 satellite images
+Contains modified Copernicus Sentinel data 2026, processed by ESA. Used for tree cover (16 September 2026) and to check which buildings stand (22 December 2026).
+https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice
+
+Building plans
+Israel Planning Administration and Israel Land Authority, public statutory plans 418-0528687 and others: plot positions and permitted floors.
