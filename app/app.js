@@ -627,18 +627,21 @@ addEventListener('keyup',e=>keys.delete(e.code));addEventListener('blur',()=>key
 let dest=null;                                                // where a tap sent us
 {const c=$('gl'),sk=$('stick'),kn=sk.firstElementChild,P=new Map;let id=null,x,y,pz=0,sid=null,ox=0,oy=0,t0=0,mv=0;const RAD=58;
  const pair=()=>[...P.entries()].filter(([k])=>k!==sid).map(v=>v[1]),sp=()=>{const [a,b]=pair();return Math.hypot(a[0]-b[0],a[1]-b[1])};
- const push=e=>{let X=(e.clientX-ox)/RAD,Y=(e.clientY-oy)/RAD;const l=Math.hypot(X,Y);if(l>1.6){ox=e.clientX-X/l*1.6*RAD;oy=e.clientY-Y/l*1.6*RAD;sk.style.left=ox-52+'px';sk.style.top=oy-52+'px'}if(l>1){X/=l;Y/=l}joy.x=X;joy.y=Y;kn.style.transform=`translate(${X*36}px,${Y*36}px)`},
- free=()=>{sid=null;joy.x=joy.y=0;kn.style.transform='';sk.style.left=sk.style.top=sk.style.bottom=''};
- // the left thumb can start anywhere on the lower left; the circle comes to it
- const grab=e=>{sid=e.pointerId;ox=e.clientX;oy=e.clientY;sk.style.bottom='auto';sk.style.left=ox-52+'px';sk.style.top=oy-52+'px';dest=null;if(st.mode==='tour')mode('walk')};
- const pinch=()=>{pz=sp();id=null;dest=null};
- c.onpointerdown=e=>{P.set(e.pointerId,[e.clientX,e.clientY]);c.setPointerCapture(e.pointerId);
+ const push=e=>{let X=(e.clientX-ox)/RAD,Y=(e.clientY-oy)/RAD;const l=Math.hypot(X,Y);if(l>1){X/=l;Y/=l}joy.x=X;joy.y=Y;kn.style.transform=`translate(${X*36}px,${Y*36}px)`},
+ free=()=>{sid=null;joy.x=joy.y=0;kn.style.transform=''};
+ const pinch=()=>{pz=sp();id=null;dest=null;for(const k of P.keys())if(k!==sid)hold(k)},hold=k=>{try{c.setPointerCapture(k)}catch{}},first=e=>{if(e.isPrimary&&e.pointerType==='touch'){P.clear();free();id=null;pz=0}};
+ c.onpointerdown=e=>{first(e);P.set(e.pointerId,[e.clientX,e.clientY]);if(e.currentTarget===c)hold(e.pointerId);
   // a second finger soon after the first is a pinch, even when the first landed where the stick lives
-  if(sid!==null&&P.has(sid)&&(drone||mv<16||e.timeStamp-t0<260)&&e.pointerId!==sid){free();if(pair().length===2){pinch();return}}
-  if(P.size>2)return;if(e.pointerType==='touch'&&sid===null&&st.mode==='walk'&&e.clientX<innerWidth*.46&&e.clientY>innerHeight*.5){grab(e);t0=e.timeStamp;mv=0;return}if(pair().length===2){pinch();return}id=e.pointerId;x=e.clientX;y=e.clientY;t0=e.timeStamp;mv=0};
+  if(sid!==null&&P.has(sid)&&(mv<16||e.timeStamp-t0<350)&&e.pointerId!==sid){free();if(pair().length===2){pinch();return}}
+  if(P.size>2)return;if(pair().length===2){pinch();return}id=e.pointerId;x=e.clientX;y=e.clientY;t0=e.timeStamp;mv=0};
  c.onpointermove=e=>{if(P.has(e.pointerId))P.set(e.pointerId,[e.clientX,e.clientY]);if(e.pointerId===sid){mv+=Math.abs(e.movementX||0)+Math.abs(e.movementY||0)||1;push(e);return}if(pair().length===2){const d=sp();if(pz){const k=Math.max(20,d)/Math.max(20,pz);if(drone)st.h=Math.max(25,Math.min(1400,st.h/k));else setZoom((st.zoom||1)*k)}pz=d;return}if(e.pointerId!==id)return;const k=(touch?.0068:.0036)*Math.max(.25,Math.min(1.2,cam.fov/72)),dx=(e.clientX-x)*k;mv+=Math.abs(e.clientX-x)+Math.abs(e.clientY-y);x=e.clientX;if(st.mode==='tour')look+=dx;else st.yaw+=dx;if(mv>12)dest=null;st.pitch=Math.max(-1.35,Math.min(1.2,st.pitch+(e.clientY-y)*k*.8));y=e.clientY};
  c.onpointerup=c.onpointercancel=e=>{const tap=e.type==='pointerup'&&e.timeStamp-t0<280&&mv<9&&(e.pointerId===id||e.pointerId===sid);P.delete(e.pointerId);if(e.pointerId===sid)free();if(e.pointerId===id)id=null;pz=0;if(tap&&st.mode==='walk'&&!drone)walkTo(e.clientX,e.clientY)};
- sk.onpointerdown=e=>{P.set(e.pointerId,[e.clientX,e.clientY]);t0=e.timeStamp;mv=0;sk.setPointerCapture(e.pointerId);const r=sk.getBoundingClientRect();grab(e);ox=r.left+52;oy=r.top+52;sk.style.left=r.left+'px';sk.style.top=r.top+'px';push(e)};sk.onpointermove=e=>{if(!P.has(e.pointerId))return;if(e.pointerId===sid){P.set(e.pointerId,[e.clientX,e.clientY]);mv+=Math.abs(e.movementX||0)+Math.abs(e.movementY||0);push(e)}else c.onpointermove(e)};sk.onpointerup=sk.onpointercancel=e=>{P.delete(e.pointerId);if(e.pointerId===sid)free();pz=0};
+ // a finger that lands on a name still turns the view and zooms; a short touch opens the name
+ {const L=$('labels');L.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')c.onpointerdown(e)});L.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;c.onpointermove(e);if(mv>9)hold(e.pointerId)});for(const t of['pointerup','pointercancel'])L.addEventListener(t,e=>{if(!P.has(e.pointerId))return;mv=99;c.onpointerup(e)})}
+ sk.onpointerdown=e=>{first(e);P.set(e.pointerId,[e.clientX,e.clientY]);sk.setPointerCapture(e.pointerId);
+  // the other finger is already on the city and has only just landed: this is a pinch, not a step
+  if(sid===null&&pair().length===2&&(mv<16||e.timeStamp-t0<350)){pinch();return}
+  if(sid!==null)return;const r=sk.getBoundingClientRect();ox=r.left+r.width/2;oy=r.top+r.height/2;sid=e.pointerId;t0=e.timeStamp;mv=0;dest=null;push(e)};sk.onpointermove=e=>{if(!P.has(e.pointerId))return;if(e.pointerId===sid){P.set(e.pointerId,[e.clientX,e.clientY]);mv+=Math.abs(e.movementX||0)+Math.abs(e.movementY||0);push(e)}else c.onpointermove(e)};sk.onpointerup=sk.onpointercancel=e=>{P.delete(e.pointerId);if(e.pointerId===sid)free();pz=0};
  c.addEventListener('wheel',e=>{if(drone)st.h=Math.max(25,Math.min(1400,st.h*(1+e.deltaY*.001)));else if(st.mode!=='intro')setZoom((st.zoom||1)*Math.exp(-e.deltaY*.0012));e.preventDefault()},{passive:false})}
 // a tap on the street walks there
 function walkTo(X,Y){const d=new V(X/innerWidth*2-1,1-Y/innerHeight*2,.5).unproject(cam).sub(cam.position).normalize();for(let t=2;t<170;t+=t<30?.6:2){const x=cam.position.x+d.x*t,z=cam.position.z+d.z*t;if(cam.position.y+d.y*t<=H(x,z)+.05){if(t>3&&!hit(x,z)){dest={x,z,s:0};ring.position.set(x,H(x,z)+.06,z);ring.visible=true}return}if(t>4&&inside(x,z)&&cam.position.y+d.y*t<H(x,z)+6)return}}
