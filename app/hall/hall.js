@@ -173,7 +173,7 @@ const T0c=new THREE.Color;
 const lens=()=>{const a=cam.aspect,h=a<1?Math.min(88,62/Math.pow(a,.45)):62;cam.fov=Math.max(12,Math.min(96,h/zoom));cam.updateProjectionMatrix()};
 let fly=null;const go=(p,y,pi,z=1,s=1.5)=>{fly={a:cam.position.clone(),b:new V3(...p),y0:yaw,y1:yaw+Math.atan2(Math.sin(y-yaw),Math.cos(y-yaw)),p0:pitch,p1:pi,z0:zoom,z1:z,t:0,s}};
 const lookTo=(p,t)=>{const d=new V3(...t).sub(new V3(...p));return[Math.atan2(-d.x,-d.z),Math.atan2(d.y,Math.hypot(d.x,d.z))]};
-const VIEW={back:[[-1.6,7.35,20.4],[0,3.9,-2]],stage:[[1.7,2.75,-3.0],[-1.5,3.2,14]],side:[[10.4,6.4,13.2],[-7.5,3.6,4]]};
+const VIEW={back:[[-1.6,7.35,20.4],[0,3.9,-2]],stage:[[.95,2.85,-3.1],[-.9,3.2,14]],side:[[10.4,6.4,13.2],[-7.5,3.6,4]]};
 const view=(k,s)=>{mySeat=-1;const[p,t]=VIEW[k];go(p,...lookTo(p,t),1,s);vb.forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===k));lp.x=1e9;caption()};
 function sit(i,s=1.5){const q=S(i);mySeat=i;yS=q.t;const p=[q.x-Math.sin(q.t)*.12,q.y+1.25,q.z-Math.cos(q.t)*.12];go(p,...lookTo(p,[0,3.3,-3]),1.12,s);vb.forEach(b=>b.setAttribute('aria-pressed',false));lp.x=1e9;caption()}
 const caption=()=>{if(mySeat<0){cap.textContent=mode==='hall'?'נגיעה בכיסא מושיבה אותך בו':'';return}const q=S(mySeat),d=Math.hypot(q.x,q.z+1);cap.textContent=`${q.b===2?'תא הצד, ':''}שורה ${q.row}, כיסא ${q.num} · ${Math.round(d)} מ׳ מהבמה`};
