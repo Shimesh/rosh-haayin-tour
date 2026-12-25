@@ -656,6 +656,12 @@ tm.querySelector('img').onclick=e=>{const k=3014/(CITY.map[2]-CITY.map[0]),r=e.t
 
 /* ---------- small map ---------- */
 const [X0,Y0,X1,Y1]=CITY.map,MS=iMap.width/(X1-X0),mc=$('map'),mg=mc.getContext('2d'),SP=()=>drone?Math.max(700,st.h*6):380;
+const HALL={on:false,t:0,api:null};
+function hallNear(){if(HALL.on||HALL.t++%20)return;const d=Math.hypot(st.x+1468,st.z+130);$('gohall').hidden=st.mode==='intro'||DAY.on||!$('play').hidden||!$('panel').hidden||d>(drone?170+Math.min(200,st.h*.6):110)}
+async function enterHall(seat){if(HALL.on)return;HALL.on=true;$('gohall').hidden=true;if(!tm.hidden)shut();if(ORB)stopOrbit();SND.c?.suspend?.();const b=new URL('./hall/',document.baseURI).href;
+ const out=()=>{HALL.on=false;HALL.api=null;HALL.t=0;if(SND.on)SND.c?.resume?.();t0=performance.now();document.body.classList.remove('inhall');$('gl').focus();if(!window.__hold)requestAnimationFrame(frame)};
+ try{const m=await import(b+'hall.js');document.body.classList.add('inhall');HALL.api=await m.openHall({THREE,base:b,weak,touch,seat,onClose:out})}catch(e){console.warn(e);out();hint('לא הצלחנו לטעון את ההיכל. צריך חיבור לאינטרנט בפעם הראשונה.')}}
+$('gohall').onclick=$('hallb').onclick=()=>enterHall();
 function hud(){const s=SP(),w=s*MS;mg.fillStyle='#eee9de';mg.fillRect(0,0,380,380);mg.drawImage(topo&&U.cont.value?topo:iMap,(st.x-X0-s/2)*MS,(Y1+st.z-s/2)*MS,w,w,0,0,380,380);mg.save();mg.translate(190,190);mg.rotate(-cam.rotation.y);mg.fillStyle='#12489c44';mg.beginPath();mg.moveTo(0,0);mg.arc(0,0,95,-Math.PI/2-.55,-Math.PI/2+.55);mg.fill();mg.fillStyle='#12489c';mg.strokeStyle='#fff';mg.lineWidth=4;mg.beginPath();mg.moveTo(0,-17);mg.lineTo(12,13);mg.lineTo(0,7);mg.lineTo(-12,13);mg.closePath();mg.stroke();mg.fill();mg.restore();
  const r=nearestRoad(),h=hood();const no=r&&!drone&&houseNo(r[0],st.x,st.z);$('st').textContent=r?r[0]+(no?' '+no[1]:''):'ראש העין';const m=Math.round(H(st.x,st.z));$('sub').textContent=(h&&h[2]?h[1]:h&&h[0]<420?'ליד '+h[1]:'ראש העין')+`, גובה ${m} מ׳`;const la=LAT(st.z).toFixed(5),lo=LON(st.x).toFixed(5);$('pos').textContent=`${la}, ${lo}`;$('real').href=`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${la},${lo}&heading=${Math.round(((-st.yaw*180/Math.PI)%360+360)%360)}`}
 mc.onclick=openTopo;mc.onkeydown=e=>{if(e.key==='Enter')openTopo()};
@@ -665,7 +671,7 @@ function photos(){openList();$('find').value='';const L=$('list');L.textContent=
 function shot(p){const f=$('shot'),i=f.querySelector('img'),a=f.querySelector('a'),n=f.querySelector('p');f.hidden=false;f.classList.remove('big');n.hidden=true;i.hidden=false;i.alt=p[0];i.src=p[3];f.querySelector('b').textContent=p[0];a.href='https://commons.wikimedia.org/?curid='+p[7];a.textContent='צילום: '+p[4]+', '+p[6]+'. '+p[5]+', Wikimedia Commons'}
 $('shot').querySelector('img').onerror=()=>{$('shot').querySelector('img').hidden=true;$('shot').querySelector('p').hidden=false};
 $('shot').querySelector('img').onclick=()=>$('shot').classList.toggle('big');$('shx').onclick=()=>$('shot').hidden=true;$('pics').onclick=photos;
-window.__back=()=>{if(DAY.on){dayUI(false);return true}if(!$('play').hidden){playOpen(false);return true}if(!$('shot').hidden){$('shot').hidden=true;return true}if(!tm.hidden)shut();else if(!$('panel').hidden)closeList();else if(!$('sheet').hidden)sheet(false);else if(drone)setDrone(false);else if(st.mode==='tour')mode('walk');else return false;return true};
+window.__back=()=>{if(HALL.on){HALL.api?.close?.();return true}if(DAY.on){dayUI(false);return true}if(!$('play').hidden){playOpen(false);return true}if(!$('shot').hidden){$('shot').hidden=true;return true}if(!tm.hidden)shut();else if(!$('panel').hidden)closeList();else if(!$('sheet').hidden)sheet(false);else if(drone)setDrone(false);else if(st.mode==='tour')mode('walk');else return false;return true};
 
 /* ---------- loop ---------- */
 function size(){const w=innerWidth,h=innerHeight;ren.setSize(w,h,false);cam.aspect=w/h;lens()}const zoomTag=$('zoom');function lens(){const w=innerWidth,h=innerHeight,z=st.zoom||1,wide=drone?(w<h?80:62):(w<h?90:72);cam.fov=2*Math.atan(Math.tan(wide*Math.PI/360)/z)*180/Math.PI;cam.updateProjectionMatrix();const on=!drone&&Math.abs(z-1)>.06;zoomTag.hidden=!on;if(on)zoomTag.textContent='×'+z.toFixed(1)}function setZoom(z){st.zoom=Math.max(.75,Math.min(5,z));lens()}zoomTag.onclick=()=>setZoom(1);addEventListener('resize',size);size();
@@ -692,7 +698,7 @@ function step(dt){U.time.value+=calm?0:dt;mWater.normalMap.offset.set(U.time.val
 function frame(t){const raw=(t-t0)/1000,dt=Math.min(.1,raw);t0=t;work(st.mode==='intro'?14:jobs.length>8?11:6);alive(dt);step(dt);if(st.mode!=='intro'){traffic(dt);walkers(dt)}ren.render(scene,cam);labels(dt);
  if(st.mode!=='intro'&&tick++%8===0)hud();
  if(!jobs.length)slow=slow*.95+Math.min(raw,.3)*.05;if(slow>.042&&tick>60){tick=1;slow=.02;if(dpr>.75){dpr=Math.max(.75,dpr*.82);ren.setPixelRatio(dpr);size()}else if(tier<2){tier++;if(tier>1)sun.shadow.mapSize.set(1024,1024),sun.shadow.map?.dispose(),sun.shadow.map=null;last.set(1e9,0,0);treeAt.set(1e9,0,0)}}   // a slow computer gets fewer pixels, then a shorter detailed range
- if(!window.__hold)requestAnimationFrame(frame)}
+ if(!window.__hold&&!HALL.on)requestAnimationFrame(frame);hallNear()}
 /* ==================== the living city: real sun, real weather, real buses, a whole day in two minutes, play mode, sound ==================== */
 const JT=(d=new Date)=>{const p={};for(const {type,value} of new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Jerusalem',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric',hourCycle:'h23'}).formatToParts(d))p[type]=+value;return p};
 const sstep=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)},mixn=(a,b,k)=>a+(b-a)*k;
@@ -813,7 +819,7 @@ function guest(k){const on=!GO[k];if(!on){scene.remove(GO[k]);delete GO[k]}else{
 
 /* ---------- a link to exactly this view ---------- */
 $('share').onclick=async()=>{const q=[st.x.toFixed(0),(-st.z).toFixed(0),drone?st.h.toFixed(0):0,(st.yaw%(2*Math.PI)).toFixed(2),st.pitch.toFixed(2),live?'':clockH.toFixed(2),scn&&scn!=='real'?scn:''].join('_'),u='https://shimesh.github.io/rosh-haayin-tour/app/#v='+q;sheet(false);try{if(navigator.share&&touch){await navigator.share({title:'סיור בראש העין',url:u});return}await navigator.clipboard.writeText(u);hint('הקישור למבט הזה הועתק')}catch(e){if(e?.name!=='AbortError')prompt('הקישור למבט הזה',u)}};
-function fromLink(){const m=/#v=([-\d._a-z]+)/.exec(location.hash);if(!m)return;const [x,y,h,yaw,p,t,s]=m[1].split('_'),X=+x,Y=+y;if(!isFinite(X)||!isFinite(Y))return;begin('walk');goTo(Math.max(X0,Math.min(X1,X)),Math.max(-Y1,Math.min(-Y0,-Y)),+yaw||0);if(+h>0){setDrone(true);st.h=Math.min(1400,+h);st.y=st.h}st.pitch=+p||0;if(s in SCENES&&s!=='real')setScene(s);if(t&&isFinite(+t)){wxHold=wxHold||false;setTime(+t)}history.replaceState(null,'',location.pathname+location.search)}
+function fromLink(){if(/^#hall/.test(location.hash)){begin('walk');goTo(-1518,-134,-1.5);enterHall(+(location.hash.split('=')[1]??-1));return}const m=/#v=([-\d._a-z]+)/.exec(location.hash);if(!m)return;const [x,y,h,yaw,p,t,s]=m[1].split('_'),X=+x,Y=+y;if(!isFinite(X)||!isFinite(Y))return;begin('walk');goTo(Math.max(X0,Math.min(X1,X)),Math.max(-Y1,Math.min(-Y0,-Y)),+yaw||0);if(+h>0){setDrone(true);st.h=Math.min(1400,+h);st.y=st.h}st.pitch=+p||0;if(s in SCENES&&s!=='real')setScene(s);if(t&&isFinite(+t)){wxHold=wxHold||false;setTime(+t)}history.replaceState(null,'',location.pathname+location.search)}
 
 /* ---------- controls and the beat of it all ---------- */
 $('dayb').onclick=()=>dayUI(true);$('dx').onclick=()=>dayUI(false);$('dp').onclick=()=>{const end=5+(DATA_.h.length-2)/2;if(DAY.h>=end-.01)DAY.h=5;DAY.run=!DAY.run;$('dp').textContent=DAY.run?'❚❚':'▶'};$('ds').onclick=()=>{DAY.sp=DAY.sp===1?.25:DAY.sp===.25?2:1;$('ds').textContent=DAY.sp===.25?'×¼':'×'+DAY.sp};
