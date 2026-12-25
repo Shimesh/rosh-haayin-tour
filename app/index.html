@@ -19,9 +19,6 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 #sign b{display:block;font-size:19px;line-height:1.2;font-weight:700}#sign span{font-size:13px;opacity:.9}
 #map{position:fixed;top:calc(14px + var(--t));left:calc(14px + var(--l));width:92px;height:92px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 10px #0005;cursor:pointer;background:#6d7350}
 #osm{position:fixed;left:calc(6px + var(--l));top:calc(112px + var(--t));width:108px;white-space:nowrap;text-align:center;font-size:13px;line-height:1.2;color:#fffc;text-shadow:0 1px 3px #000}#osm a{color:inherit;text-decoration:none}
-#dock{position:fixed;left:50%;bottom:calc(16px + var(--b));transform:translateX(-50%);display:flex;background:var(--paper);border-radius:18px;padding:6px;box-shadow:0 4px 18px #0005;transition:transform .35s,opacity .35s}
-#dock button{display:grid;justify-items:center;align-content:center;gap:3px;width:76px;height:58px;padding:0;border-radius:13px;font-size:14px}#dock svg,#sheet svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-#dock [aria-pressed=true]{background:var(--sign);color:#fff}
 #hint{position:fixed;bottom:calc(98px + var(--b));left:50%;transform:translateX(-50%);background:#14202ed9;color:#fff;border-radius:10px;padding:7px 14px;font-size:15px;text-align:center;width:max-content;max-width:min(420px,calc(100vw - 32px));pointer-events:none;transition:opacity .6s}
 #zoom{position:fixed;right:calc(20px + var(--r));bottom:calc(112px + var(--b));background:#0c1826cc;color:#fff;border:0;border-radius:20px;min-height:40px;min-width:60px;font:500 16px Rubik,Arial,sans-serif;direction:ltr}#gohall{position:fixed;left:50%;transform:translateX(-50%);top:calc(146px + var(--t,0px));background:#0c1826e6;color:#fff;border:0;border-radius:22px;min-height:46px;padding:0 20px;font:600 16px Rubik,Arial,sans-serif;white-space:nowrap}#fresh{position:fixed;left:50%;transform:translateX(-50%);top:calc(146px + var(--t,0px));background:#12489c;color:#fff;border:0;border-radius:24px;min-height:48px;padding:0 20px;font:500 16px Rubik,Arial,sans-serif;white-space:nowrap;z-index:9}
 #stick{position:fixed;left:calc(20px + var(--l));bottom:calc(104px + var(--b));width:104px;height:104px;border-radius:50%;background:#fff3;border:2px solid #fff9;touch-action:none;display:none}#stick i{position:absolute;left:31px;top:31px;width:38px;height:38px;border-radius:50%;background:#fffd}
@@ -52,8 +49,43 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
 #intro h1{color:#fff;font-size:clamp(38px,8vw,66px);line-height:1.04;margin:0 0 6px;font-weight:700}#intro p,#load{color:#fff;margin:0 0 20px;font-size:17px;max-width:30em}
 #go{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:440px}#go button{min-height:54px;background:#fffdf8;font-weight:500;font-size:17px}#go button:first-child{grid-column:1/-1;background:var(--tile);color:#fff;font-size:19px}
 @media(min-width:900px){#map{width:132px;height:132px}#osm{top:calc(152px + var(--t));left:calc(14px + var(--l));width:132px}#sign b{font-size:23px}}
-@media(max-height:480px){#dock button{height:46px;grid-auto-flow:column;gap:6px;width:92px}.walk #stick{bottom:12px}}
+@media(max-height:480px){.walk #stick{bottom:12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ---- the menu: one bar that grows into three pages ---- */
+#dock{--ac:#4db4ff;position:fixed;z-index:3;left:50%;bottom:calc(12px + var(--b));transform:translateX(-50%);width:min(440px,calc(100vw - 20px));background:#0d1928f2;color:#fff;border-radius:26px;box-shadow:0 8px 30px #0007,inset 0 0 0 1px #ffffff1c;transition:transform .35s,opacity .35s}
+#dock svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+#dock button,#dock a{color:inherit;text-decoration:none}
+#dock button:active,#dock a:active{transform:scale(.95)}
+#tabs{position:relative;display:grid;grid-template-columns:1fr 1fr 76px 1fr 1fr;align-items:center;padding:5px}
+#tabs>button{position:relative;display:grid;justify-items:center;align-content:center;gap:2px;height:56px;padding:0;font-size:13px;border-radius:20px;transition:color .25s,transform .2s}
+#tabs>button>svg{transition:transform .45s cubic-bezier(.2,1.7,.4,1)}#tabs>[aria-expanded=true]{color:#08131f;font-weight:500}#tabs>[aria-expanded=true]>svg{transform:translateY(-1px) scale(1.12)}
+#blob{position:absolute;top:5px;left:0;height:56px;width:60px;border-radius:20px;background:var(--ac);transform:translateX(var(--x,0)) scale(0);opacity:0;transition:transform .5s cubic-bezier(.25,1.35,.4,1),opacity .2s,background .6s}.menu #blob{transform:translateX(var(--x,0)) scale(1);opacity:1}
+#tabs>#drone{width:72px;height:72px;margin:-20px auto 0;border-radius:50%;background:var(--ac);color:#08131f;font-weight:500;font-size:12px;gap:0;box-shadow:0 0 0 5px #0d1928,0 6px 18px #0008;transition:background .6s,transform .2s}
+#drone svg{width:29px;height:29px;overflow:visible}#drone g{transform-origin:12px 12px;transition:transform .55s cubic-bezier(.2,1.4,.4,1),opacity .25s}#drone .dn,#drone[aria-pressed=true] .up{opacity:0;transform:translateY(12px) scale(.4) rotate(40deg)}#drone[aria-pressed=true] .up{transform:translateY(-14px) scale(.4)}#drone[aria-pressed=true] .dn{opacity:1;transform:none}
+[data-mode=tour] #tabs [data-p=tour]::after{content:"";position:absolute;top:6px;left:calc(50% + 9px);width:9px;height:9px;border-radius:50%;background:#ff5a4d;box-shadow:0 0 0 2px #0d1928;animation:beat 1.4s infinite}@keyframes beat{50%{transform:scale(1.35);opacity:.65}}
+#tray{height:0;overflow:hidden;border-radius:26px 26px 0 0;transition:height .42s cubic-bezier(.22,1.12,.36,1);touch-action:pan-y;position:relative}
+#grab{position:absolute;z-index:1;top:7px;left:50%;width:38px;height:4px;margin-left:-19px;border-radius:2px;background:#ffffff45}
+#rail{display:flex;direction:rtl;align-items:flex-start;width:300%;transform:translateX(calc(var(--p,0)*33.3333%));transition:transform .42s cubic-bezier(.3,1,.35,1)}#rail.drag,#tray.drag{transition:none}
+.pg{width:33.3333%;padding:20px 14px 27px;visibility:hidden;transition:visibility .4s}.pg.on{visibility:visible}
+.pg h2{margin:0 4px 10px;font-size:18px;line-height:1.2}
+.pg.on .cards>*,.pg.on .tog>*,.pg.on .acts>*,.pg.on #routes>*,.pg.on .main,.pg.on .seg{animation:rise .42s cubic-bezier(.2,1.2,.4,1) both;animation-delay:calc(var(--i,0)*28ms)}@keyframes rise{from{opacity:0;translate:0 16px}}
+.main{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;border-radius:17px;background:var(--ac);color:#08131f!important;font-size:17px;font-weight:700;transition:background .6s,transform .2s}.main .ps,.main[aria-pressed=true] .pl{display:none}.main[aria-pressed=true] .ps{display:block}.main .pl{fill:currentColor}.main .ps{stroke-width:3.2}
+#routes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}#routes button{display:grid;align-content:center;min-height:60px;padding:8px 13px;border-radius:16px;background:#ffffff14;text-align:start;line-height:1.25;font-size:15px;transition:background .25s,transform .2s,box-shadow .25s}#routes small{font-size:13px;opacity:.75}#routes [aria-pressed=true]{background:#ffffff2b;box-shadow:inset 0 0 0 2px var(--ac)}
+.seg{display:flex;gap:3px;padding:3px;border-radius:15px;background:#ffffff14}.seg button{flex:1;padding:0 4px;border-radius:12px;font-size:15px;transition:background .25s,color .25s,transform .2s}.seg [aria-pressed=true]{background:#fff!important;color:#0d1928!important;font-weight:500}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.cards button{display:grid;justify-items:start;align-content:start;gap:3px;min-height:112px;padding:12px 11px 10px;border-radius:18px;background:#1c2f4d;background:color-mix(in srgb,var(--c) 24%,#14233a);text-align:start;line-height:1.22;transition:transform .2s}.cards svg{color:var(--c);width:28px!important;height:28px!important;margin-bottom:3px}.cards b{font-size:15px;font-weight:700}.cards small{font-size:12px;opacity:.82}
+.tog{display:flex;gap:8px;margin-top:8px}.tog button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:62px;padding:6px 3px;border-radius:17px;background:#ffffff14;font-size:13px;line-height:1.15;transition:background .3s,color .3s,transform .2s}.tog [aria-pressed=true]{background:var(--ac);color:#08131f!important;font-weight:500}
+.acts{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;border-top:1px solid #ffffff1f;padding-top:8px}.acts>*{flex:1 1 52px;display:grid;justify-items:center;align-content:center;gap:3px;min-height:52px;padding:4px 0;border-radius:14px;font-size:12px;line-height:1.1;white-space:nowrap;transition:transform .2s}.acts>:hover{background:#ffffff14}
+#arc{position:relative;height:104px;margin:0 -2px 9px;border-radius:18px;overflow:hidden;cursor:grab;touch-action:none;background:linear-gradient(var(--s1,#3d8fd6),var(--s2,#bfe0f3));direction:ltr}#arc svg{position:absolute;inset:0;width:100%!important;height:100%!important;stroke:none!important}#arc .path{fill:none;stroke:#ffffff66;stroke-width:1.5;stroke-dasharray:3 5;vector-effect:non-scaling-stroke}#arc .h1{fill:#2f5b46;opacity:var(--l,.9)}#arc .h2{fill:#0d1928}
+#sun{position:absolute;left:0;top:0;width:30px;height:30px;margin:-15px;border-radius:50%;background:#ffe27a;box-shadow:0 0 22px 6px #ffdf6bb0;will-change:transform}#sun.moon{background:radial-gradient(circle at 70% 34%,#0000 0 9px,#eef3ff 9.6px);box-shadow:0 0 16px 2px #cfdcff40}
+#clk{position:absolute;right:13px;transition:right .5s;top:16px;font-size:23px;font-weight:700;font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 1px 5px #0008}
+#arc.pm #clk{right:calc(100% - 78px)}
+#dock #sky{display:flex;background:#ffffff14;border-radius:15px}
+#about{position:fixed;z-index:6;inset:auto 50% calc(16px + var(--b)) auto;transform:translateX(50%);width:min(440px,calc(100vw - 20px));max-height:70vh;overflow:auto;background:var(--paper);border-radius:22px;padding:18px 20px;box-shadow:0 8px 40px #0009;line-height:1.55;font-size:14px}#about h2{font-size:18px;margin:0 0 8px}#about a{color:inherit}#about button{background:#ece8de;margin-top:12px}#pos{direction:ltr;unicode-bidi:isolate}
+.menu #hint,.menu #stick,.menu #zoom,.menu #shot,.menu #gohall{opacity:0!important;pointer-events:none}
+#hint{bottom:calc(112px + var(--b))}
+@media(max-height:560px){#tray{max-height:calc(100vh - 92px);overflow-y:auto}#tabs>button{height:46px}#blob{height:46px}#tabs>#drone{width:60px;height:60px}}
+@media(prefers-reduced-motion:reduce){#dock *{animation:none!important}}
+#hint:empty{display:none}
 </style></head><body class="walk">
 <canvas id="gl" tabindex="0" aria-label="תצוגה תלת-ממדית של ראש העין"></canvas>
 <div id="labels" hidden></div>
@@ -63,40 +95,32 @@ button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{ou
   <div id="osm"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a></div>
   <div id="stick" aria-hidden="true"><i></i></div>
   <div id="hint" role="status"></div>
-  <nav id="dock">
-    <button id="tour" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M6 19a2.5 2.5 0 1 0 0-.1M18 5a2.5 2.5 0 1 0 0 .1M8.5 18.5H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.5"/></svg><span>סיור</span></button>
-    <button id="drone" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="9" y="9.5" width="6" height="5" rx="1.5"/><path d="M9.5 10 6 7M14.5 10 18 7M9.5 14 6 17M14.5 14l3.5 3M3 7h6M15 7h6M3 17h6M15 17h6"/></svg><span>מלמעלה</span></button>
+  <nav id="dock" aria-label="תפריט ראשי">
+  <div id="tray" inert><i id="grab" aria-hidden="true"></i><div id="rail">
+   <section class="pg" id="p-tour" aria-label="סיור"><h2>סיור בעיר</h2><button id="tour" class="main" aria-pressed="false"><svg viewBox="0 0 24 24"><path class="pl" d="M8 5.5v13l10.5-6.5z"/><path class="ps" d="M8 6v12M16 6v12"/></svg><span>להתחיל סיור</span></button><div id="routes"></div><div class="seg" id="spd" role="group" aria-label="מהירות הסיור"><button data-s="1" aria-pressed="true">רגיל</button><button data-s="2" aria-pressed="false">מהיר</button><button data-s="4" aria-pressed="false">מהיר מאוד</button></div><select id="which" hidden></select><button id="speed" hidden></button></section>
+   <section class="pg" id="p-city" aria-label="חיי העיר"><h2>חיי העיר</h2><div class="cards"><button id="hallb" style="--c:#ff7a59"><svg viewBox="0 0 24 24"><path d="M4 4c3 1.6 13 1.6 16 0v8.5c0 4-3.6 7-8 7.5-4.4-.5-8-3.5-8-7.500zM8.5 9.500h.1M15.5 9.500h.1M8.5 13.500c2 2 5 2 7 0"/></svg><b>היכל התרבות</b><small>להיכנס למופע</small></button><button id="dayb" style="--c:#ffc83d"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg><b>יום שלם</b><small>כל האוטובוסים ב-2 דקות</small></button><button id="gplay" style="--c:#7bd88f"><svg viewBox="0 0 24 24"><path d="M7 8h10a5 5 0 0 1 4.8 6.300l-.6 2.200a2.3 2.3 0 0 1-4 .9L15.5 15.500h-7L6.8 17.400a2.3 2.3 0 0 1-4-.9l-.6-2.200A5 5 0 0 1 7 8zM8 10.500v3M6.5 12h3M16 11h.1M17.8 13h.1"/></svg><b>מצב משחק</b><small>מזג אוויר, סצנות ואורחים</small></button></div>
+    <div class="tog"><button id="busb" aria-pressed="true"><svg viewBox="0 0 24 24"><rect x="4.5" y="4" width="15" height="13.5" rx="2.5"/><path d="M4.5 11.500h15M8 17.500V20M16 17.500V20M8 14.500h.1M16 14.500h.1"/></svg><span>אוטובוסים חיים</span></button><button id="airb" aria-pressed="true" hidden><svg viewBox="0 0 24 24"><path d="M10.5 4.500a1.5 1.5 0 0 1 3 0V9l7 4.500V16l-7-2v4l2 1.500V21L12 20l-3.5 1v-1.500l2-1.500v-4l-7 2v-2.500l7-4.500z"/></svg><span>מטוסים חיים</span></button><button id="snd" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.5 9.500zM15.5 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/></svg><span>צלילי העיר</span></button></div></section>
+   <section class="pg" id="p-view" aria-label="אור ותצוגה"><div id="arc" role="slider" tabindex="0" aria-label="השעה ביום" aria-valuemin="0" aria-valuemax="24"><svg viewBox="0 0 400 104" preserveAspectRatio="none" aria-hidden="true"><path class="path" d=""/><path class="h1" d="M0 82 60 70l40 8 50-16 60 14 50-10 60 12 80-14v40H0z"/><path class="h2" d="M0 92h24V80h16v12h20V74h22v18h30V84h18v8h40V70h16v22h12V66h16v26h36V82h22v10h40V76h20v16h34V84h20v8h54v12H0z"/></svg><i id="sun"></i><b id="clk"></b></div>
+    <div id="sky" class="seg" role="group" aria-label="שעה ביום"><button data-t="now" aria-pressed="true">עכשיו</button><button data-t="day" aria-pressed="false">יום</button><button data-t="dusk" aria-pressed="false">שקיעה</button><button data-t="night" aria-pressed="false">לילה</button></div>
+    <div class="tog"><button id="names" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M12 21V9M5 4h12l3 3-3 3H5z"/></svg><span>שמות מלמעלה</span></button><button id="cont" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 17c4-7 6 1 9-4s5-3 9-6M3 21c5-6 7 0 10-4s5-3 8-5M4 12c3-5 5 0 8-4s4-3 7-5"/></svg><span>קווי גובה</span></button><button id="orb" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 12a8 4 0 1 1-3-3.100M17.5 5.500V9H14"/><circle cx="12" cy="12" r="1.5"/></svg><span>סיבוב איטי</span></button></div>
+    <div class="acts"><button id="pics"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="m4 16 4.5-4.5 4 4 2.5-2.5 5 4.500M15.5 9h.1"/></svg><span>צילומים</span></button><button id="topo"><svg viewBox="0 0 24 24"><path d="m3.5 6.5 5.5-2 6 2.5 5.5-2v12.500l-5.5 2-6-2.5-5.5 2zM9 4.500V17M15 7v12.5"/></svg><span>מפה</span></button><a id="real" target="_blank" rel="noopener" href="https://www.google.com/maps"><svg viewBox="0 0 24 24"><circle cx="12" cy="6" r="2.7"/><path d="M8.5 20v-5L7 13.500V11c0-1 1-1.5 2-1.500h6c1 0 2 .5 2 1.500v2.500L15.5 15v5"/></svg><span>Street View</span></a><button id="share"><svg viewBox="0 0 24 24"><path d="M12 15V4M8 7.5 12 3.500l4 4M6 11.500v8h12v-8"/></svg><span>שיתוף</span></button><button id="inst" hidden><svg viewBox="0 0 24 24"><path d="M12 4v10M8 10.500 12 14.500l4-4M5 19.500h14"/></svg><span>התקנה</span></button><button id="abt"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.500M12 7.600h.1"/></svg><span>מקורות</span></button></div></section>
+  </div></div>
+  <div id="tabs"><i id="blob" aria-hidden="true"></i>
+    <button data-p="tour" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M6 19a2.5 2.5 0 1 0 0-.1M18 5a2.5 2.5 0 1 0 0 .1M8.5 18.500H15a3.5 3.5 0 0 0 0-7H9a3.5 3.5 0 0 1 0-7h6.5"/></svg><span>סיור</span></button>
+    <button data-p="city" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3.5 20.500h17M5.5 20.500V9.500l5-3v14M10.5 20.500V4l8 4.500v12M13.5 11h.1M13.5 14.500h.1M15.7 11h.1M15.7 14.500h.1M8 12.500h.1M8 16h.1"/></svg><span>חיי העיר</span></button>
+    <button id="drone" aria-pressed="false"><svg viewBox="0 0 24 24"><g class="up"><rect x="9" y="9.5" width="6" height="5" rx="1.5"/><path d="M9.5 10 6 7M14.5 10 18 7M9.5 14 6 17M14.5 14l3.5 3M3 7h6M15 7h6M3 17h6M15 17h6"/></g><g class="dn"><circle cx="13" cy="4.5" r="1.9"/><path d="m8 20.5 2.5-5.5 2.5 2 1.5 4M10.5 15l1-6.200L15 11l2.8.8M11.5 8.8 8.3 11 7.5 14"/></g></svg><span>מלמעלה</span></button>
+    <button data-p="view" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.8"/><path d="M12 3.500v2M12 18.500v2M3.5 12h2M18.5 12h2M6 6l1.4 1.400M16.6 16.6 18 18M18 6l-1.4 1.400M7.4 16.6 6 18"/></svg><span>תצוגה</span></button>
     <button id="streets" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>חיפוש</span></button>
-    <button id="more" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="15.5" cy="7" r="2.3"/><circle cx="8.5" cy="17" r="2.3"/></svg><span>עוד</span></button>
-  </nav>
+  </div>
+</nav>
+
 </div>
 <button id="zoom" hidden aria-label="איפוס הזום"></button><button id="gohall" hidden>כניסה להיכל התרבות</button><button id="fresh" hidden>יש גרסה חדשה, נגיעה לעדכון</button>
 <figure id="shot" hidden><img alt="" referrerpolicy="no-referrer"><p hidden>התמונה נטענת מהאינטרנט ואינה זמינה כרגע. אפשר לפתוח אותה בקישור.</p><figcaption><b></b><a target="_blank" rel="noopener"></a></figcaption><button id="shx" aria-label="סגירת הצילום">סגירה</button></figure>
 <div id="shade" hidden></div>
 <section id="play" hidden aria-label="מצב משחק"><header><b>מצב משחק</b><button id="plx">סגירה</button></header><div id="scn" class="pills"></div><div id="sl"></div><div id="gst" class="pills"></div></section>
 <section id="day" hidden aria-label="שחזור של יום שלם"><div id="d1"><button id="dp" aria-label="הפעלה או השהיה">❚❚</button><b id="dt">05:00</b><span><span id="dn"></span><small>נתוני אמת מ-22 בדצמבר</small></span><button id="ds" aria-label="מהירות">×1</button><button id="dx">יציאה</button></div><canvas id="dh" height="68" tabindex="0" role="slider" aria-label="השעה ביום"></canvas><div id="d2"><span>05:00</span><span>12:00</span><span>19:00</span><span>02:00</span></div></section>
-<section id="sheet" hidden role="dialog" aria-label="אפשרויות">
-  <header><h2>אפשרויות</h2><button id="sx">סגירה</button></header>
-  <h3>שעה ביום</h3><div id="sky"><button data-t="now" aria-pressed="true">עכשיו</button><button data-t="day" aria-pressed="false">יום</button><button data-t="dusk" aria-pressed="false">שקיעה</button><button data-t="night" aria-pressed="false">לילה</button></div>
-  <h3>העיר החיה</h3>
-  <button id="hallb" class="row">כניסה להיכל התרבות</button>
-  <button id="dayb" class="row">יום שלם בעיר ב-2 דקות</button>
-  <button id="gplay" class="row">מצב משחק: מזג אוויר, סצנות ואורחים</button>
-  <button id="busb" class="row sw" aria-pressed="true">אוטובוסים בזמן אמת</button>
-  <button id="airb" class="row sw" aria-pressed="true" hidden>מטוסים בזמן אמת</button>
-  <button id="orb" class="row sw" aria-pressed="false">סיבוב איטי סביב המקום</button>
-  <button id="snd" class="row sw" aria-pressed="false">צלילי העיר</button>
-  <button id="share" class="row">שיתוף המבט הזה</button>
-  <h3>מסלול הסיור</h3><div class="two"><select id="which" aria-label="בחירת סיור"></select><button id="speed">מהירות ×1</button></div>
-  <h3>תצוגה</h3>
-  <button id="names" class="row sw" aria-pressed="true">שמות רחובות ושכונות מלמעלה</button>
-  <button id="cont" class="row sw" aria-pressed="false">קווי גובה על השטח</button>
-  <button id="pics" class="row">צילומים אמיתיים מהעיר</button>
-  <button id="topo" class="row">מפה טופוגרפית</button>
-  <a id="real" class="row" target="_blank" rel="noopener" href="https://www.google.com/maps">המקום הזה ב-Street View</a>
-  <button id="inst" class="row" hidden>להתקין כאפליקציה</button>
-  <small>מיקום: <span id="pos"></span><br>מטוסים: adsb.lol (ODbL).<br>דמויות: Microsoft Rocketbox (MIT). חומרי עץ: ShareTextures, cgbookcase (CC0).<br>אוטובוסים: משרד התחבורה דרך Open Bus Stride של הסדנא לידע ציבורי, באיחור של כשלוש דקות. מזג אוויר: MET Norway (CC BY 4.0) ו-Open-Meteo.<br>מפה: © OpenStreetMap contributors. גובה פני השטח: NASA SRTM. גובה הבניינים: GlobalBuildingAtlas (TUM), לשימוש לא מסחרי. מבנים נוספים: Microsoft, Overture Maps. מגרשים, גני ילדים, בתי ספר, מקלטים ועצי רחוב: המידע הגאוגרפי הפתוח של עיריית ראש העין. שמות רחובות: data.gov.il. צמחייה ובנייה חדשה: Copernicus Sentinel 2026. תוכניות: מינהל התכנון. חומרים: Poly Haven, ambientCG. עלים: EZ-Tree. החזיתות, הצמחייה והתנועה הן הדמיה. <a href="licenses.txt">רישיונות</a></small>
-</section>
+<section id="about" hidden role="dialog" aria-label="מקורות"><h2>מקורות וקרדיטים</h2>מיקום: <span id="pos"></span><br>מטוסים: adsb.lol (ODbL).<br>דמויות: Microsoft Rocketbox (MIT). חומרי עץ: ShareTextures, cgbookcase (CC0).<br>אוטובוסים: משרד התחבורה דרך Open Bus Stride של הסדנא לידע ציבורי, באיחור של כשלוש דקות. מזג אוויר: MET Norway (CC BY 4.0) ו-Open-Meteo.<br>מפה: © OpenStreetMap contributors. גובה פני השטח: NASA SRTM. גובה הבניינים: GlobalBuildingAtlas (TUM), לשימוש לא מסחרי. מבנים נוספים: Microsoft, Overture Maps. מגרשים, גני ילדים, בתי ספר, מקלטים ועצי רחוב: המידע הגאוגרפי הפתוח של עיריית ראש העין. שמות רחובות: data.gov.il. צמחייה ובנייה חדשה: Copernicus Sentinel 2026. תוכניות: מינהל התכנון. חומרים: Poly Haven, ambientCG. עלים: EZ-Tree. החזיתות, הצמחייה והתנועה הן הדמיה. <a href="licenses.txt">רישיונות</a><br><button id="abx">סגירה</button></section>
 <div id="panel" hidden role="dialog" aria-label="רחובות, שכונות ומקומות"><div><input id="find" type="search" placeholder="כתובת, בית ספר, גן, עסק…" aria-label="חיפוש כתובת, רחוב או מקום" autocomplete="off"><button id="px">סגירה</button></div><div id="list"></div></div>
 <div id="tmap" hidden role="dialog" aria-label="מפה טופוגרפית"><div><img alt="מפה טופוגרפית של ראש העין עם קווי גובה כל 5 מטר וקווי אורך ורוחב. לחיצה מעבירה לנקודה"><i id="me"></i></div><button id="tx">סגירה</button></div>
 <div id="intro"><div><h1>סיור בראש העין</h1><p>כל העיר בתלת-ממד: 348 רחובות, מהאוויר ומהמדרכה.</p>
@@ -112,7 +136,7 @@ s.register('sw.js',{updateViaCache:'none'}).then(r=>{const u=()=>{if(Date.now()-
 s.addEventListener('controllerchange',()=>{const w=had;had=true;if(w)(function f(n){window.__fresh?window.__fresh():n&&setTimeout(f,500,n-1)})(120)})}
 let ask;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;b.hidden=false});addEventListener('appinstalled',()=>b.hidden=true);
 if(ios&&!alone)b.hidden=false;
-b.onclick=()=>{if(ask){ask.prompt();ask=null;b.hidden=true}else b.textContent='ב-Safari: כפתור השיתוף, ואז "הוספה למסך הבית"'};
+b.onclick=()=>{if(ask){ask.prompt();ask=null;b.hidden=true}else b.lastElementChild.textContent='ב-Safari: כפתור השיתוף, ואז "הוספה למסך הבית"'};
 // the system may drop the 3D view while the app is in the background
 document.getElementById('gl').addEventListener('webglcontextlost',e=>{e.preventDefault();const go=()=>{let t=0;try{t=+sessionStorage.lost||0;sessionStorage.lost=Date.now()}catch{return}if(Date.now()-t>20000)location.reload()};document.hidden?document.addEventListener('visibilitychange',go,{once:true}):go()});
 addEventListener('contextmenu',e=>e.preventDefault())})();
