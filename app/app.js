@@ -2358,7 +2358,7 @@ CAR=(()=>{const D={v:0,h:0,st:0,road:true,t:0};
  return{D,block,cnt,drive,after,route,start,model,ui,waze,wzOff,get R(){return R},clear(){R=null;draw()},graph,horn(){const c=SND.c;if(!SND.on||!c)return;for(const f of [392,494]){const o=c.createOscillator(),a=c.createGain(),t=c.currentTime;o.type='square';o.frequency.value=f;a.gain.setValueAtTime(.05,t);a.gain.setValueAtTime(.05,t+.28);a.gain.linearRampToValueAtTime(0,t+.34);o.connect(a).connect(SND.out);o.start(t);o.stop(t+.36)}},WZ}})();
 
 /* ---------- loop ---------- */
-function size(){const w=innerWidth,h=innerHeight;ren.setSize(w,h,false);cam.aspect=w/h;lens()}const zoomTag=$('zoom');function lens(){const w=innerWidth,h=innerHeight,z=st.zoom||1,wide=drone?(w<h?80:62):(w<h?90:72);cam.fov=2*Math.atan(Math.tan(wide*Math.PI/360)/z)*180/Math.PI;cam.updateProjectionMatrix();const on=!drone&&Math.abs(z-1)>.06;zoomTag.hidden=!on;if(on)zoomTag.textContent='×'+z.toFixed(1)}function setZoom(z){st.zoom=Math.max(.75,Math.min(5,z));lens()}zoomTag.onclick=()=>setZoom(1);addEventListener('resize',size);size();
+function size(){const w=innerWidth,h=innerHeight;ren.setSize(w,h,false);cam.aspect=w/h;lens()}const zoomTag=$('zoom');function lens(){const w=innerWidth,h=innerHeight,z=st.zoom||1,wide=drone?(w<h?80:62):(w<h?90:72);cam.fov=2*Math.atan(Math.tan(wide*Math.PI/360)/z)*180/Math.PI;cam.updateProjectionMatrix();const on=!drone&&Math.abs(z-1)>.06;zoomTag.hidden=!on;if(on)zoomTag.textContent='×'+z.toFixed(1)}function setZoom(z){st.zoom=Math.max(.75,Math.min(5,z));lens()}zoomTag.onclick=()=>setZoom(1);addEventListener('resize',()=>{if(window.__hold)size();else window.__rs=1});size();
 let t0=performance.now(),tick=0,slow=.016,fly=0,pt=0;const f=new V;
 function step(dt){U.time.value+=calm?0:dt;mWater.normalMap.offset.set(U.time.value*.018%1,U.time.value*.011%1);
  if(st.mode==='intro'){fly+=calm?0:dt*.022;const a=fly+1.2;st.x=-150+Math.cos(a)*1050;st.z=-60+Math.sin(a)*1050;cam.position.set(st.x,430,st.z);cam.lookAt(-150,60,-60);st.yaw=cam.rotation.y}
@@ -2403,19 +2403,17 @@ function postInit(){const vs='varying vec2 u;void main(){u=position.xy*.5+.5;gl_
   }`});POST.k={q,sc,oc,rt,ar,ao,out,z:new THREE.Vector2}}
 function draw(){if(!POST.on||tier>0||HALL.on)return ren.render(scene,cam);if(!POST.k)postInit();const k=POST.k,z=ren.getDrawingBufferSize(k.z);if(k.rt.width!==z.x||k.rt.height!==z.y){k.rt.setSize(z.x,z.y);const w=Math.ceil(z.x/2),h=Math.ceil(z.y/2);k.ar.setSize(w,h);k.ao.uniforms.s.value.set(w,h);k.out.uniforms.s.value.set(w,h)}
  ren.setRenderTarget(k.rt);ren.render(scene,cam);const i=ren.info.render,n=i.triangles,c=i.calls;k.ao.uniforms.ip.value.copy(cam.projectionMatrixInverse);k.ao.uniforms.p.value.copy(cam.projectionMatrix);k.out.uniforms.nf.value.set(cam.near,cam.far);k.q.material=k.ao;ren.setRenderTarget(k.ar);ren.render(k.sc,k.oc);k.q.material=k.out;ren.setRenderTarget(null);ren.render(k.sc,k.oc);POST.n=[c,n]}
-const PQ={b:dpr,lo:Math.min(devicePixelRatio,weak?.75:LITE>1?.8:LITE?.9:1),hi:Math.min(devicePixelRatio,LITE>1?1.1:LITE?1.3:1.75),T:[],still:0,sk:30,d:null,up:false};
-function pace(raw){if(jobs.length||st.mode==='intro'||document.hidden||HALL.on||raw>.6)return;const Q=PQ,set=v=>{dpr=v;ren.setPixelRatio(v);size();Q.T.length=0;Q.sk=4},c=cam,mv=Math.hypot(c.position.x-(Q.x??0),c.position.y-(Q.y??0),c.position.z-(Q.z??0))+(Math.abs(c.rotation.y-(Q.a??0))+Math.abs(c.rotation.x-(Q.e??0)))*4>.03;Q.x=c.position.x;Q.y=c.position.y;Q.z=c.position.z;Q.a=c.rotation.y;Q.e=c.rotation.x;
+const PQ={b:dpr,lo:Math.min(devicePixelRatio,weak?.75:LITE>1?.8:LITE?.9:1),hi:Math.min(devicePixelRatio,LITE>1?1.1:LITE?1.3:1.75),T:[],still:0,sk:30,d:null,want:0};
+function pace(raw){if(jobs.length||st.mode==='intro'||document.hidden||HALL.on||raw>.6)return;const Q=PQ,set=v=>{Q.want=v;Q.T.length=0;Q.sk=30},c=cam,mv=Math.hypot(c.position.x-(Q.x??0),c.position.y-(Q.y??0),c.position.z-(Q.z??0))+(Math.abs(c.rotation.y-(Q.a??0))+Math.abs(c.rotation.x-(Q.e??0)))*4>.03;Q.x=c.position.x;Q.y=c.position.y;Q.z=c.position.z;Q.a=c.rotation.y;Q.e=c.rotation.x;
  Q.still=mv?0:Q.still+raw;
- if(Q.up){if(mv){Q.up=false;set(Q.b)}else if(Q.sk>0)Q.sk--;else{Q.T.push(raw);if(Q.T.length>14){const m=Q.T.sort((a,b)=>a-b)[7];Q.T.length=0;if(m>.12){Q.no=1;Q.up=false;set(Q.b)}}}return}
  if(Q.sk>0){Q.sk--;return}
- if(!mv&&Q.still>.45&&!Q.no&&LITE<2&&Q.hi>Q.b+.12){Q.up=true;set(Q.hi);return}
  Q.T.push(raw);if(Q.T.length<50)return;const m=Q.T.sort((a,b)=>a-b)[25];Q.T.length=0;
  const less=()=>{Q.d=null;if(tier<2){tier++;if(tier>1){sun.shadow.mapSize.set(1024,1024);sun.shadow.map?.dispose();sun.shadow.map=null}last.set(1e9,0,0);treeAt.set(1e9,0,0)}};
  if(m>.040){if(POST.on){POST.on=false;if(POST.k){POST.k.rt.dispose();POST.k.ar.dispose()}paint(true);Q.sk=6}
   else if(Q.d&&m>Q.d.m*.92){Q.b=Q.lo=Q.d.p;less();set(Q.b)}      // fewer pixels had not helped: they come back, and the detailed range shrinks
   else if(Q.b>Q.lo+.02){Q.d={p:Q.b,m};if(Q.r)Q.cap=1;Q.b=Math.max(Q.lo,Q.b*.86);set(Q.b)}else less()}
- else{Q.d=null;if(m<.022&&!Q.cap&&Q.b<Q.hi-.02){Q.r=1;Q.b=Math.min(Q.hi,Q.b*1.14);set(Q.b)}}}
-function frame(t){const raw=(t-t0)/1000,dt=Math.min(.1,raw);t0=t;work(st.mode==='intro'?14:jobs.length>8?11:6);SKL.k.value&&SKL.step?.();alive(dt);step(dt);if(st.mode!=='intro'){traffic(dt);walkers(dt)}draw();labels(dt);
+ else{Q.d=null;if(m<.022&&!Q.cap&&Q.b<Q.hi-.02){Q.r=1;Q.b=Q.hi;set(Q.b)}}}
+function frame(t){const raw=(t-t0)/1000,dt=Math.min(.1,raw);t0=t;work(st.mode==='intro'?14:jobs.length>8?11:6);SKL.k.value&&SKL.step?.();alive(dt);step(dt);if(st.mode!=='intro'){traffic(dt);walkers(dt)}if(PQ.want||window.__rs){dpr=PQ.want||dpr;PQ.want=window.__rs=0;ren.setPixelRatio(dpr);size()}draw();labels(dt);
  if(st.mode!=='intro'&&tick++%8===0)hud();
  pace(raw);
  if(!window.__hold&&!HALL.on)requestAnimationFrame(frame);hallNear()}
