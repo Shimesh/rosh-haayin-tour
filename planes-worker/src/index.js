@@ -1,10 +1,9 @@
 // Live aircraft around Rosh HaAyin for the 3D tour, from adsb.lol (data: ODbL 1.0, contributors of adsb.lol).
-// While adsb.lol does not answer: adsb.fi open data (https://adsb.fi), for personal, non-commercial use, cited and linked in the app.
+// (adsb.fi and airplanes.live were looked at as a second source, Dec 2026: the first refuses every Cloudflare Worker, the second is paid.)
 // Browsers may not read these from another site (no CORS permission), so this small Worker asks for them.
 // The key is a secret of the Worker, ADSBLOL_KEY. A free key gets about 1,000 requests a day, so one answer serves everybody for 25 seconds.
 const SRC = [
   { n: 'adsb.lol', url: 'https://api.adsb.lol/v2/point/32.096/34.962/25', rest: 0, bad: 0, why: '' },
-  { n: 'adsb.fi', url: 'https://opendata.adsb.fi/api/v3/lat/32.096/lon/34.962/dist/25', rest: 0, bad: 0, why: '' },
 ];
 const HEAD = { 'content-type': 'application/json; charset=utf-8', 'access-control-allow-origin': '*' };
 const FRESH = 25000, KEEP = 'https://planes.cache/last';
