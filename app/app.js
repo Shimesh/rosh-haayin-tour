@@ -202,7 +202,7 @@ const sun=new THREE.DirectionalLight(0xffffff,3);scene.add(sun,sun.target);sun.c
 /* ---------- geometry buffers ---------- */
 const C=new THREE.Color, cc=new Map, rgb=h=>{let c=cc.get(h);if(!c){C.set(h);cc.set(h,c=[C.r*255,C.g*255,C.b*255])}return c};
 const BIN=new Map;/* Buf.sub: shapes go to the chip at once, no copy */
-const FR=Symbol('frame'),aFrame=()=>new Promise(r=>document.hidden||window.__hold?setTimeout(r,8):requestAnimationFrame(r));
+const FR=Symbol('frame'),aFrame=()=>new Promise(r=>document.hidden||window.__hold?setTimeout(r,8):(requestAnimationFrame(r),setTimeout(r,120)));
 // makes the programs of everything under root for one target, a few a frame, and waits until the driver has them
 const ripe=async(root,rt=null,per=3)=>{const seen=new Set,L=[],old=new Set(ren.info.programs);for(const R of [].concat(root))R.traverse(o=>{if(!(o.isMesh||o.isPoints||o.isLine||o.isSprite)||!o.geometry)return;for(const m of [].concat(o.material)){const a=o.geometry.attributes,k=[m.uuid,!!o.isInstancedMesh,!!o.instanceColor,o.receiveShadow,a.color?.itemSize,!!a.tangent].join();if(m&&!seen.has(k)){seen.add(k);L.push(o);return}}});
  for(let i=0;i<L.length;i+=per){const b=ren.getRenderTarget();ren.setRenderTarget(rt);for(const o of L.slice(i,i+per))try{ren.compile({traverse:f=>f(o),traverseVisible(){}},cam,scene)}catch(e){console.warn(e)}ren.setRenderTarget(b);await aFrame()}

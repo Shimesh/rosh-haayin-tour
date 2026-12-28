@@ -61,3 +61,5 @@ if(vHe>.5){vec2 a=dFdx(vMapUv),b=dFdy(vMapUv);float h0=texture2D(hH,vMapUv).r,hx
 }
 #include <aomap_fragment>`).replace('mix(mix(mix(.62,.16,kP),.05,kG),.10,kL)','mix(mix(mix(.62,vHe>.5?.09:.16,kP),.03,kG),.06,kL)')}}m.customProgramCacheKey=()=>'carq'+on;return m};""")
 
+# a page that is open but not painted must still finish loading
+_K("aFrame=()=>new Promise(r=>document.hidden||window.__hold?setTimeout(r,8):requestAnimationFrame(r))","aFrame=()=>new Promise(r=>document.hidden||window.__hold?setTimeout(r,8):(requestAnimationFrame(r),setTimeout(r,120)))")
