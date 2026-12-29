@@ -114,4 +114,4 @@ _K("if(wt>.02&&z<75.){","if(wt>.02&&z<75.&&texture2D(m,u).a>.85){")
 # the wet evening belongs to its scene: another hour, and the ground dries
 _K("HERO.wet=k==='zohar'?1:0;","HERO.wet=k==='zohar'?1:0;HERO.h0=null;")
 _K("const step=dt=>{const n=U.night.value,on=n>.03;","const step=dt=>{if(HERO.wet){HERO.h0??=clockH;if(Math.abs(clockH-HERO.h0)>.8)HERO.wet=0}const n=U.night.value,on=n>.03;")
-_K("if(k==='zohar'){if(st.mode","if(k==='zohar'&&ZOH){if(st.mode")
+_K("{scn=k;if(ZOH&&","{if(k==='zohar'&&!ZOH){hint('הסצנה הזאת לא זמינה במכשיר הזה');return}scn=k;if(ZOH&&")
