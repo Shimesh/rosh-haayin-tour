@@ -16,5 +16,3 @@ _K("if(m>(touch&&POST.on?.029:.040)){if(POST.on){if(!Q.sw)","if(m>(touch&&POST.o
 # the glow of a lamp fades out instead of ending in a rim
 _K("float k=exp(-d*d*4.5);if(d>1.)discard;","if(d>1.)discard;float k=exp(-d*d*4.5)*(1.-d*d)*(1.-d*d);")
 _K("mHead=new THREE.PointsMaterial({map:glow,","mHead=new THREE.PointsMaterial({map:HERO.on&&touch?(()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),q=g.createRadialGradient(64,64,0,64,64,64);for(let i=0;i<=16;i++){const t=i/16;q.addColorStop(t,'rgba(255,'+(205-t*30|0)+','+(135-t*50|0)+','+(Math.exp(-t*t*16)*.75+.13*(1-t)**3).toFixed(4)+')')}g.fillStyle=q;g.fillRect(0,0,128,128);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t})():glow,")
-# straight to the screen once its programs are ready (made in the background, a few in every picture)
-_K("ren.setRenderTarget(k.rt);HERO.am.value=1;ren.render(scene,cam);","if(HERO.on&&drone&&(st.h||0)>30){if(k.dir===2)return ren.render(scene,cam);if(!k.dir&&window.__dir){k.dir=1;ripe(scene).then(()=>k.dir=2,()=>k.dir=2)}}ren.setRenderTarget(k.rt);HERO.am.value=1;ren.render(scene,cam);")
