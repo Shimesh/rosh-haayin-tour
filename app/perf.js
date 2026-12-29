@@ -52,10 +52,12 @@ export function perfHud(ren, T, mode) {
       res.push(`${n}: ${med(a).toFixed(1)} -> ${med(b).toFixed(1)} ms`) }
     text.textContent = ['DONE', ...res, foot()].join('\n'); window.__perfDone = text.textContent; copy.hidden = false; window.__hold = 0 };
   const calm = async () => { const t = performance.now(); await wait(2500); while (T.busy() && performance.now() - t < 25000) await wait(300); await wait(4000) }; // near detail built, quality settled
+  // a fixed sum: when it takes longer at the end than at the start, the phone itself slowed down (heat, charging, other apps)
+  const bench = () => { let m = 1e9; for (let k = 0; k < 5; k++) { const t = performance.now(); let x = 1.1; for (let i = 0; i < 3e6; i++) x = x * 1.0000001 + (i & 7) * 1e-9; m = Math.min(m, performance.now() - t + (x > 1e9 ? 1 : 0)) } return m.toFixed(1) }; let b0 = 0;
   (async () => {
     const t0 = performance.now(); while (document.getElementById('go')?.hidden !== false && performance.now() - t0 < 1800000) await wait(300);
     if (mode !== 'auto' && mode !== 'ab' && !sync) { while (T.st.mode === 'intro') await wait(300); await wait(1500); await run('free', 60); return done() }
-    await wait(1500); if (T.st.mode === 'intro') T.begin('walk'); if (sync) { own(); raf(tick) }
+    await wait(1500); b0 = bench(); if (T.st.mode === 'intro') T.begin('walk'); if (sync) { own(); raf(tick) }
     if (mode === 'ab') return ab();
     // Tapuach street, up and down at a walking pace
     const P = [[-64.8, 264.8], [-83.7, 223], [-91, 192.3], [-89.3, 186.1], [-83.9, 181.9], [-51.6, 178.3]], L = P.map((p, i) => i ? Math.hypot(p[0] - P[i - 1][0], p[1] - P[i - 1][1]) : 0), all = L.reduce((a, b) => a + b);
@@ -69,5 +71,5 @@ export function perfHud(ren, T, mode) {
     if (!sync) { // where the time of one picture goes: the processor's part by part, and the whole until the chip is done
       T.setDrone(false); T.goTo(-80, 232, 2.7); await calm(); window.__hold = 1; await wait(300); const med = f => { const a = []; for (let i = 0; i < 15; i++) { const t = performance.now(); f(i); a.push(performance.now() - t) } return a.sort((x, y) => x - y)[7].toFixed(1) };
       const end = () => gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); T.draw(); end(); const r = [];
-      r.push('step ' + med(() => T.step(.016)), 'walls ' + med(i => T.NAV?.step(T.st.x + i * .1, T.st.z)), 'traffic ' + med(() => T.traffic(.016)), 'people ' + med(() => T.walkers(.016)), 'draw cpu ' + med(() => { T.draw() })); end(); r.push('draw all ' + med(() => { T.draw(); end() })); out.push('parts ms: ' + r.join(' | ') + ` | objects ${T.scene.children.length} programs ${ren.info.programs.length} jobs ${T.busy()}`); window.__hold = 0 }
+      r.push('step ' + med(() => T.step(.016)), 'walls ' + med(i => T.NAV?.step(T.st.x + i * .1, T.st.z)), 'traffic ' + med(() => T.traffic(.016)), 'people ' + med(() => T.walkers(.016)), 'draw cpu ' + med(() => { T.draw() })); end(); r.push('draw all ' + med(() => { T.draw(); end() })); { const near = T.scene.children.filter(o => o.isInstancedMesh && o.count && T.vehicles.some(v => v.hi === o.geometry)), c = near.map(o => o.count); if (near.length) { near.forEach(o => { o.count = 0 }); T.ren.shadowMap.needsUpdate = true; T.draw(); end(); r.push('without ' + c.reduce((a, b) => a + b) + ' near cars ' + med(() => { T.draw(); end() })); near.forEach((o, i) => { o.count = c[i] }) } } r.push('phone ' + b0 + '>' + bench()); out.push('parts ms: ' + r.join(' | ') + ` | objects ${T.scene.children.length} programs ${ren.info.programs.length} jobs ${T.busy()}`); window.__hold = 0 }
     done() })() }

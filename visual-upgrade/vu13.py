@@ -11,3 +11,6 @@ let got=0;const count=p=>""")
 _K("new THREE.TextureLoader().loadAsync(f).then(t=>{t.flipY=false;t.colorSpace=i?","imgAt(f).then(t=>{t.flipY=false;t.colorSpace=i?")
 _K("const CARX=await(async()=>{","say('טוען רכבים…');const CARX=await(async()=>{")
 _K("$('intro').classList.add('ready');$('load').hidden=true;","DLN.open=true;$('intro').classList.add('ready');$('load').hidden=true;")
+# on a phone the full car is for the ones beside you; it is chosen again every few steps
+_K("NR=weak?20:34;let b=0;for(const c of CAR?.LEFT","NR=touch?21:weak?20:34;let b=0;for(const c of CAR?.LEFT")
+_K("(drone?st.h<CFAR+20?15:120:12)||drone","(drone?st.h<CFAR+20?15:120:touch?6:12)||drone")
