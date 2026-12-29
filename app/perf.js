@@ -65,4 +65,9 @@ export function perfHud(ren, T, mode) {
       sc(h, rain); frame = null; T.setDrone(false); T.goTo(-83.7, 223, -.4);
       if (up) { T.setDrone(true); T.st.h = 90; let a = 0; frame = dt => { a += Math.min(dt, .1) * .12; T.st.h = 90; T.st.pitch = -.62; T.st.yaw = a; T.st.x = -80 + Math.sin(a) * 60; T.st.z = 223 + Math.cos(a) * 60 } } else walk();
       await calm(); await run(n, 20) }
-    frame = null; done() })() }
+    frame = null;
+    if (!sync) { // where the time of one picture goes: the processor's part by part, and the whole until the chip is done
+      T.setDrone(false); T.goTo(-80, 232, 2.7); await calm(); window.__hold = 1; await wait(300); const med = f => { const a = []; for (let i = 0; i < 15; i++) { const t = performance.now(); f(i); a.push(performance.now() - t) } return a.sort((x, y) => x - y)[7].toFixed(1) };
+      const end = () => gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); T.draw(); end(); const r = [];
+      r.push('step ' + med(() => T.step(.016)), 'walls ' + med(i => T.NAV?.step(T.st.x + i * .1, T.st.z)), 'traffic ' + med(() => T.traffic(.016)), 'people ' + med(() => T.walkers(.016)), 'draw cpu ' + med(() => { T.draw() })); end(); r.push('draw all ' + med(() => { T.draw(); end() })); out.push('parts ms: ' + r.join(' | ') + ` | objects ${T.scene.children.length} programs ${ren.info.programs.length} jobs ${T.busy()}`); window.__hold = 0 }
+    done() })() }
