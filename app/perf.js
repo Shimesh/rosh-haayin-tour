@@ -25,11 +25,38 @@ export function perfHud(ren, T, mode) {
   if (!sync) raf(tick);
   const wait = ms => new Promise(r => setTimeout(r, ms)), run = async (n, s) => { seg = { n, d: [], c: 0, t: 0 }; await wait(s * 1000); out.push(line(n, seg.d, seg.c, seg.t)); seg = null };
   const done = () => { text.textContent = ['DONE', ...out, foot()].join('\n'); window.__perfDone = text.textContent; copy.hidden = false };
+  // ?perf=ab: one place, one thing switched off at a time; every frame waits for the graphics chip, so the numbers are its own time
+  const ab = async () => {
+    T.setDrone(false); T.goTo(-80, 232, 2.7); T.setScene('storm'); T.setTime(21); Object.assign(T.WT_, { cloud: 1, rain: .8, snow: 0, wind: 6, fog: .15 });
+    text.textContent = 'preparing...'; const t = performance.now(); while (performance.now() - t < 30000 && (performance.now() - t < 14000 || T.busy())) await wait(300);
+    window.__hold = 1; await wait(500); T.st.x = -80; T.st.z = 232; T.st.yaw = 2.7; T.st.pitch = 0;
+    const one = () => { const a = performance.now(); T.draw(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); return performance.now() - a };
+    const k = T.POST.k, H = T.HERO, U = T.U, size = d => { ren.setPixelRatio(d); ren.setSize(innerWidth, innerHeight, false) }, smp = n => { k.rt.samples = n; k.rt.dispose() };
+    const mk = (m, f) => { const c = m.clone(); c.uniforms = m.uniforms; c.fragmentShader = f(m.fragmentShader); return c };
+    const D = ren.getPixelRatio(), kids = f => T.scene.children.filter(f), vis = (L, v) => L.forEach(o => { if (v) { if (o.userData._v !== undefined) o.visible = o.userData._v; delete o.userData._v } else { o.userData._v = o.visible; o.visible = false } });
+    const V = { 'dpr 1.25': [() => size(1.25), () => size(D)] };
+    if (k) { const A = k.ao, O = k.out; Object.assign(V, {
+      'msaa 2': [() => smp(2), () => smp(4)], 'msaa 0': [() => smp(0), () => smp(4)],
+      'no ao': [() => { k.ao = k.nao ??= mk(A, () => 'void main(){gl_FragColor=vec4(1.);}') }, () => { k.ao = A }],
+      'light ao blur': [() => { k.out = k.o2 ??= mk(O, s => s.replace('int y=-2;y<2', 'int y=-1;y<1').replace('int x=-2;x<2', 'int x=-1;x<1')) }, () => { k.out = O }],
+      'no reflections': [() => { k.out = k.o3 ??= mk(O, s => s.replace('wt>.02', 'wt>9.')) }, () => { k.out = O }],
+      'no post': [() => { T.POST.on = false }, () => { T.POST.on = true }] }) }
+    Object.assign(V, { 'no lamps': [() => { H.ln.value = 0 }, () => { H.ln.value = 1 }], 'dry': [() => { U.wet.value = 0 }, () => { U.wet.value = 1 }], 'plain city': [() => T.allPlain(1), () => T.allPlain(0)] });
+    const tree = kids(o => o.isInstancedMesh && /LEAF/.test(o.material.userData?.def || '')), lines = kids(o => o.isLineSegments || o.isPoints || o.isSprite), moving = kids(o => o.isInstancedMesh && !tree.includes(o));
+    Object.assign(V, { 'no trees': [() => vis(tree, 0), () => vis(tree, 1)], 'no rain/glow': [() => vis(lines, 0), () => vis(lines, 1)], 'no instanced': [() => vis(moving, 0), () => vis(moving, 1)] });
+    const med = a => a.sort((x, y) => x - y)[a.length >> 1], res = []; one(); one(); ren.info.reset(); T.draw(); res.push(`calls ${ren.info.render.calls} tris ${(ren.info.render.triangles / 1e6).toFixed(2)}M ${ren.domElement.width}x${ren.domElement.height}`);
+    for (const n in V) { text.textContent = [...res, n + '...'].join('\n'); await wait(120); const a = [], b = []; try {
+      if (n === 'no post') { T.POST.on = false; await T.ripe(T.scene); T.POST.on = true } if (n === 'plain city') { T.allPlain(1); await T.ripe(T.scene, k ? k.rt : null); T.allPlain(0) }
+      V[n][0](); one(); one(); V[n][1](); one(); one();
+      for (let i = 0; i < 7; i++) { one(); a.push(one()); V[n][0](); one(); b.push(one()); V[n][1](); await wait(15) } } catch (e) { res.push(n + ' ' + String(e).slice(0, 60)); continue }
+      res.push(`${n}: ${med(a).toFixed(1)} -> ${med(b).toFixed(1)} ms`) }
+    text.textContent = ['DONE', ...res, foot()].join('\n'); window.__perfDone = text.textContent; copy.hidden = false; window.__hold = 0 };
   const calm = async () => { const t = performance.now(); await wait(2500); while (T.busy() && performance.now() - t < 25000) await wait(300); await wait(4000) }; // near detail built, quality settled
   (async () => {
     const t0 = performance.now(); while (document.getElementById('go')?.hidden !== false && performance.now() - t0 < 240000) await wait(300);
-    if (mode !== 'auto' && !sync) { while (T.st.mode === 'intro') await wait(300); await wait(1500); await run('free', 60); return done() }
+    if (mode !== 'auto' && mode !== 'ab' && !sync) { while (T.st.mode === 'intro') await wait(300); await wait(1500); await run('free', 60); return done() }
     await wait(1500); if (T.st.mode === 'intro') T.begin('walk'); if (sync) { own(); raf(tick) }
+    if (mode === 'ab') return ab();
     // Tapuach street, up and down at a walking pace
     const P = [[-64.8, 264.8], [-83.7, 223], [-91, 192.3], [-89.3, 186.1], [-83.9, 181.9], [-51.6, 178.3]], L = P.map((p, i) => i ? Math.hypot(p[0] - P[i - 1][0], p[1] - P[i - 1][1]) : 0), all = L.reduce((a, b) => a + b);
     const walk = () => { let u = 0, k = 1; frame = dt => { u += k * Math.min(dt, .1) * 5; if (u > all - 1) k = -1; if (u < 1) k = 1; let s = Math.max(.5, Math.min(all - .5, u)), i = 1; while (s > L[i] && i < P.length - 1) s -= L[i++]; const a = P[i - 1], b = P[i], f = s / L[i]; T.st.x = a[0] + (b[0] - a[0]) * f; T.st.z = a[1] + (b[1] - a[1]) * f; T.st.yaw = Math.atan2(-(b[0] - a[0]) * k, -(b[1] - a[1]) * k) } };
