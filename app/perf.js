@@ -34,8 +34,9 @@ export function perfHud(ren, T, mode) {
     const P = [[-64.8, 264.8], [-83.7, 223], [-91, 192.3], [-89.3, 186.1], [-83.9, 181.9], [-51.6, 178.3]], L = P.map((p, i) => i ? Math.hypot(p[0] - P[i - 1][0], p[1] - P[i - 1][1]) : 0), all = L.reduce((a, b) => a + b);
     const walk = () => { let u = 0, k = 1; frame = dt => { u += k * Math.min(dt, .1) * 5; if (u > all - 1) k = -1; if (u < 1) k = 1; let s = Math.max(.5, Math.min(all - .5, u)), i = 1; while (s > L[i] && i < P.length - 1) s -= L[i++]; const a = P[i - 1], b = P[i], f = s / L[i]; T.st.x = a[0] + (b[0] - a[0]) * f; T.st.z = a[1] + (b[1] - a[1]) * f; T.st.yaw = Math.atan2(-(b[0] - a[0]) * k, -(b[1] - a[1]) * k) } };
     const sc = (h, rain) => { T.setScene?.(rain ? 'storm' : 'calm'); T.setTime(h); if (T.WT_) Object.assign(T.WT_, rain ? { cloud: 1, rain: .8, snow: 0, wind: 6, fog: .15 } : { cloud: .15, rain: 0, snow: 0, wind: 3, fog: 0 }) };
-    for (const [n, h, rain, up] of [['street day', 12, 0, 0], ['street night rain', 21, 1, 0], ['above night rain', 21, 1, 1]]) {
+    for (const [n, h, rain, up, dir] of [['street day', 12, 0, 0], ['street night rain', 21, 1, 0], ['above night rain', 21, 1, 1], ...(sync || !T.POST.on ? [] : [['above, straight to screen', 21, 1, 1, 1]])]) {
       sc(h, rain); frame = null; T.setDrone(false); T.goTo(-83.7, 223, -.4);
       if (up) { T.setDrone(true); T.st.h = 90; let a = 0; frame = dt => { a += Math.min(dt, .1) * .12; T.st.h = 90; T.st.pitch = -.62; T.st.yaw = a; T.st.x = -80 + Math.sin(a) * 60; T.st.z = 223 + Math.cos(a) * 60 } } else walk();
+      if (dir) { window.__dir = 1; for (let i = 0; i < 100 && T.POST.k?.dir !== 2; i++) await wait(200) }
       await calm(); await run(n, 20) }
     frame = null; done() })() }
