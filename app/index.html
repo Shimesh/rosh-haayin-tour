@@ -202,7 +202,7 @@ body:has(#intro:not([hidden])) #labels{visibility:hidden}
 (()=>{const b=document.getElementById('inst'),native=location.hostname==='127.0.0.1'&&!!window.openExt,alone=matchMedia('(display-mode:standalone)').matches||navigator.standalone,ios=/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
 // a new version comes down by itself: at start, on return to the app and every half hour
 if('serviceWorker'in navigator&&!native&&!/\.invalid$/.test(location.hostname)){const s=navigator.serviceWorker;let had=!!s.controller,last=Date.now();
-let go=()=>{go=()=>{};s.register('sw.js',{updateViaCache:'none'}).then(r=>{const u=()=>{if(Date.now()-last>6e4){last=Date.now();r.update().catch(()=>{})}};document.addEventListener('visibilitychange',()=>document.hidden||u());setInterval(u,18e5)}).catch(()=>{});};window.__open=()=>setTimeout(()=>go(),/iP(hone|ad|od)/.test(navigator.userAgent)?45000:5000);setTimeout(()=>go(),9e4);
+let go=()=>{go=()=>{};s.register('sw.js',{updateViaCache:'none'}).then(r=>{const u=()=>{if(Date.now()-last>6e4){last=Date.now();r.update().catch(()=>{})}};document.addEventListener('visibilitychange',()=>document.hidden||u());setInterval(u,18e5)}).catch(()=>{});};window.__open=()=>setTimeout(()=>go(),/iP(hone|ad|od)/.test(navigator.userAgent)?45000:5000);setTimeout(()=>go(),9e5);
 s.addEventListener('controllerchange',()=>{const w=had;had=true;if(w)(function f(n){window.__fresh?window.__fresh():n&&setTimeout(f,500,n-1)})(120)})}
 let ask;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;b.hidden=false});addEventListener('appinstalled',()=>b.hidden=true);
 if(ios&&!alone)b.hidden=false;

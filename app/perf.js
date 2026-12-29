@@ -53,7 +53,7 @@ export function perfHud(ren, T, mode) {
     text.textContent = ['DONE', ...res, foot()].join('\n'); window.__perfDone = text.textContent; copy.hidden = false; window.__hold = 0 };
   const calm = async () => { const t = performance.now(); await wait(2500); while (T.busy() && performance.now() - t < 25000) await wait(300); await wait(4000) }; // near detail built, quality settled
   (async () => {
-    const t0 = performance.now(); while (document.getElementById('go')?.hidden !== false && performance.now() - t0 < 240000) await wait(300);
+    const t0 = performance.now(); while (document.getElementById('go')?.hidden !== false && performance.now() - t0 < 1800000) await wait(300);
     if (mode !== 'auto' && mode !== 'ab' && !sync) { while (T.st.mode === 'intro') await wait(300); await wait(1500); await run('free', 60); return done() }
     await wait(1500); if (T.st.mode === 'intro') T.begin('walk'); if (sync) { own(); raf(tick) }
     if (mode === 'ab') return ab();
