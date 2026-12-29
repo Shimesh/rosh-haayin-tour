@@ -2854,7 +2854,7 @@ const POST={on:(HERO.on?!LITE&&(!weak||touch):!weak&&!touch)&&!/[?&]plain/.test(
 function postInit(){const vs='varying vec2 u;void main(){u=position.xy*.5+.5;gl_Position=vec4(position.xy,0.,1.);}',q=new THREE.Mesh(new THREE.PlaneGeometry(2,2)),sc=new THREE.Scene,oc=new THREE.Camera;q.frustumCulled=false;sc.add(q);
  const rt=new THREE.WebGLRenderTarget(4,4,{type:THREE.HalfFloatType,samples:4,depthTexture:new THREE.DepthTexture(4,4,THREE.UnsignedIntType)}),ar=new THREE.WebGLRenderTarget(4,4,{depthBuffer:false}),
  ao=new THREE.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:{d:{value:rt.depthTexture},ip:{value:new THREE.Matrix4},p:{value:new THREE.Matrix4},s:{value:new THREE.Vector2}},vertexShader:vs,fragmentShader:`varying vec2 u;uniform highp sampler2D d;uniform mat4 ip,p;uniform vec2 s;
-  vec3 P(vec2 c){vec4 v=ip*vec4(vec3(c,textureLod(d,c,0.).r)*2.-1.,1.);return v.xyz/v.w;}
+  vec3 P(vec2 c){vec2 S=vec2(textureSize(d,0));c=(floor(c*S+.01)+.5)/S;vec4 v=ip*vec4(vec3(c,textureLod(d,c,0.).r)*2.-1.,1.);return v.xyz/v.w;}
   void main(){float z0=textureLod(d,u,0.).r;if(z0>=.9999999){gl_FragColor=vec4(1.);return;}vec3 c=P(u);float far=-c.z;if(far>95.){gl_FragColor=vec4(1.);return;}vec2 e=1./s;vec3 r=P(u+vec2(e.x,0.))-c,l=c-P(u-vec2(e.x,0.)),t=P(u+vec2(0.,e.y))-c,b=c-P(u-vec2(0.,e.y));vec3 n=normalize(cross(abs(r.z)<abs(l.z)?r:l,abs(t.z)<abs(b.z)?t:b));
    float R=mix(.55,1.5,smoothstep(3.,40.,far)),px=min(.09,R*p[1][1]*.5/far),as=s.x/s.y,o=0.,a=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))))*6.2832;
    for(int i=0;i<12;i++){float k=(float(i)+.5)/12.,q=a+float(i)*2.39996;vec3 v=P(u+vec2(cos(q)/as,sin(q))*px*sqrt(k))-c;float D=dot(v,v);o+=max(0.,dot(v,n)-.012*far*.12-.01)/(sqrt(D)+.02)*smoothstep(R*R*2.2,0.,D);}

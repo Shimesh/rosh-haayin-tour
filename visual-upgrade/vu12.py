@@ -10,3 +10,5 @@ _K("vec3 yh=p+r*hi;float er=","vec3 hv=VP(t)-p;if(dot(hv,(vec4(0.,1.,0.,0.)*vi).
 # bonnets and roofs are not wet ground
 _K("s.uniforms.hH=HERO.car;","s.uniforms.hH=HERO.car;s.uniforms.sM=HERO.am;")
 _K("s.fragmentShader='uniform sampler2D hH;varying float vHe;\\n'+s.fragmentShader.replace(","s.fragmentShader='uniform float sM;uniform sampler2D hH;varying float vHe;\\n'+s.fragmentShader.replace('#include <opaque_fragment>','#include <opaque_fragment>\\nif(sM>.5)gl_FragColor.a=.4;').replace(")
+# the half-size shade pass read the depth between two pixels and placed the point half a pixel away: horizontal stripes on the ground at your feet
+_K("vec3 P(vec2 c){vec4 v=ip*","vec3 P(vec2 c){vec2 S=vec2(textureSize(d,0));c=(floor(c*S+.01)+.5)/S;vec4 v=ip*")
