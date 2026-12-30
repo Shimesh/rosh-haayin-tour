@@ -5,3 +5,7 @@ for _f in ('pages/app/index.html','site5/index.html'):
     open(_f,'w').write(h)
 for _f in ('pages/app/index.html','site5/index.html'):
     h=open(_f).read(); i=h.rindex('</style>'); h=h[:i]+'body.atstop #plc,body.atstop .plcb{opacity:0!important}\n'+h[i:]; open(_f,'w').write(h)
+
+for _f in ('pages/app/index.html','site5/index.html'):
+    h=open(_f).read(); _a='פנים החנויות, הבמה וההופעה הם הדמיה.'; assert h.count(_a)==1
+    h=h.replace(_a,_a+' שוק ראש העין ומתחם הפודטראקים: לפי סרטוני השוק, צילומים במפות Google ותצלום אוויר. סידור הדוכנים ומיקום המשאיות הם הדמיה.'); open(_f,'w').write(h)
