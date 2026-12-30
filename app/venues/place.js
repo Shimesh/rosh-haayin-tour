@@ -29,8 +29,8 @@ const loc=(o,x,z)=>{const X=x-o.x,Z=z-o.z;return[X*o.c-Z*o.s,X*o.s+Z*o.c]},wor=(
 const within=(o,p,m=0)=>p[0]>o.b[0]-m&&p[0]<o.b[2]+m&&p[1]>o.b[1]-m&&p[1]<o.b[3]+m;
 let IN=null;const at=(x,z)=>{for(const o of L){const p=loc(o,x,z);if(within(o,p,.6)&&!(o.out&&o.out(p)))return[o,p]}return null};
 // ---------- where the floor is and what stops a walker
-const flo=(o,x,z,y)=>{let b=-1e9;for(const f of o.h.floors)if(x>=f[0]&&x<=f[2]&&z>=f[1]&&z<=f[3]){const h=f[6]==='z'?f[4]+(f[5]-f[4])*(z-f[1])/(f[3]-f[1]):f[6]==='x'?f[4]+(f[5]-f[4])*(x-f[0])/(f[2]-f[0]):f[4];if(h<=y+.62&&h>b)b=h}return b},Rr=.27;
-const blk=(o,x,z,y)=>o.h.col.some(c=>x>c[0]-Rr&&x<c[2]+Rr&&z>c[1]-Rr&&z<c[3]+Rr&&c[5]>y+.42&&c[4]<y+1.6);
+const flo=(o,x,z,y)=>{if(o.gy)return o.gy(x,z);let b=-1e9;for(const f of o.h.floors)if(x>=f[0]&&x<=f[2]&&z>=f[1]&&z<=f[3]){const h=f[6]==='z'?f[4]+(f[5]-f[4])*(z-f[1])/(f[3]-f[1]):f[6]==='x'?f[4]+(f[5]-f[4])*(x-f[0])/(f[2]-f[0]):f[4];if(h<=y+.62&&h>b)b=h}return b},Rr=.27;
+const blk=(o,x,z,y)=>o.solid?o.solid(x,z):o.h.col.some(c=>x>c[0]-Rr&&x<c[2]+Rr&&z>c[1]-Rr&&z<c[3]+Rr&&c[5]>y+.42&&c[4]<y+1.6);
 const ground=(x,z,y)=>{const q=at(x,z);if(!q)return null;const [o,p]=q;if(o.lift&&o.lift.on)return o.y+o.lift.y;const f=flo(o,p[0],p[1],y===undefined?0:y-o.y);return f>-50?o.y+f:null};
 const hit=(x,z,y)=>{const q=at(x,z);if(!q)return null;const [o,p]=q,b=y-o.y;if(o.lift&&o.lift.on){const l=o.lift;return Math.abs(p[0]-l.x)>.75||Math.abs(p[1]-l.z)>.97}const f=flo(o,p[0],p[1],b),g=f>-50?f:Math.min(b,GH(x,z)-o.y);if(f<=-50&&GH(x,z)-o.y<b-1.3)return true;return blk(o,p[0],p[1],g)};
 // ---------- people: each has a temper, a way through the place and something to do there
@@ -41,7 +41,7 @@ function crowd(o){const h=o.h;(h.stand||[]).forEach(([k,x,z,ry,y])=>o.npc.push({
 const turn=(n,a,r)=>{const d=Math.atan2(Math.sin(a-n.yaw),Math.cos(a-n.yaw));n.yaw+=d*Math.min(1,r);return Math.abs(d)};
 const speak=(o,n,t)=>{if(bub&&performance.now()<bubT)return;who=[o,n];bubT=performance.now()+2600;if(!bub){bub=document.createElement('div');bub.className='plcb';document.body.append(bub)}bub.textContent=t};
 function live(o,dt){const me=loc(o,st.x,st.z),my=(st.g??0)-o.y,P=o.npc;for(const n of P){const dx=me[0]-n.x,dz=me[1]-n.z,D=Math.hypot(dx,dz),same=Math.abs(my-n.y)<1.5;n.say-=dt;
-  if(n.fix){const a=D<3.4&&same?Math.atan2(dx,dz):n.home+Math.sin(performance.now()/3100+n.k)*.35;turn(n,a,dt*3);if(D<2.8&&same&&n.say<0){n.say=40;speak(o,n,rnd(o.kind==='fort'?['ברוכים הבאים לגן','משהו לשתות?']:['היי, אפשר לעזור?','ברוכים הבאים','יש גם מידות נוספות']))}continue}
+  if(n.fix){const a=D<3.4&&same?Math.atan2(dx,dz):n.home+Math.sin(performance.now()/3100+n.k)*.35;turn(n,a,dt*3);if(D<2.8&&same&&n.say<0){n.say=40;speak(o,n,rnd(o.say||(o.kind==='fort'?['ברוכים הבאים לגן','משהו לשתות?']:['היי, אפשר לעזור?','ברוכים הבאים','יש גם מידות נוספות'])))}continue}
   // someone friendly turns to you, says a word and walks on; nobody stands in your way
   if(n.greet>0){n.greet-=dt;turn(n,Math.atan2(dx,dz),dt*5);n.walk=Math.max(0,n.walk-dt*4);if(n.greet<=0)n.say=35+Math.random()*40;continue}
   if(same&&D<2.6&&D>1.2&&n.say<0&&Math.random()<n.see*dt*1.6&&-(Math.sin(st.yaw+o.a*0)*(wor(o,n.x,n.z)[0]-st.x)+Math.cos(st.yaw)*(wor(o,n.x,n.z)[1]-st.z))>0){n.greet=n.t==='rush'?.25:1.5+Math.random();speak(o,n,rnd(LINES[n.t]||LINES.stroll));continue}
@@ -70,4 +70,6 @@ let T=0,pl=0;function step(dt,drone){T+=dt;lum(LUM);const walk=!drone&&st.mode!=
  let b=null,m=1;if(IN)for(const q of IN.h.info||[]){const p=loc(IN,st.x,st.z),d=Math.hypot(q[0]-p[0],q[1]-p[1])/q[2];if(d<m&&Math.abs((q[5]||0)-((st.g??0)-IN.y))<2.4){m=d;b=q}}if(b!==shown){shown=b;say(b)}
  if(bub){const on=who&&performance.now()<bubT&&walk;if(on){const [x,z]=wor(who[0],who[1].x,who[1].z);Tv.set(x,who[0].y+who[1].y+1.98,z).project(cam);const vis=Tv.z<1&&Math.abs(Tv.x)<1.1;bub.style.opacity=vis?1:0;bub.style.transform=`translate(${(Tv.x*.5+.5)*innerWidth}px,${Math.max(60,(-Tv.y*.5+.5)*innerHeight)}px) translate(-50%,-100%)`}else bub.style.opacity=0}
  return L.some(o=>o.dirty&&!(o.dirty=0))}
-return{load,step,hit,ground,L,HO,inside:()=>IN,loc,wor,near:(x,z,r)=>L.find(o=>{const p=loc(o,x,z);return within(o,p,r)}),set:(o,x,z,y=0)=>{const [X,Z]=wor(o,x,z);st.x=X;st.z=Z;st.g=o.y+y}}}
+// a place without walls of its own: it brings its floor, its obstacles and its people
+const join=o=>{Object.assign(o,{c:1,s:0,npc:o.npc||[]});L.push(o)},people=(o,N,E,n,k0)=>{const adj=N.map(()=>[]);for(const [a,b] of E){adj[a].push(b);adj[b].push(a)}for(let i=0;i<n;i++){const a=(i*7+(Math.random()*3|0))%N.length;if(!adj[a].length)continue;const b=rnd(adj[a]),f=Math.random();o.npc.push({k:k0+i*3+1,x:N[a][0]+(N[b][0]-N[a][0])*f,z:N[a][1]+(N[b][1]-N[a][1])*f,y:N[a][2],yaw:Math.random()*6,N,adj,at:a,to:b,off:(Math.random()-.5)*2.2,...TMP[i%4],ph:Math.random(),wait:Math.random()*3,say:Math.random()*20,walk:0})}};
+return{join,people,load,step,hit,ground,L,HO,inside:()=>IN,loc,wor,near:(x,z,r)=>L.find(o=>{const p=loc(o,x,z);return within(o,p,r)}),set:(o,x,z,y=0)=>{const [X,Z]=wor(o,x,z);st.x=X;st.z=Z;st.g=o.y+y}}}
