@@ -150,7 +150,8 @@ const MKT=(()=>{
  M.where=()=>{const [u,v]=uv(st.x,st.z);return roofed(u,v)||u>-9&&u<0&&v>3&&v<65?'שוק ראש העין':rad(st.x,st.z)<19?'מתחם הפודטראקים':null};
  // ---------- the two tours
  const bend=(L,k=.28)=>{for(let r=0;r<2;r++){const o=[L[0]];for(let i=1;i<L.length-1;i++){const a=L[i-1],b=L[i],c=L[i+1],f=(p,q)=>{const l=Math.hypot(q[0]-p[0],q[1]-p[1]),m=Math.min(k,1.6/l);return[p[0]+(q[0]-p[0])*(1-m),p[1]+(q[1]-p[1])*(1-m)]};o.push(f(a,b),f(c,b))}o.push(L[L.length-1]);L=o}const p=[];for(let i=0;i<L.length-1;i++){const a=L[i],b=L[i+1],l=Math.hypot(b[0]-a[0],b[1]-a[1]);for(let s=0;s<l;s+=1)p.push([a[0]+(b[0]-a[0])*s/l,a[1]+(b[1]-a[1])*s/l])}p.push(L[L.length-1]);const o=[p[0]];for(const q of p)if(Math.hypot(q[0]-o[o.length-1][0],q[1]-o[o.length-1][1])>.72)o.push(q);return o};
- const V_='סרטוני השוק בטיקטוק',MV='מעריב, נובמבר 2026';
+
+ M.bend=bend;const V_='סרטוני השוק בטיקטוק',MV='מעריב, נובמבר 2026';
  const a=k=>(k+.5)*w;M.tours=()=>{const Q=(...l)=>l.map(([u,v])=>A.at(u,v)),Y=(...l)=>l.map(([u,v])=>C0.at(u,v));
   const T1={name:'שוק ראש העין',mk:1,v:2.1,hr:9.2,p:bend(Q([-4.6,-33],[-4.6,-14.6],[1,-13.2],[20,-12],[a(3),-9.6],[a(3),26],[a(2),26],[a(2),54],[a(4),54],[a(4),82],[a(6),82],[a(6),26],[a(5),26],[a(5),-9.5],[a(5)-4,-11])),s:0,at:[
    [A.at(4,-13),A.at(-6.5,-15.2),1.75,'השער','כל יום שישי מ-6:30 בבוקר אלפי אנשים נכנסים לכאן, רבים מהם מחוץ לעיר. כבר ב-8:00 החניון הסמוך מלא. בשאר ימי השבוע השוק סגור.',V_+', '+MV],
@@ -169,6 +170,7 @@ const MKT=(()=>{
    [...s('הפסיכי',-.6,7.8,1.75,-1.1),'הפסיכי','המבורגרים וקריספי צ׳יקן, 5 כוכבים ב-65 ביקורות. המשאית הסגולה עם הלהבות.','מפות Google, דצמבר 2026'],
    [...s('ALFONSO',.2,7.4),'ALFONSO','קרון כסוף מעוגל. אסאדו ושניצל, ישר מהעשן.',V_],
    [[Bx,Bz],C0.at(-9.2,7.2),1.7,'בר בשוק','לב המתחם: בר מרובע מתחת לעשרה מפרשי צל שנפתחים מעמוד אחד. קוקטיילים, בירה מהחבית וסנגריה חמה. בערב נדלקות שרשראות האור.','אתר הבר, '+V_]]};
-  for(const T of [T1,T2]){T.st=[];let from=0;for(const [q,v,h,n,t,src] of T.at){if(h>5){const p0=A.at(a(2)+2,26);let d=1e9,s=from;for(let i=from;i<T.p.length;i++){const k=Math.hypot(T.p[i][0]-p0[0],T.p[i][1]-p0[1]);if(k<d-.05){d=k;s=i}}from=s+3;T.st.push({s,d,n,x:q[0],z:q[1],t,src,v:[v[0],-v[1],h],r:1,cut:1,ty:5});continue}let d=1e9,s=from;for(let i=from;i<T.p.length-3;i++){const k=Math.hypot(T.p[i][0]-v[0],T.p[i][1]-v[1]);if(k<d-.05){d=k;s=i}}from=s+3;T.st.push({s:Math.max(1,s),d,n,x:q[0],z:q[1],t,src,v:[v[0],-v[1],h],r:1})}}return[T1,T2]};
+  return[T1,T2]};
+ M.stops=TT=>{for(const T of TT){T.st=[];let from=0;for(const [q,v,h,n,t,src] of T.at){if(h>5){const p0=A.at(a(2)+2,26);let d=1e9,s=from;for(let i=from;i<T.p.length;i++){const k=Math.hypot(T.p[i][0]-p0[0],T.p[i][1]-p0[1]);if(k<d-.05){d=k;s=i}}from=s+3;T.st.push({s,d,n,x:q[0],z:q[1],t,src,v:[v[0],-v[1],h],r:1,cut:1,ty:5});continue}let d=1e9,s=from;for(let i=from;i<T.p.length-3;i++){const k=Math.hypot(T.p[i][0]-v[0],T.p[i][1]-v[1]);if(k<d-.05){d=k;s=i}}from=s+3;T.st.push({s:Math.max(1,s),d,n,x:q[0],z:q[1],t,src,v:[v[0],-v[1],h],r:1})}}return TT};
  return M})();
 MKT.level();
