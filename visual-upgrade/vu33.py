@@ -1,0 +1,19 @@
+# 9.2: the terraced houses of the older neighbourhoods: under one outline stand several homes, each pair with its own tiled roof, a lower white terrace beside it and a party wall between
+_K("function levyH(",r"""function rowH(g,gl,b,P,ox,oz,top,low,seed,hi,signs){const d=(i,j)=>Math.hypot(P[i][0]-P[j][0],P[i][1]-P[j][1]),o=d(0,1)+d(2,3)>=d(1,2)+d(3,0)?0:1,[A,B,C,D]=[0,1,2,3].map(i=>P[(i+o)%4]),L=(d(o,(o+1)%4)+d((o+2)%4,(o+3)%4))/2,W=(d((o+1)%4,(o+2)%4)+d((o+3)%4,o))/2;
+ if(L*W<225||W<9.5||L>75)return false;const q=rng(seed+53),fh=b[0]==='house'?3:3.05,fl=Math.max(2,Math.floor(b[1])),Q=(u,v)=>{const x=A[0]+(B[0]-A[0])*u,z=A[1]+(B[1]-A[1])*u,X=D[0]+(C[0]-D[0])*u,Z=D[1]+(C[1]-D[1])*u;return[x+(X-x)*v,z+(Z-z)*v]},R4=(a,c,e,f)=>[Q(a,e),Q(c,e),Q(c,f),Q(a,f)];
+ const two=W>18.5,n=Math.max(two||L<19?1:2,Math.round(L/(two?12.5:13.5))),F=[ox+b[3][0]/10,oz-b[3][1]/10];let best=null;const list=[],cells=[],side=q()<.5?0:1;
+ for(const row of two?[0,1]:[0])for(let i=0;i<n;i++){const v0=two?row*.5:0,v1=two?v0+.5:1,H1=v1-v0,D_=W*H1,s=two?(row?0:1):(L<19?(side+i)%2:side),k=(D_>13?.56:.62)+(((i*7+row*3+seed)%3)-1)*.05,j=(i%2?1:0)*.55/D_*H1,a=i/n+.0008,c=(i+1)/n-.0008,cut=H1*k,U=s?[v0+j,v0+cut+j]:[v1-cut-j,v1-j],T=s?[v0+cut+j,v1]:[v0,v1-cut-j];
+  cells.push([i,U,T]);list.push([R4(a,c,...U),fl,1]);const w=c-a,sp=q();if(sp<.45)list.push([R4(a,c,...T),fl-1,0]);else{const m=a+w*(.42+q()*.16);list.push([R4(a,m,...T),fl-1,0]);list.push([R4(m,c,T[0]+(s?0:.12*H1*(sp>.7?1:0)),T[1]-(s?.12*H1*(sp>.7?1:0):0)),Math.max(1,fl-1-(sp>.8&&fl>2?1:0)),0])}}
+ for(const l of list){const p=l[0],x=(p[0][0]+p[2][0])/2-F[0],z=(p[0][1]+p[2][1])/2-F[1],e=x*x+z*z;if(!best||e<best[0])best=[e,l]}
+ for(const l of list)block(g,gl,[b[0],l[1],l[0],b[3],l===best[1]?b[4]:null,b[7],b[8]],ox,oz,rng(seed),hi,signs,{F0:top-.12,low,tile:!!l[2],bare:1,...(l===best[1]?{main:1}:{wing:1})});
+ g.oy=top-.12;const wall=(u,v0,v1,y0,y1)=>{const p=Q(u,v0),z=Q(u,v1),l=Math.hypot(z[0]-p[0],z[1]-p[1]);if(l<1)return;const t=[(z[0]-p[0])/l,(z[1]-p[1])/l],m=[(p[0]+z[0])/2,(p[1]+z[1])/2],nn=[-t[1],t[0]];g.box([m[0]-nn[0]*.12,m[1]-nn[1]*.12],t,nn,l,.24,y0,y1,'#f3efe6',PLAST,2.4,false)};
+ const tx=[(B[0]-A[0])/L,(B[1]-A[1])/L],td=[-tx[1],tx[0]],bx=(u,v,w,D_,y0,y1,c,l=WHITE,k=1)=>{const p=Q(u,v);g.box([p[0]-td[0]*D_/2,p[1]-td[1]*D_/2],tx,td,w,D_,y0,y1,c,l,k,false)};
+ for(const [i,U,T] of cells){if(i)for(const w of [[...U,fl*fh-.4,fl*fh+.55],[...T,(fl-1)*fh,(fl-1)*fh+2]])wall(i/n,w[0]+.02,w[1]-.02,w[2],w[3]);
+  const y=(fl-1)*fh+.32,vm=(T[0]+T[1])/2,dv=(T[1]-T[0])*W,um=(i+.25+q()*.1)/n;if(dv<2.2||fl<2)continue;
+  if(q()<.75){const s2=q()<.5?.22:.78,u=(i+s2)/n;bx(u,vm,1.15,.5,y+1.15,y+1.62,'#eceff0');for(const e of [-.45,.45])bx(u+e/L,vm,.05,.5,y,y+1.15,'#9aa1a5');const p=Q(u,vm),o=dv>3.4?1.5:1.1;for(const sg of [1])g.quad([p[0]-tx[0]*.95+td[0]*.3,y+1.1,p[1]-tx[1]*.95+td[1]*.3],[p[0]+tx[0]*.95+td[0]*.3,y+1.1,p[1]+tx[1]*.95+td[1]*.3],[p[0]+tx[0]*.95+td[0]*o,y+.25,p[1]+tx[1]*.95+td[1]*o],[p[0]-tx[0]*.95+td[0]*o,y+.25,p[1]-tx[1]*.95+td[1]*o],'#2b3b52',WHITE)}
+  if(hi&&q()<.4){const H2=y+2.45,w=Math.min(3.4,L/n*.36),dd=Math.min(2.8,dv-.8),c=q()<.5?'#8a6342':'#f1efe9';for(const e of [-1,1])for(const f of [-1,1])bx(um+e*(w/2-.08)/L,vm+f*(dd/2-.08)/W,.11,.11,y,H2,c);for(const f of [-1,1])bx(um,vm+f*(dd/2-.08)/W,w,.1,H2-.14,H2,c);for(let k=0;k<7;k++)bx(um+(k/6-.5)*(w-.1)/L,vm,.07,dd,H2,H2+.08,c)}
+  if(hi)for(let k=0;k<3;k++)if(q()<.6)bx((i+.12+q()*.76)/n,q()<.5?T[0]+.7/W:T[1]-.7/W,.45+q()*.6,.45,y,y+.7+q()*.5,['#d6e6b8','#c4d8a4','#e2efc8'][q()*3|0],HEDGE,1.2)}
+ g.oy=gl.oy=0;
+ return true}
+function levyH(""")
+_K(" if(b[0]==='house'&&b[1]===2.5){const t4="," if(b[5]===1&&!b[6]&&P.length===4&&b[1]>=2&&b[1]<5&&(b[0]==='house'||b[0]==='apt')&&!LITE&&!(b[7]>39)&&Math.hypot(P[0][0]+83,P[0][1]-223)>100&&rowH(g,gl,b,P,ox,oz,top,low,seed,hi,signs))return;\n if(b[0]==='house'&&b[1]===2.5){const t4=")
