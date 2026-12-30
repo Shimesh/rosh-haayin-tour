@@ -1,0 +1,26 @@
+ /* ===== 4.3: what is left of the British maintenance base: brick halls under barrel roofs, with buttresses along the walls ===== */
+ {const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],face=(a,b,c,d,o,col,l,w,h)=>{const x=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],y=[c[0]-a[0],c[1]-a[1],c[2]-a[2]],n=[x[1]*y[2]-x[2]*y[1],x[2]*y[0]-x[0]*y[2],x[0]*y[1]-x[1]*y[0]];dot(n,o)>0?g.quad(a,b,c,d,col,l,w,h):g.quad(b,a,d,c,col,l,w,h)};
+ // bays side by side share a wall; each has its own vault. o: {side,gable,roof,layer,step,ends}
+ const hall=(X,Y,deg,L,bays,h,rise,o)=>{const f=fr(X,Y,deg),W=bays.reduce((a,b)=>a+b,0),P=f.R(-L/2,-W/2,L/2,W/2),[lo,e]=span(P);solidP(P);const V=(u,v,y)=>{const p=f.at(u,v);return[p[0],e+y,p[1]]},N=(u,v,y)=>[f.t[0]*u+f.n[0]*v,y,f.t[1]*u+f.n[1]*v],B=(u,v,w,d,a,b,c,l,s)=>f.B(u,v,w,d,e+a,e+b,c,l,s),Z0=lo-e-.4;
+  const bl=o.brick?BRICKS:PLAST,bs=o.brick?.42:2.6;let v0=-W/2;bays.forEach((w,q)=>{const r=o.rises?.[q]??rise,vc=v0+w/2,R=(w*w/4+r*r)/(2*r),A=Math.asin(Math.min(1,w/2/R)),n=14,at=t=>[vc+Math.sin(t)*R,h+Math.cos(t)*R-(R-r)];
+   for(let k=0;k<n;k++){const t0=-A+2*A*k/n,t1=-A+2*A*(k+1)/n,a=at(t0),b=at(t1),tm=(t0+t1)/2,K=Math.round(L/(o.rib||4.9));for(let s=0;s<K;s++){const u0=-L/2+L*s/K,u1=-L/2+L*(s+1)/K,c=(s%2&&o.roof2)||o.roof;face(V(u0,a[0],a[1]),V(u1,a[0],a[1]),V(u1,b[0],b[1]),V(u0,b[0],b[1]),N(0,Math.sin(tm),Math.cos(tm)),c,o.tin?SLAT:PLAST,L/K/1.2,R*2*A/n/1.2)}
+    // the brick gables stand a little above the roof they close
+    for(const u of [-1,1]){const U=u*L/2,up=.24,a2=[a[0],a[1]+up],b2=[b[0],b[1]+up];face(V(U,a[0],h),V(U,b[0],h),V(U,b2[0],b2[1]),V(U,a2[0],a2[1]),N(u,0,0),o.gable,bl,Math.abs(b[0]-a[0])/bs,Math.max(.1,(a[1]+b[1])/2-h)/bs);const Ui=U-u*.34;face(V(Ui,a[0],h),V(Ui,b[0],h),V(Ui,b2[0],b2[1]),V(Ui,a2[0],a2[1]),N(-u,0,0),o.gable,bl,.4,.4);face(V(U+u*.05,a2[0],a2[1]),V(U+u*.05,b2[0],b2[1]),V(Ui,b2[0],b2[1]),V(Ui,a2[0],a2[1]),N(0,Math.sin(tm),Math.cos(tm)),'#a59b88',PLAST,.3,.2)}}
+   for(const u of [-1,1])B(u*(L/2-.17),vc,.34,w,Z0,h,o.gable,bl,bs);v0+=w});
+  for(const s of [-1,1]){const c=s<0?o.side:o.side2||o.side;B(0,s*(W/2-.17),L,.34,Z0,h,c,o.sideBrick?bl:PLAST,o.sideBrick?bs:2.6);B(0,s*(W/2+.1),L+.1,.3,h-.05,h+.12,'#8f897c',PLAST,2);const K=Math.round(L/(o.step||4));for(let k=0;k<=K;k++){const u=-L/2+.3+(L-.6)*k/K;B(u,s*(W/2+.24),.55,.5,Z0,h*.62,c,o.sideBrick?bl:PLAST,o.sideBrick?bs:2.6);B(u,s*(W/2+.13),.5,.28,h*.62,h*.93,c,o.sideBrick?bl:PLAST,o.sideBrick?bs:2.6)}}
+  // openings: [face 's' long side / 'e' end, sign, position, width, y0, y1, colour, bars]
+  for(const [k,s,p,w,a,b,c,z] of o.open||[]){const put=(q,d,ww,y0,y1,col,l=PLAST)=>k==='s'?B(q,s*(W/2+d),ww,.06,y0,y1,col,l,1):B(s*(L/2+d),q,.06,ww,y0,y1,col,l,1);put(p,.03,w+.2,a-.08,b+.08,'#8b8371');put(p,.06,w,a,b,c,z===2?SLAT:PLAST);if(z===1)for(let q=-w/2+.16;q<w/2;q+=.17)put(p+q,.1,.025,a,b,'#2c2a28')}
+  return{f,e,B,V,N,W}};
+ const GL='#3d4a50',GR='#4f8a72';
+ // the museum and Yad LaBanim: grey ribbed roof (2026 aerial), brown plaster, green iron doors, a white sign above them
+ {const w=[];for(let u=-20;u<=20;u+=8)if(Math.abs(u+4)>3)w.push(['s',-1,u,1.7,1.5,3.1,GL,1]);for(let u=-20;u<=20;u+=8)w.push(['s',1,u,1.7,1.9,3.1,GL,1]);
+  const m=hall(-1576.3,-132.4,10.6,48.6,[18.4],4.4,3.3,{side:'#a08c7c',gable:'#e6dcc3',roof:'#b9bcba',roof2:'#c3c6c4',tin:1,step:4.1,rib:4.9,open:[['s',-1,-5.9,2.1,.05,3.1,'#2f4f49',2],['s',-1,-3.1,2.1,.05,3.1,'#2f4f49',2],['e',-1,0,2.4,.05,2.7,'#2f4f49',2],...w]});m.B(-4.5,-m.W/2-.12,5.8,.08,3.3,3.95,'#f2efe6',PLAST,2)}
+ // cinema Yarkon: new grey roof, sand plaster, and the open porch where tickets were sold
+ {const m=hall(-2153.4,-7.4,86.9,30,[14.5],4.5,3.4,{side:'#d8bf94',gable:'#d9c299',roof:'#9fa4a7',tin:1,step:4.3,open:[['e',-1,-2.6,1.8,.05,2.5,'#4a3a2c',2],['e',-1,2.6,1.8,.05,2.5,'#4a3a2c',2],['e',-1,0,1.1,1.1,1.9,'#2d2a26'],...[-9,-1,7].flatMap(u=>[['s',-1,u,1.5,2.5,3.3,GL],['s',1,u,1.5,2.5,3.3,GL]])]});
+  m.B(-17.9,0,5.8,11,3.05,3.4,'#e4d3ae',PLAST,3);for(const v of [-5.1,-1.8,1.8,5.1])m.B(-20.5,v,.34,.34,-.6,3.05,'#dcc79c',PLAST,1);m.B(-20.5,-3.45,.12,3.3,-.4,.95,'#dcc79c',PLAST,1)}
+ // Beit HaPoel: two unequal vaults, yellow brick gables, the long wall painted red
+ hall(-2211.2,-11.2,88,20,[7.4,9.1],4.6,2.6,{rises:[2,2.9],brick:1,side:'#b7604f',side2:'#d9c9a0',gable:'#dcc88f',roof:'#e2dccb',roof2:'#dad3c0',step:4,open:[['s',-1,-6,1.1,.05,2.2,'#6a5a4c',2],['s',-1,-2,1.5,1.2,2.3,GL,1],['s',-1,2.4,1.1,.05,2.2,'#6a5a4c',2],['s',-1,6.4,1.5,1.2,2.3,GL,1],['e',-1,3.4,1.1,.05,2.3,'#4a423b',2],['e',1,3.4,1.1,.05,2.3,'#4a423b',2],['e',1,-4,1.4,1.3,2.3,GL,1]]});
+ // the tobacco factory: a row of brick vaults with their gables to the street, green doors and rusty roofs
+ hall(-2009.2,593.7,0,13,[6.5,6.5],4.2,2.1,{brick:1,sideBrick:1,side:'#d3bf98',gable:'#d8c6a0',roof:'#7c5a48',roof2:'#8a6652',tin:1,step:4.3,open:[['e',1,-4.4,1.2,.05,2.4,GR,2],['e',1,-2.1,1.8,1.2,2.2,GL,1],['e',1,1.6,1.8,1.2,2.2,GL,1],['e',1,4.3,1.2,.05,2.4,GR,2],['e',1,-3.2,1.5,3.6,4.5,'#c9b68f'],['e',1,3.2,1.5,3.6,4.5,'#c9b68f']]});
+ hall(-2010.2,581.2,0,10.6,[3.7,3.7,3.7],2.9,1,{brick:1,sideBrick:1,side:'#cdb890',gable:'#d2bf98',roof:'#75665a',tin:1,step:3.6,open:[['e',1,-3.7,1.3,.05,2.1,GR,2],['e',1,0,1.3,.05,2.1,GR,2],['e',1,3.7,1.2,1,1.9,GL,1]]});
+ done()}

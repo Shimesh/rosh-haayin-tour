@@ -1,0 +1,30 @@
+# ---------- the living city (src2/live.js): hooks in the engine
+R("sunD:{value:new THREE.Vector3(0,1,0)}};","sunD:{value:new THREE.Vector3(0,1,0)},wet:{value:0},snow:{value:0},wind:{value:1}};")
+R("s.uniforms.night=U.night;s.uniforms.cont=U.cont;\n","s.uniforms.night=U.night;s.uniforms.cont=U.cont;s.uniforms.wet=U.wet;s.uniforms.snow=U.snow;\n")
+R("'precision highp sampler2DArray;uniform float cont;","'precision highp sampler2DArray;uniform float wet,snow;uniform float cont;")
+R("normal=normalize(T*k*m.x+B*k*m.y+N*m.z);}}`)","normal=normalize(T*k*m.x+B*k*m.y+N*m.z);}\n  if(wet+snow>.01){float up=(vec4(N,0.)*viewMatrix).y,f=smoothstep(.35,.85,up),pd=smoothstep(.97,1.1,mac)*step(L,2.5);diffuseColor.rgb*=1.-wet*(.12+f*.34);float hd=step(L,2.5);roughnessFactor=mix(roughnessFactor,mix(mix(.95,.36,hd),.05,pd),wet*f);normal=normalize(mix(normal,N,wet*f*max(pd,.6)));float sn=clamp(snow*1.7*f-(L<.5?.42:.1)+(mac-1.)*.5,0.,1.);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.86,.89,.94),sn);roughnessFactor=mix(roughnessFactor,.85,sn);normal=normalize(mix(normal,N,sn*.8));}}`)")
+R("s.uniforms.cont=U.cont;s.vertexShader='varying float vY;","s.uniforms.cont=U.cont;s.uniforms.snow=U.snow;s.uniforms.wet=U.wet;s.vertexShader='varying float vY;")
+R("s.fragmentShader='uniform float cont;varying float vY;\\n'+s.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>","s.fragmentShader='uniform float cont,snow,wet;varying float vY;\\n'+s.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>\n diffuseColor.rgb=mix(diffuseColor.rgb*(1.-wet*.38),vec3(.86,.89,.94),snow*.82);")
+R("const sway=s=>{s.uniforms.time=U.time;s.vertexShader='uniform float time;","const sway=s=>{s.uniforms.time=U.time;s.uniforms.wind=U.wind;s.vertexShader='uniform float time,wind;")
+R("transformed.x+=sin(time*1.3+ph+position.y)*.018*position.y;transformed.z+=sin(time*1.7+ph+position.x*2.)*.012*position.y;","transformed.x+=(sin(time*1.3+ph+position.y)+max(0.,wind-1.3)*.55)*.018*wind*position.y;transformed.z+=sin(time*1.7+ph+position.x*2.)*.012*wind*position.y;")
+# the sky: two photographs of the same sky blended, turned so that their sun stands where the sun is, under clouds or fog
+i0=s.index("uniforms:{m:{value:null},h:{value:new THREE.Color},g:{value:1}}"); s=s.replace("uniforms:{m:{value:null},h:{value:new THREE.Color},g:{value:1}}","uniforms:{m:{value:null},m2:{value:null},k:{value:0},r1:{value:0},r2:{value:0},cl:{value:0},fg:{value:0},gc:{value:new THREE.Color},h:{value:new THREE.Color},g:{value:1},g2:{value:1}}")
+R("uniform sampler2D m;uniform vec3 h;uniform float g;void main(){vec3 v=normalize(d);vec2 u=vec2(atan(v.z,v.x)*.15915494+.5,.5+asin(clamp(v.y,.004,1.))/3.14159265);vec3 k=textureLod(m,u,0.).rgb*g;k=mix(h,k,smoothstep(-.002,.03,v.y));gl_FragColor=vec4(k,1.);",
+"uniform sampler2D m,m2;uniform vec3 h,gc;uniform float g,g2,k,r1,r2,cl,fg;void main(){vec3 v=normalize(d);vec2 u=vec2(atan(v.z,v.x)*.15915494+.5,.5+asin(clamp(v.y,.004,1.))/3.14159265);vec3 q=vec3(0.);if(k<.999)q+=textureLod(m,u+vec2(r1,0.),0.).rgb*g*(1.-k);if(k>.001)q+=textureLod(m2,u+vec2(r2,0.),0.).rgb*g2*k;if(cl>.01){float w=0.,a=.5;vec2 p=v.xz/(v.y+.22)*1.3;for(int i=0;i<4;i++){w+=a*(sin(p.x*1.7+sin(p.y*1.3))*sin(p.y*1.9+sin(p.x*1.1))*.5+.5);p=mat2(1.6,1.2,-1.2,1.6)*p+3.1;a*=.5;}q=mix(q,gc*(.72+w*.5),cl);}q=mix(h,q,smoothstep(-.002,.03+fg*.7,v.y)*(1.-fg*.55));gl_FragColor=vec4(q,1.);")
+i=s.index("const hour=()=>+new Intl"); j=s.index("\n",i); s=s[:i]+s[j:]
+R("addScaledVector(TIMES[now].dir,high","addScaledVector(SUND,high")
+R("scene.fog.near=v||st.mode==='intro'?700:220;scene.fog.far=v||st.mode==='intro'?7500:weak||tier?2600:4200;","fogRange();if(!v){FOL=null;if(ORB)stopOrbit()}")
+R("b.visible=h.visible=now!=='day'","b.visible=h.visible=paint.lit??now!=='day'")
+R("Math.round(nearW/(weak?170:105))","Math.round(nearW/(weak?170:105)*(.3+.85*dens(clockH)))")
+R("e.c>1&&Math.random()<.06?4:","e.c>1&&!LIVE.n&&!DAY.on&&Math.random()<.06?4:")
+R("step(dt);if(st.mode!=='intro'){traffic(dt)","alive(dt);step(dt);if(st.mode!=='intro'){traffic(dt)")
+# labels: buses carry their line number, also at street level
+R("const show=named&&(drone||st.mode==='intro');","const foot=!drone&&st.mode!=='intro',show=foot?LIVE.tags.length>0:named||LIVE.tags.length>0;")
+R("for(const t of TAGS){if(st.mode==='intro'&&t.r===3)continue;const D=","for(const t of foot?LIVE.tags:named?LIVE.tags.concat(TAGS):LIVE.tags){if(st.mode==='intro'&&t.r===3)continue;const D=")
+R("if(t.r===4?alt>190","if(t.r===7?t.D>30000:t.r===6?D>(foot?190:500+alt*2.2)||DAY.on&&(alt>420||D>900):t.r===4?alt>190")
+R("onclick=()=>{const t=e._t;if(t){","onclick=()=>{const t=e._t;if(t&&t.r===6){follow(t.b);return}if(t&&t.r===7){lookAir(t.a);return}if(t){")
+R("if(t&&e._t!==t){e._t=t;e.textContent=t.n;","if(t&&(e._t!==t||e._n!==t.n)){e._t=t;e._n=t.n;e.textContent=t.n;")
+R("window.__back=()=>{","window.__back=()=>{if(DAY.on){dayUI(false);return true}if(!$('play').hidden){playOpen(false);return true}")
+R("setTime('now');view(false);\n",open('src2/live.js').read()+open('src2/planes.js').read().replace('@PLANES@',open('src2/planes_url.txt').read().strip())+"\nsetTime('now');view(false);\n")
+R("$('intro').classList.add('ready');","await cityLights();$('intro').classList.add('ready');")
+R("plan();requestAnimationFrame(frame);","plan();fromLink();requestAnimationFrame(frame);")

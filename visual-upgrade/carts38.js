@@ -1,0 +1,23 @@
+ // ---- the coffee carts of the city, by Google Maps, press and the aerial photo of 2026. Their places are real; the shape and colours are simplified
+ {const cart=(n,sub,x,y,deg,o={})=>{const z=-y,a=deg*Math.PI/180,t=[Math.cos(a),-Math.sin(a)],f=[Math.sin(a),Math.cos(a)],e=H(x,z),w=o.w||5.2,d=o.d||2.2,at=(u,v)=>[x+t[0]*u+f[0]*v,z+t[1]*u+f[1]*v],B=(u,v,W,D,y0,y1,c,l=PLAST,s=2)=>g.box(at(u,v-D/2),t,f,W,D,e+y0,e+y1,c,l,s);const c=o.c||'#f1ece2',k=o.k||'#26292d';
+   // the cart: floor, back, sides, roof; the front is open above the counter
+   B(0,0,w,d,.42,.55,'#3a3d41');B(0,-d/2+.05,w,.1,.55,2.75,c,o.wood?SLAT:PLAST,1.2);for(const s of [-1,1])B(s*(w/2-.05),0,.1,d,.55,2.75,c,o.wood?SLAT:PLAST,1.2);B(0,d/2-.05,w,.1,.55,1.3,c,o.wood?SLAT:PLAST,1.2);B(0,0,w+.2,d+.2,2.75,2.88,k);B(0,d/2+.16,w-.5,.42,1.26,1.32,'#b98a55',SLAT,1);
+   B(0,0,w-.3,.5,1.3,1.32,'#d9d6cf');for(let i=0;i<5;i++)B(-w/2+.8+i*(w-1.6)/4,-d/2+.3,.5,.3,1.5+(i%2)*.4,1.9+(i%2)*.4,['#c9a06a','#e9e4d8','#8a4a2c','#d9d2c2','#5c6a58'][i]);B(w*.2,-.2,.7,.5,1.32,1.75,'#b9bec3');B(-w*.25,-.2,.4,.4,1.32,1.6,'#22252a');
+   for(const s of [-1,1])for(const v of [-1,1])cyl(...at(s*w*.24,v*(d/2-.12)),.0,e,e,'#000');for(const s of [-1,1]){B(s*w*.22,d/2+.02,.62,.16,.05,.66,'#1b1c1e');B(s*w*.22,-d/2-.02,.62,.16,.05,.66,'#1b1c1e')}
+   // the awning in stripes and the lamps under it
+   const p=(u,v,h)=>{const q=at(u,v);return[q[0],e+h,q[1]]},N=8;for(let i=0;i<N;i++){const u0=-w/2+w*i/N,u1=-w/2+w*(i+1)/N,cc=i%2?'#f7f3ea':o.aw||'#c9853a';g.quad(p(u0,d/2+1.5,2.3),p(u1,d/2+1.5,2.3),p(u1,d/2,2.72),p(u0,d/2,2.72),cc,WHITE);g.quad(p(u1,d/2+1.5,2.29),p(u0,d/2+1.5,2.29),p(u0,d/2,2.71),p(u1,d/2,2.71),cc,WHITE)}
+   board(o.t||n,at(0,d/2),f,e+2.05+1.02,Math.min(w-.6,3.6),{bg:o.bg||k,fg:o.fg||'#fff',out:.16});const Q=[at(-w/2-.1,-d/2-.1),at(w/2+.1,-d/2-.1),at(w/2+.1,d/2+.35),at(-w/2-.1,d/2+.35)];solidP(Q);
+   // small tables, stools and parasols in front
+   (o.tb||[[-2.6,4.6],[.4,5.4],[3,4.4]]).forEach(([u,v],i)=>{const q=at(u,v),h=H(q[0],q[1]);cyl(q[0],q[1],.04,h,h+.72,'#33363a',WHITE,1,6);cyl(q[0],q[1],.42,h+.72,h+.76,'#b98a55',SLAT,1,14);for(let j=0;j<3;j++){const b=j*2.09+i,s=[q[0]+Math.cos(b)*.78,q[1]+Math.sin(b)*.78],hh=H(...s);cyl(s[0],s[1],.17,hh,hh+.44,o.st||'#e9e4d8',WHITE,1,10,.15)}if(i%2===0){cyl(q[0],q[1],.03,h+.76,h+2.4,'#8a5a36',WHITE,1,6);cyl(q[0],q[1],1.35,h+2.15,h+2.6,i?'#e9dcc0':'#f4efe4',WHITE,1,8,.05)}});
+   // a string of lamps between two poles
+   {const A=at(-w/2-.6,6.6),C=at(w/2+.6,6.6),R0=at(-w/2,d/2),R1=at(w/2,d/2);for(const q of [A,C])cyl(q[0],q[1],.04,H(...q)-.2,H(...q)+3,'#4a4f55',WHITE,1,6);for(const [q,r] of [[A,R0],[C,R1],[A,C]])for(let i=0;i<=9;i++){const s=i/9,X=q[0]+(r[0]-q[0])*s,Z=q[1]+(r[1]-q[1])*s;g.box([X,Z],t,f,.055,.055,e+2.64+.35*(2*s-1)**2,e+2.71+.35*(2*s-1)**2,'#ffe2a6')}}
+   const v=at(1.2,8.4),s=at(0,1);spot(n,s[0],-s[1],v[0],-v[1],sub)};
+  cart('עגלת קפה ניבי','עגלת קפה ליד הסקייטפארק',677,-374.5,0,{t:'ניבי קפה',c:'#8a5f3a',wood:1,aw:'#6d4a30',k:'#1d1e21'});
+  cart('עגלת קפה ONO','עגלת קפה בפארק ז׳בוטינסקי, גבעת טל',-116,-436.5,90,{t:'ONO',c:'#f4efe6',aw:'#d8623a',bg:'#1b1c1f'});
+  cart('עגלת קפה ביער','עגלת קפה בכניסה ליער ראש העין',729,514.6,-26,{t:'ביער',c:'#e2b04a',aw:'#3c6b46',bg:'#2f5a3a',tb:[[-2.8,4],[0,4.8],[2.8,4],[4.6,5.6]]});
+  cart('עגלת קפה שורשים','עגלת קפה ברובע הנביאים, רחוב שמואל הנביא',2326.8,-1892.3,-55,{t:'שורשים',c:'#f1ece2',aw:'#4c7a5c',bg:'#4c7a5c'});
+  cart('אגמא','בית קפה קטן על שפת אגם הצלילים',202.2,436.1,217,{t:'אגמא',w:7.5,d:3.4,c:'#fbfaf7',aw:'#9fb3a5',k:'#e9e7e1',bg:'#3a5a55',tb:[[6.2,1],[8.4,2.6],[6.4,4],[10.6,.6],[11,3.6],[2.4,4.6]]});
+  cart('קפה לאגו','עגלת קפה ליד פארק נופרים, רחוב מעיין',-1747.9,1084.8,-37,{t:'LAGO',w:6,d:2.8,c:'#fbfaf7',aw:'#2f6fb0',bg:'#1d4f86'});done();
+  // the skate park beside Kibbutz Galuyot street, by the aerial photo
+  {const P=(px,py)=>[675.7+(px-679)*.1454,-370.6+(443-py)*.1454],L=(...q)=>{const r=[];for(let i=0;i<q.length;i+=2){const p=P(q[i],q[i+1]);r.push([p[0],-p[1]])}return r};pad(L(845,680,895,775,915,850,880,905,760,905,680,770,690,715,760,690),'#e6e4df',PLAST,3,.12);pad(L(690,718,742,730,700,790,682,765),'#d9a944',PLAST,3,.14);pad(L(742,730,800,775,752,830,700,790),'#a8344a',PLAST,3,.14);pad(L(800,775,890,825,862,875,752,830),'#d9a944',PLAST,3,.14);
+   const ramp_=(px,py,a,w,d,h,c)=>{const [x,y]=P(px,py),z=-y,t=[Math.cos(a),Math.sin(a)],n=[-t[1],t[0]],e=H(x,z);for(let i=0;i<8;i++){const k=(i+1)/8;g.box([x+n[0]*d*i/8,z+n[1]*d*i/8],t,n,w,d/8+.01,e-.2,e+.12+h*k*k,c,PLAST,3)}g.box([x+n[0]*d,z+n[1]*d],t,n,w,1.3,e-.2,e+.12+h,c,PLAST,3)};ramp_(735,745,.5,5,2.6,1.3,'#cfcdc8');ramp_(845,860,2.6,5,2.6,1.4,'#cfcdc8');ramp_(790,800,-.2,4,1.6,.5,'#c44a5c');done();spot('סקייטפארק ראש העין',687,-425,676,-398,'מתחם גלגלים וספורט')}}

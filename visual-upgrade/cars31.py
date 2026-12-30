@@ -1,0 +1,17 @@
+# 3.1: cars and buses stay on the roads
+R("NODE[a].out.push([e,1]);if(!o)NODE[b].out.push([e,-1]);return e});","NODE[a].out.push([e,1]);if(!o)NODE[b].out.push([e,-1]);return e});for(const i of CITY.nx||[])EDGE[i].nx=1;for(const i of CITY.nb||[])EDGE[i].nb=1;")
+R("op=n.out.filter(([e])=>e!==c.e);const l=op.length?op:n.out;","ok=n.out.filter(([e])=>!e.nx),op=ok.filter(([e])=>e!==c.e),l=op.length?op:Math.hypot(n.x-st.x,n.z-st.z)<70?ok:[];")
+R("let near=[],nearW=0,clock=0;","let near=[],nearT=[],nearW=0,clock=0;")
+R("nearW=near.reduce((a,e)=>a+WT[e.c]*e.L,0);","nearT=near.filter(e=>!e.nx);nearW=nearT.reduce((a,e)=>a+WT[e.c]*e.L,0);")
+R("e=near[0];for(const q of near){w-=WT[q.c]*q.L;","e=nearT[0];for(const q of nearT){w-=WT[q.c]*q.L;")
+# a bus keeps to its own lane on every kind of street, and is not drawn where no road leads from one report to the next
+R("if(d<0)l.reverse();o.push(...l,at(b));return o};","if(d<0)l.reverse();o.push(...l,at(b));const w=e.o?(e.L>40&&e.c>1?.4:0):[.3,1.35,1.55,1.6][e.c];return o.map((p,i)=>{let a=o[Math.max(0,i-1)],c=o[Math.min(o.length-1,i+1)],x=c[0]-a[0],z=c[1]-a[1],L=Math.hypot(x,z);if(L<.01){along(e,1,Math.min(a[2]??0,e.L),P);x=P[2]*d;z=P[3]*d;L=1}return[p[0]-z/L*w,p[1]+x/L*w]})};")
+R("return[p[0]+(q[0]-p[0])*f-dz*2.6,p[1]+(q[1]-p[1])*f+dx*2.6,Math.atan2(-dz,dx)]};","return[p[0]+(q[0]-p[0])*f,p[1]+(q[1]-p[1])*f,Math.atan2(-dz,dx)]},busP2=(P,s)=>{const L=P[P.length-1][2],a=alongP(P,Math.max(0,s-3)),b=alongP(P,Math.min(L,s+3)),x=b[0]-a[0],z=b[1]-a[1];return Math.hypot(x,z)<.5?alongP(P,s):[(a[0]+b[0])/2,(a[1]+b[1])/2,Math.atan2(-z,x)]};")
+R("for(const [e,o] of NODE[n].out)push(","for(const [e,o] of NODE[n].out)if(!e.nb)push(")
+R("for(const e of EG.get(i+','+j)||[])for(let k=1;","for(const e of EG.get(i+','+j)||[])if(!e.nb)for(let k=1;")
+R("W=meas(W&&W.length>1?W:[[p.x,p.z],[f.x,f.z]]);if(W[W.length-1][2]>d*2.6+300)W=meas([[p.x,p.z],[f.x,f.z]])}b.seg.push({a:p.t,b:T,P:W&&W.length>1?W:null,p})","W=W&&W.length>1?meas(W):null;if(W&&(W.length<2||W[W.length-1][2]>d*2.6+300))W=null}b.seg.push({a:p.t,b:T,P:W,p,no:d>6&&!W})")
+R("P=alongP(s.P,L*(T-s.a)/(s.b-s.a))}else{const f=T>=l.t?l:s?s.p:b.fix[0];P=[f.x,f.z,b.a??0];","P=busP2(s.P,L*(T-s.a)/(s.b-s.a))}else{if(s&&s.no){b.x=undefined;continue}const f=T>=l.t?l:s?s.p:b.fix[0];if(!f.s)continue;P=laneAt(f.s,b.a);")
+R("const drawB=[];let FOL=null;","const drawB=[];let FOL=null;const laneAt=(s,a)=>{const e=s.e,q=[0,0,0,0];along(e,1,s.s,q);const d=e.o||a===undefined||Math.cos(a)*q[2]-Math.sin(a)*q[3]>=0?1:-1,w=e.o?0:[.3,1.35,1.55,1.6][e.c];return[q[0]-q[3]*d*w,q[1]+q[2]*d*w,Math.atan2(-q[3]*d,q[2]*d)]};")
+R("o=[];for(let i=1;i<P.length;i++){const d=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]),W=S[i]&&S[i-1]?way(S[i-1],S[i],d*2+500):null;o.push(...(W||[P[i-1],P[i]]))}const M=meas(o);return{n,M,","o=[],gap=[];for(let i=1;i<P.length;i++){const d=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]),W=S[i]&&S[i-1]?way(S[i-1],S[i],d*2+500):null;if(W)o.push(...W);else{const a=meas(o),l=a.length?a[a.length-1][2]:0;o.push(P[i]);const b=meas(o);gap.push([l,b[b.length-1][2]])}}const M=meas(o);return{n,M,gap,")
+R("const P=alongP(l.M,l.L*(T-a)/d),K=","const S_=l.L*(T-a)/d;if(l.gap.some(g=>S_>g[0]-6&&S_<g[1]+6))continue;const P=busP2(l.M,S_),K=")
+R("window.__t={","window.__t={DRV,DAY,dayPrep,busP2,NODE,EDGE,placeCar:place,")

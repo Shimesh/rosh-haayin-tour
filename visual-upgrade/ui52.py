@@ -1,0 +1,19 @@
+# the code behind them
+a=s.index("function routesUI(){");b=s.index("$('again').onclick=",a)
+s=s[:a]+r"""let WAY=0;const routeSvg=t=>{const n=40,q=[];let a=1e9,b=-1e9,c=1e9,d=-1e9;for(let i=0;i<=n;i++){const p=t.p[Math.min(t.p.length-1,Math.round(i/n*(t.p.length-1)))];q.push(p);a=Math.min(a,p[0]);b=Math.max(b,p[0]);c=Math.min(c,p[1]);d=Math.max(d,p[1])}const k=19/Math.max(b-a,d-c,1),X=p=>(12+(p[0]-(a+b)/2)*k).toFixed(1)+' '+(12+(p[1]-(c+d)/2)*k).toFixed(1),e=X(q[0]).split(' ');return`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M${q.map(X).join('L')}"/><circle cx="${e[0]}" cy="${e[1]}" r="1.7" fill="#fff" stroke="none"/></svg>`};
+function routesUI(){const R=$('routes'),T=$('tour'),B=T.lastElementChild;if(!R.childElementCount)TOURS.forEach((t,i)=>{const b=document.createElement('button');b.style.setProperty('--i',i%8+2);b.innerHTML=routeSvg(t)+'<b></b><small></small>';b.children[1].textContent=t.name;b.onclick=()=>{$('which').value=i;tour=TOURS[i];menuTo(null);begin('tour');hint(begun(tour)?'ממשיכים מאיפה שעצרת':'הסיור עוצר ליד '+tour.st.length+' נקודות ומספר עליהן')};R.append(b)});
+ [...R.children].forEach((b,i)=>{const t=TOURS[i];b.hidden=(i>=8?1:0)!==WAY;b.setAttribute('aria-pressed',t===tour&&(st.mode==='tour'||begun(t)));b.lastChild.textContent=begun(t)?placeNow(t):(t.p.length/1000).toFixed(0)+' ק״מ · '+t.st.length+' תחנות'});for(const b of $('ways').children)b.setAttribute('aria-pressed',+b.dataset.w===WAY);
+ for(const b of $('spd').children)b.setAttribute('aria-pressed',+b.dataset.s===speed);T.hidden=st.mode!=='tour'&&!begun(tour);if(st.mode!=='tour')B.textContent='להמשיך: '+tour.name;$('again').hidden=!begun(tour)}
+$('ways').onclick=e=>{const w=e.target.dataset.w;if(w!==undefined){WAY=+w;routesUI()}};
+"""+s[b:]
+R("$('g1').textContent='להמשיך את הסיור'","$('g1').lastElementChild.textContent='להמשיך: '+tour.name")
+R("$('g3').onclick=()=>{begin('walk');openList()};","$('g3').onclick=()=>{begin('walk');openList()};$('gw').onclick=()=>{begin('walk');how()};$('gb').onclick=()=>{begin('walk');WHO.set('bike')};$('gc').onclick=()=>{begin('walk');WHO.set('car')};$('gn').onclick=()=>$('abt').onclick();")
+R("$('abt').onclick=()=>{menuTo(null);","$('ver').onclick=()=>$('abt').onclick();{const f=()=>{if(st.mode!=='intro')return clearInterval(q);const m=Math.floor(clockH*60+.01),w=$('wx').hidden?'':$('wx').textContent;$('inow').textContent='עכשיו בעיר '+String(m/60|0).padStart(2,'0')+':'+String(m%60).padStart(2,'0')+(w?' · '+w:'')},q=setInterval(f,1500);f()}\n$('abt').onclick=()=>{menuTo(null);")
+R("BT.innerHTML='דרכון העיר <b>'+PASS.filter(p=>got.has(p[0])).length+' מתוך '+PASS.length+'</b>'","{const n=PASS.filter(p=>got.has(p[0])).length;BT.innerHTML='דרכון העיר<i></i><b>'+n+' מתוך '+PASS.length+'</b>';BT.style.setProperty('--w',n/PASS.length*100+'%')}")
+R("<b>אתרים ומערות</b><small>להיכנס, לשחזר ולאסוף חותמות</small>","<b>אתרים ומערות</b>")
+R("$('in-lake').after(c);","$('in-lev').after(c);$('in-lev').onclick=()=>LT.go();")
+R("$('gl').addEventListener('pointerdown',()=>MENU&&menuTo(null));","$('gl').addEventListener('pointerdown',()=>{MENU&&menuTo(null);$('about').hidden=true});")
+# a landmark in the list carries the sign of what it is
+R("b.className='k k-'+(o.k||'place')","b.className='k k-'+(o.k&&o.k!=='place'?o.k:/קפה|מסעד/.test(u+o.n)?'food':/קניות|מסחרי/.test(u)?'mall':/ספורט|כושר|סקייט/.test(u+o.n)?'sport':/מבצר|מחצב|לאומי|ארכאולוג|עתיק|היסטור|מוזיאון|מערה/.test(u)?'history':/גן ציבורי|פארק|גינה/.test(u)?'play':'place')")
+R("const say=t=>$('load').textContent=t,","const say=t=>{const e=$('load'),p=/(\\d+)%/.exec(t);e.textContent=t;e.classList.toggle('pc',!!p);if(p)e.style.setProperty('--pc',p[1]+'%')},")
+R("if(!MENU||e.target.closest('#arc'))return;","const rt=e.target.closest('#routes');if(!MENU||e.target.closest('#arc')||rt&&rt.scrollHeight>rt.clientHeight+3)return;")
