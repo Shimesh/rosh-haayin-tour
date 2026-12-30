@@ -25,3 +25,9 @@ _K("set(SND.wind,","if(SND.mkt){const m=(MKT.hush||0)*(1-al),v=U.time.value;set(
 _K(".replace('#include <emissivemap_fragment>','if(L>11.5&&L<13.5){",".replace('#include <emissivemap_fragment>',(!LITE?'if(mkF.x+mkF.y>.01){vec2 mq=vHw.xz-vec2(-1735.,-862.);if(dot(mq,mq)<7200.){float a=smoothstep(25.,15.,length(vHw.xz-vec2(-1754.,-900.5)));vec2 r=vHw.xz-vec2(-1777.1,-868.);vec2 g=vec2(dot(r,vec2(.9932,-.1163)),dot(r,vec2(.1163,.9932)));float b=step(0.,g.x)*step(g.x,84.3)*step(0.,g.y)*step(g.y,g.x<21.?64.:104.4);totalEmissiveRadiance+=diffuseColor.rgb*(vec3(1.,.70,.40)*mkF.x*a+vec3(1.,.95,.84)*mkF.y*b);}}':'')+'if(L>11.5&&L<13.5){")
 _K("(HERO.on?'uniform sampler2DArray hC,hN;varying vec3 vHw;","(LITE?'':'uniform vec2 mkF;varying vec3 vHw;')+(HERO.on?'uniform sampler2DArray hC,hN;")
 _K("if(HERO.on){s.uniforms.hC=HERO.c;s.uniforms.hN=HERO.n}\n s.vertexShader='attribute vec3 tx;","s.uniforms.mkF=MKT.F;if(HERO.on){s.uniforms.hC=HERO.c;s.uniforms.hN=HERO.n}\n s.vertexShader='attribute vec3 tx;")
+
+# what flies above is not written on the roof; the name of the place on the street sign; a view from above the roof
+_K("show=foot?LIVE.tags.length>0:","show=foot?LIVE.tags.length>0&&!MKT.in:")
+_K("function whereAmI(){","function whereAmI(){{const m=!drone&&MKT.where();if(m)return{t:m,s:'יהושע בן נון 101'}}")
+_K("ty=me?g+(me.h-g)*.6:g+(/מגדל/","ty=q.ty?g+q.ty:me?g+(me.h-g)*.6:g+(/מגדל/")
+_K("cutTo=through()||!!tour.bike;","cutTo=through()||!!tour.bike||!!q.cut;")
