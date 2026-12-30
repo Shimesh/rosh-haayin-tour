@@ -1,0 +1,3 @@
+# a tab in the background gets one timer a second; loading there goes on by messages instead
+_K("aFrame=()=>new Promise(r=>document.hidden||window.__hold?setTimeout(r,8):(requestAnimationFrame(r),setTimeout(r,120)));","soon=(()=>{const c=new MessageChannel,q=[];c.port1.onmessage=()=>{const n=q.length;for(let i=0;i<n;i++){const e=q.shift();performance.now()>=e[0]?e[1]():q.push(e)}if(q.length)c.port2.postMessage(0)};return(ms,r)=>{q.push([performance.now()+ms,r]);if(q.length===1)c.port2.postMessage(0)}})(),aFrame=()=>new Promise(r=>window.__hold?setTimeout(r,8):(requestAnimationFrame(r),soon(50,r)));")
+_K("wait=ms=>new Promise(r=>setTimeout(r,ms));say('מכין אנשים","wait=ms=>new Promise(r=>ms?setTimeout(r,ms):soon(0,r));say('מכין אנשים")
