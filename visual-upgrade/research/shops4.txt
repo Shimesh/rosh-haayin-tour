@@ -1,5 +1,5 @@
 שולחן ערוך המרכז לכלים|#1f5a96|#ffffff|g||brand only: blue and white
-D.S.B Fashion|#121212|#d8b59a|g|racks,dark|black, pale copper letters, shirts on both walls
+D.S.B Fashion|#121212|#d8b59a|g|ns,hang,dark|black, pale copper letters, shirts on both walls
 Master Shoes|#141c26|#ffffff|k|racks|black board, white script, open full of shoes
 מרכז החשמל|#17181a|#f2cf1d|g|text:IGM STORE|brand only: black, yellow, white
 JAPANIKA|#141414|#f4f4f2|g|wall:#a8452e,dark|white letters on a black blade sign, red-brown columns, dark glass

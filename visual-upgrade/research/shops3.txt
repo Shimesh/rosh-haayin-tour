@@ -1,4 +1,4 @@
-דרס וור|#f4f4f4|#d2202f|g|text:DRESS WEAR,wall:#d8d2c2,racks|under a colonnade with yellow light, glass front
+דרס וור|#f4f4f4|#d2202f|g|text:DRESS WEAR,wall:#d8d2c2,hang|under a colonnade with yellow light, glass front
 Toys 4 Us|#7fd0cf|#ffffff|k|racks|turquoise board, toys outside
 אילן אספקה טכנית|#f2d81f|#1c1c1c|k|crates|yellow and blue, goods outside
 פיצה האט|#17181a|#f4f4f4|g|text:PIZZA HUT,side:#c8202f,tbl:#2a2a2c|black board, red cladding
@@ -32,5 +32,5 @@ Pizza Place פיצה פלייס|#26282a|#f4f4f2|c|text:THE PIZZA PLACE|brand onl
 ביסבס|#141414|#6ab42f|g|text:ביסבס|black, green letters
 ד"ר גב|#f4f6f8|#1f4b8c|g|text:ד"ר גב,sofa|white and blue, armchairs
 רמי לוי|#efe6d8|#d2232a|g|text:רמי לוי שיווק השקמה,wall:#d8b893,awn:#2f6a4a,racks|sandy wall, red letters, green mesh porch
-WearHouse|#f4f5f7|#1f2fc0|g|text:WEARHOUSE,racks,mann|white, blue letters
+WearHouse|#f4f5f7|#1f2fc0|g|text:WEARHOUSE,hang,mann|white, blue letters
 משחקיית אומפה לומפה|#f5f1e6|#3a3a3c|g|text:משחקולה|now signed משחקולה: white, yellow and black walls
