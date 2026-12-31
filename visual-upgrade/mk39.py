@@ -20,6 +20,7 @@ s([(-562,75),(-657,396)],1,1,1)
 s([(-1146,750)],4,0,0)
 s([(-1286,83)],2,0,0)
 F_={(k,i):v for k,i,v in json.load(open('/tmp/F98.json'))};F_.update({(k,i):v for k,i,v in json.load(open('/tmp/F99.json')) if (k,i) not in F_})
+F_.update({(k,i):v for k,i,v in json.load(open('/tmp/F100.json')) if (k,i) not in F_})
 for (k,i),t in F_.items():
     q=(k,i)
     if q in R:

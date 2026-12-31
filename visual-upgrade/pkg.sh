@@ -18,7 +18,7 @@ for f in files:
     if os.path.exists('site5/'+f) and f not in('index.html','app.js','sw.js'): shutil.copy(A+f,'site5/'+f)
 j=open(A+'app.js').read(); q=re.sub(r"from\s*(['\"])[^'\"]*three\.module\.min\.js\1","from 'https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js'",j); assert q!=j; open('site5/app.js','w').write(q)
 P
-sed -i 's/versionCode="[0-9]*" android:versionName="[0-9.]*"/versionCode="90" android:versionName="9.9"/' apk/AndroidManifest.xml
+sed -i 's/versionCode="[0-9]*" android:versionName="[0-9.]*"/versionCode="91" android:versionName="10.0"/' apk/AndroidManifest.xml
 mkdir -p site5/hall; cp pages/app/hall/* site5/hall/; mkdir -p site5/real; cp pages/app/real/* site5/real/; rm -rf site5/venues; mkdir -p site5/venues; cp pages/app/venues/* site5/venues/
 bash mkapk.sh | tail -5
 (cd win && GOFLAGS=-mod=mod GOPROXY=direct GOSUMDB=off GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-H windowsgui -s -w" -o rosh-haayin-tour.exe .)
