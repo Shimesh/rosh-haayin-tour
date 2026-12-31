@@ -1,0 +1,43 @@
+# name | sign bg | text | front kind | extras | what the photograph shows (Google Images 31.12.2026)
+# kinds: g glass front, c serving counter, k kiosk packed with goods, w letters straight on the wall, a front inside an arch
+חומוס אבא גרגיר|#d9d3c8|#4a3524|w|umb:#26262a,tbl:#a87c4f,ac,fr:#1f1f20|cream wall, brown letters on the wall, black framed glass, black umbrella, wooden tables
+פיצוציית בינגו|#f3f3ee|#2f8f3a|k|side:#c8242c,fridge:#c8242c,papers|white board, green letters, red ends, drinks cooler
+פיצה אולימפיה|#3a2418|#f3e9d6|c|wall:#d99a86,wood:#b9803f,awn:#e8e6e1,pots|salmon wall, timber counter with a brown name board, light ribbed awning, clipped bushes in pots
+MY PC|#17181a|#f2f2f2|g|text:PC MARKET|black board
+בית מרקחת מדיקה|#c9c8c4|#b3262c|g|fr:#eceff0,film:#4f8fb0|concrete band, red letters, white doors with blue film
+הפלאפל של ניסן|#13281a|#76c255|c|awn:#c9b48c,steel,board:#c8242c|dark green board, light green letters, steel counter
+תמרוקיית לילך|#17171a|#e6d9b8|g|tile|black board over a strip of roof tiles
+טבק אקספרס|#141416|#d9b04a|g|dark|black glass, gold letters
+פיצה נפוליטה|#f4f1ea|#c22b26|c|stripe:#2e8b45,wall:#efece4,tile|white board, red letters, green stripe, white wall under tiled eaves
+השוארמה של עזריאל|#f6f3ec|#d2331f|g|shut|white board, red letters
+יהב כלי בית ומתנות|#17171a|#c9a94a|k|tubs|tubs, buckets and carts piled outside
+טנדו פאב|#1b1a1a|#f4f1e8|g|dark,tent:#e9e4d8,tbl:#8a2f28|dark hut, lit white board, canvas side
+המעורב שאין עליו|#151515|#f2cf1d|g|tbl:#7a5a3a,stripe:#3c9a3e|black board, yellow letters, green and red
+קומל טורטיה|#26272a|#f4f1e8|g|fr:#1d1d1f,tbl:#9a6a3f|black steel frame, white letters
+שוקולטה|#2b2b2d|#f4f1ec|g|fr:#1d1d1f,tbl:#5a3a28|black board, white letters
+פיצוציית שבזי|#f2cf1d|#17171a|k|fridge:#c8242c|yellow and black
+פיצוחים וטעמים שבזי 60|#c2261f|#f6e04a|k|umb:#e4572a,fridge:#c8242c|red board, yellow letters, orange umbrella
+הזולה שלי|#f5f2ec|#c2261f|k|side:#c8242c,fridge:#c8242c|white board, red letters, red ends
+מאפיית הכפר|#a81f2b|#f6f1e6|g|bread,umb:#f2efe6,tbl:#8a6a48|dark red board, bread on trays
+מלך הפלאפל|#f2df1f|#17171a|c|steel|yellow board, black letters
+פיצה גולד|#151516|#e2b53a|g|fr:#151516,dark|black cladding, gold letters
+אמריקן פיצה|#1f2f6b|#f4f1ec|c|stripe:#c2261f|navy, white and red
+היוצר|#46535a|#e6ebd9|c|fr:#f2f2ee,stripe:#a9bf9a|grey green board with chevrons, white window frames
+רמה קרני יודאיקה|#e8dcc4|#6b3a24|g|glass:#3f5f86|cream board, brown letters
+הבאגט של ערון|#a81e22|#f6f1e6|c|steel|red board
+סמוקי|#1b2430|#f0a62c|g|wall:#dedad0,dark|dark board, orange letters, pale stone wall
+סביחוס|#151516|#f5f1ea|a|wall:#e2903c,stripe:#e2562c|black board in an orange arcade
+חומוס נרי|#6e1a20|#ecd3a6|a|wall:#e2903c,tbl:#8a5f3a|wine red board in the arcade, tables outside
+עולם ה שקל|#f5c531|#2a56b0|k|a,wall:#e2903c,racks|yellow, blue letters, racks outside
+מזרחי טפחות|#f07c1e|#ffffff|a|wall:#e2903c|orange
+תרשיש|#f4f2ec|#8a734a|g|jewel|white, bronze letters
+אופנת טורקיז|#101214|#35bdb4|g|mann|black board, turquoise letters, mannequins outside
+גולדה|#23303c|#e0b863|g|fr:#23303c,tbl:#8a8f94|dark steel frame, gold letters, small tables
+קליית יבגי|#20201d|#9db84a|g|sacks|dark front, green letters, open sacks
+זול סטוק|#f6c90e|#1d3f86|g|wall:#b9bcbe,racks|yellow board, navy letters, grey band
+פריקסה|#3b2216|#e8a640|c|awn:#c2261f,fridge:#c8242c|brown board, amber letters, red awning
+מסעדת ״גם וגם״|#eadfc8|#9c1f26|w|wall:#7d8794|grey blue wall, cream sign with red letters
+שבזי המסעדה|#121212|#f2d51c|g|fr:#33363a|black board, yellow letters
+מרקט העיר|#f2c21a|#1f4ea0|k|side:#1f4ea0,crates|yellow board, blue letters, crates of fruit
+מלאווח אדיר|#f2c417|#c8261c|c|umb:#e9d9b0|yellow stall, red letters
+!היא-לי בגדי נשים| closing sale on their page: taken off the front

@@ -1,0 +1,26 @@
+סבן אקספרס|#e3141b|#ffffff|k|text:SEVEN EXPRESS,fridge:#1d5fb4,racks|black and red, sweets racks, ice cream chest outside, paved front
+יד יצחק|#f2f3ee|#2f7a45|g|wall:#cdbf9f|white board, green letters under a stone building with an open test hall
+צמיגי פז|#f2c21a|#1f4f9e|r|tyres|yellow board, open workshop
+מאפיית המשפחה|#1b1a1a|#e23b3b|g|bread,umb:#e9e4d6,tbl:#7d5a3b|black band, red lit letters, light awning
+הכובש|#8f1f2c|#e8d3a0|g|text:HENDEL'S,wall:#d8b23c|wine red board, gold letters, yellow doors
+לה בוצ'רי|#17171a|#f4f4f2|g|fridge:#a3262c|black board, white letters (front itself not in a picture)
+פיצוחי הבקעה|#efe6cf|#4a4038|w|wall:#e6ddc8,awn:#e9e6dc,sacks|dark letters on the cream wall, striped awning
+פרד דיינר|#1f4a35|#f1ead2|g|text:FRED DINER,plants,tbl:#6d4b30|lit white letters, terrace with plants
+דור על הדרך|#f5f4f0|#d2232a|k|side:#d2232a,awn:#2a74c4,fridge:#1f4fa0|white board with red ends, blue awning
+הפיראט האדום|#d9262c|#f6d24a|k|awn:#f0ede4,racks|red board, white awning, toys outside
+חומוס יוסף|#f4f1ea|#e2812e|g|awn:#f2efe6,wood:#d9822b,tbl:#d9822b|white wall, orange letters, white canopy, orange tables
+Rio מחסני הנעלה|#f4f5f2|#1c7a3e|g|racks|white and green (front not in a picture)
+יוני סטריאו|#e9e6e0|#e4641f|r||pale board, orange letters
+יאאלה בלאגן|#f5c518|#d3222a|k|wall:#c9c8c0,racks|yellow board, red letters on a ribbed metal shed, trolleys
+חלפי ראש העין|#8f2229|#f4f1ea|g|text:חלפי ראש העין,wood:#c79a62|red board, chipboard counter
+בית חולים וטרינרי|#eef0f6|#27407f|g|text:וט סנטר,shut|white board, navy letters, grey shutter
+צמיגי דהרי|#f4f4f1|#26272a|r|tyres|plain grey yard (no clear front picture)
+צמיגי יעקב|#1d2c55|#e23a34|r|tyres|navy band, red letters, open workshop
+הבוסתן|#5c4a33|#f0e6cf|g|plants,tbl:#8a6541|garden with vines and timber pergola
+גרעיני עפולה|#f7e23a|#1f3f8f|g|sacks|yellow, navy letters
+Shawarma Balev|#8f1e24|#f7e6b0|c|text:שווארמה בלב,umb:#f0ede4,plants|dark front, amber letters, parasols, flower boxes
+דובאי|#1f4a33|#f0e6cf|g|awn:#1f5a3a,plants|dark green canopy, plants
+קינג סטור|#c9252c|#f5e04a|k|text:KING STORE,side:#1f7a3a|red front, yellow and white letters
+גארדיני|#f4f6f3|#1f7a52|g|text:GARDINI,plants|green letters, garden furniture
+עמיטל|#eef0f2|#2a2f7a|r|wall:#d7cbb0|white slanted board, navy letters, stone wall
+ג'ונגל|#5a2f86|#f5d02c|g||not in a picture: purple, yellow letters
