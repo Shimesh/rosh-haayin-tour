@@ -1,0 +1,8 @@
+# 9.8: floors, house or block, and tile or flat roof, building by building (street and aerial checks); [x, y, floors|0, 1=house, 1 tile 0 flat -1 as is]
+_K("function lotTile(T,ox,oy){const D=T.D;","function lotTile(T,ox,oy){const D=T.D;{const L=HR98.filter(r=>r[0]>ox-9&&r[0]<ox+S+9&&r[1]>oy-9&&r[1]<oy+S+9);if(L.length&&!D.hr){D.hr=1;for(const b of D.b||[]){const p=b[2],n=p.length>>1;let x=ox,y=oy;for(let i=0;i<n;i++){x+=p[i*2]/10/n;y+=p[i*2+1]/10/n}if(b[0]==='gan'&&Math.abs(x-2372.8)<3&&Math.abs(y+1452.4)<3)b[4]='מרכז קהילתי הנביאים';if(b[0]==='apt'&&!b[7]&&x>-1000&&x<0&&y>-1260&&y<-640){while(b.length<9)b.push(undefined);b[8]=98}const r=L.find(r=>Math.abs(r[0]-x)<.3&&Math.abs(r[1]-y)<.3);if(!r)continue;if(r[2])b[1]=r[2];if(r[3])b[0]='house';if(r[4]>=0){while(b.length<6)b.push(undefined);b[5]=r[4]}}}}")
+_K("const LTS=","const HR98=%s,LTS="%open('src2/hr98.json').read())
+_K("||apt&&R<.45||","||apt&&R<.45&&spec!==98||")
+_K("    // ---- the Saddle: a strip between","""    // the community centre of the Prophets quarter, opened 26.8.2026: yellow soffit over the entrance, blue plate, grey pavers (opening photograph)
+    {const M=(x,y)=>[x,-y],F=fm(M,2380.8,-1469.9,166);for(const u of [-3.6,3.6])post(F,u,1.2,3.1,'#8c9298',.07);F.B(0,0,8,3.1,3.1,3.32,'#f0b93a');F.B(0,0,8.1,3.2,3.32,3.4,'#e9e6df');F.B(-2.9,-1.45,1.3,.06,1.15,2.55,'#2f86c9');bar(F.Q(-4.2,1.6,.05),F.Q(4.2,1.6,.05),.02,'#8c9298');pad(pl(M,2375,-1470.6,2387,-1467.6,2391,-1467,2392.4,-1472.4,2387.4,-1471.8,2376,-1474.4),'#b9b7b2',PLAST,2.4,.1)}
+    // ---- the Saddle: a strip between""")
+_K("spot('גן נחליאלי'","spot('מרכז קהילתי הנביאים',2391,-1475,2381,-1469,'נפתח באוגוסט 2026: סטודיו למחול ולאומנויות לחימה, חוגים ושעות סיפור',1);spot('גן נחליאלי'")
