@@ -1,0 +1,40 @@
+הסנדוויץ׳ של ABBA|#151515|#f4f1ea|c|tbl:#a87c4f,umb:#26262a|black board, picnic tables on artificial grass
+איטליז יעיש עובדיה|#2a62b0|#101010|g|text:מרכז הבשר יעיש,fridge:#a3262c|blue board, black letters
+הפינה של חגי|#d8481f|#ffffff|k|fridge:#c8242c|orange red board
+הפינה המתוקה|#c8242c|#ffffff|k|fridge:#c8242c|red gabled porch
+!Meat date|the same bar as דייט בר on its own page
+!הפסיכי|a food truck in the food truck yard, not a shop
+המשתלה הקטנה|#f4f1ea|#3f7a45|k|pots,crates|wooden shelves of flowers outside
+וטרינר ד"ר אמיר דנן|#1f8a8a|#ffffff|g||brand only: teal
+מכבי פארם|#f2efe8|#1f5fb8|g|wall:#e6dfd0|pale stone, blue letters
+ארי משקאות|#f2f2ef|#1b1b1b|g|text:ארי משקאות|brand only: black and white
+טאצ' מעבדת סלולר|#e9edf2|#1f5fb0|g|text:TOUCH מעבדת סלולר,wall:#cfc6b4,side:#1d2c55|white board with a navy end, stone wall, glass door
+ביהפי פסגות Bhappy|#f6f6f4|#d2302a|g|text:BHAPPY|brand only: white, many colours
+מוסך עדן|#eceeef|#2a3f86|r|wall:#dfe1e1|white building with a dark glazed corner, blue letters
+אלקטריק סייל|#f4f4f2|#1b1b1b|g|text:אלקטריק SALE|brand only
+BE YOU|#efe9e2|#3a322c|g||brand only
+אנד ג'וי|#c8242c|#ffffff|g|text:&JOY|brand only: red, white
+החדר האחורי|#141414|#e0b863|g|dark|brand only: black, gold
+כלמוביל|#f1f2f2|#1f7a4a|g|text:כלמוביל|brand only: white and green
+!R-House|a villa for getting ready for weddings, not a shop
+!קארין בר זוסמן|a person's name
+!משי שאלתיאל|a person's name
+!אפי שטיינר|a person's name
+!בית העלמין|not a shop
+!בית המתנדב|not a shop
+!הדס עיצוב פרחים|works from a home address
+!אבישי ריהוט גן|works from a home address
+!יולי בוטיק|fruit trays to order, not a shop
+!כלמוביל טרייד|no photograph of a shop front and the address is a private house
+!איכות הגן|no photograph of a shop front and the address is a private house
+!Nirit Beauty|no photograph of a shop front and the address is a private house
+!החמניה|no photograph of a shop front and the address is a private house
+!פעמי לי|no photograph of a shop front and the address is a private house
+!Black Box|no photograph of a shop front and the address is a private house
+!בייקינג|no photograph of a shop front and the address is a private house
+!IB JEWELRY|no photograph of a shop front and the address is a private house
+!סים תקשורת|no photograph of a shop front and the address is a private house
+!Bakery 81|no photograph of a shop front and the address is a private house
+!ג'פטו רהיטים|no photograph of a shop front and the address is a private house
+!אגם השוקולד|no photograph of a shop front and the address is a private house
+!בוטיק ישראלי|no photograph of a shop front and the address is a private house
