@@ -8,8 +8,8 @@
  "start_url": "./app/",
  "scope": "./",
  "display": "standalone",
- "background_color": "#0c1826",
- "theme_color": "#0c1826",
+ "background_color": "#0a1222",
+ "theme_color": "#0a1222",
  "icons": [
   {
    "src": "icons/192.png",
@@ -34,6 +34,30 @@
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"
+  }
+ ],
+ "categories": [
+  "travel",
+  "navigation",
+  "education"
+ ],
+ "launch_handler": {
+  "client_mode": "focus-existing"
+ },
+ "screenshots": [
+  {
+   "src": "app/real/shot_n.webp",
+   "sizes": "780x1688",
+   "type": "image/webp",
+   "form_factor": "narrow",
+   "label": "מסך הפתיחה"
+  },
+  {
+   "src": "app/real/shot_w.webp",
+   "sizes": "1280x720",
+   "type": "image/webp",
+   "form_factor": "wide",
+   "label": "מסך הפתיחה"
   }
  ]
 }
