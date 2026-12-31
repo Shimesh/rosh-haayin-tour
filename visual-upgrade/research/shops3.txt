@@ -1,0 +1,36 @@
+דרס וור|#f4f4f4|#d2202f|g|text:DRESS WEAR,wall:#d8d2c2,racks|under a colonnade with yellow light, glass front
+Toys 4 Us|#7fd0cf|#ffffff|k|racks|turquoise board, toys outside
+אילן אספקה טכנית|#f2d81f|#1c1c1c|k|crates|yellow and blue, goods outside
+פיצה האט|#17181a|#f4f4f4|g|text:PIZZA HUT,side:#c8202f,tbl:#2a2a2c|black board, red cladding
+ויקטורי|#1c3f86|#f27a1f|g|side:#1c3f86,racks|blue frame, orange letters, trolleys
+קרפור מרקט|#f3f5f8|#1f4b9c|g|text:Carrefour,racks|white board, blue letters
+פיצה מאמא אנד פאפא|#c8242c|#f6d63a|g|dark|brand only: red, yellow
+דייט בר בירות וטוסט|#ece3d0|#c8242c|c|text:דייט BAR,wood:#7a4a2c,side:#1b1b1b|cream board, red and black letters, low swing doors in wood
+Vine G Bar|#151515|#d8d8d8|g|text:WINE G BAR,dark|brand only: black, silver
+Meat date|#ece3d0|#c8242c|g||same bar as דייט בר on its own page
+בילו בייקס Bilu Bikes|#14213f|#4fb0e0|g|bikes|brand navy and light blue, rows of bicycles
+פסגת החשמל|#f5f6f8|#1f5fc0|g|white|white board, blue and black letters, washing machines
+הקצבים|#1a1712|#d3ae6a|g|fridge:#8a2c2c,dark|black board, gold letters, counter against brick
+אלגרו כלי נגינה|#f6f3f4|#b3264a|g||brand only: white, red script
+שוק בעיר|#f5f6f1|#1f8a3e|k|crates|white board, green letters, crates of produce
+בימבה מתנות|#f4f4f2|#d2304a|g||brand only
+פיצה הונדלוס|#1b1b1b|#f4f1e8|c||front not in a picture; written "רונדלוס" on its pages
+Fresh the market|#12303a|#f3f5ef|g|text:FRESH THE MARKET,plants,tbl:#8a6541|dark board, white letters, plants hanging, terrace
+Pizza Place פיצה פלייס|#26282a|#f4f4f2|c|text:THE PIZZA PLACE|brand only: charcoal, white
+עוז יודאיקה ומתנות|#151515|#f0ede4|g||brand only: black, white
+פיצה דיווינו|#c8242c|#ffffff|c|text:PIZZA DIVINO,stripe:#2e8b45|red, green, white
+קצבוס|#33383c|#f4f4f2|g|text:קצב׳וס,wall:#4a4f53,dark|grey ribbed soffit, white letters on dark glass
+פיצוחי חממה|#c8242c|#ffffff|g|sacks,wall:#cfc6b4|red board in a pale stone front, goods inside
+נוי השדה|#f3f6ee|#1f5a34|k|crates|green and white, crates of produce
+גלידוש|#1d2438|#ee5aa0|g|wall:#d9d0bd|dark board, pink letters, stone wall
+דלי טופ|#4c5257|#f4f4f2|g|text:DELI TOP,wall:#d9d0bd,tbl:#2c2e30|grey board across the corner, white letters, iron tables
+מיטב הבשרים והדגים|#141414|#f4f4f2|g|text:מיטב הבשרים,wall:#d9d0bd,side:#b3202c|black boards, white and red, stone front with an iron bench
+רולדין|#182a52|#f0d9a0|g|text:ROLADIN רולדין,bread|navy lit board, pale gold letters
+צ'יקן פוינט|#a5342e|#f4f1ea|g|text:CHICKEN POINT|brand only: brick red and black
+נגיסה|#1b1b1b|#f4f4f2|g|dark,plants|dark glass hall, white letters
+מאסטר ספורט|#17181a|#8fc93a|g|text:MASTER SPORT,racks|black and light green
+ביסבס|#141414|#6ab42f|g|text:ביסבס|black, green letters
+ד"ר גב|#f4f6f8|#1f4b8c|g|text:ד"ר גב,sofa|white and blue, armchairs
+רמי לוי|#efe6d8|#d2232a|g|text:רמי לוי שיווק השקמה,wall:#d8b893,awn:#2f6a4a,racks|sandy wall, red letters, green mesh porch
+WearHouse|#f4f5f7|#1f2fc0|g|text:WEARHOUSE,racks,mann|white, blue letters
+משחקיית אומפה לומפה|#f5f1e6|#3a3a3c|g|text:משחקולה|now signed משחקולה: white, yellow and black walls
