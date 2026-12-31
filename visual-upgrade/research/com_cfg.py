@@ -7,6 +7,13 @@ NEWSF={
 'ראש הנרגילה':dict(b='#f1ece6',f='#c8242c',k='g',dark=1),
 "צ'יטה שופס":dict(b='#17181a',f='#f2c21a',k='g',dark=1),
 "ג'ונסון קלין":dict(b='#17181a',f='#f4f4f2',k='g',text='Johnson Clean',racks=1,fr='#1b1c1e'),
+'פרטנר':dict(b='#1fb3a9',f='#10312f',k='g',text='Partner',side='#f2f4f4'),
+'פיצה הונדלוס':dict(b='#17324f',f='#6fc6ff',k='c',text='רונדלו׳ס פיצה',awn='#a83228',tbl='#3b3f44'),
+'עדו אריזות':dict(b='#f4f5f3',f='#23357f',k='g',text='עדן אריזות',side='#e2632b',racks=1),
+'בית מרקחת לב הארץ':dict(b='#1d2024',f='#f0c42a',k='g',text='בית מרקחת לב הארץ',dark=1),
+'קפאין':dict(b='#3f6a69',f='#f6f5f0',k='g',text='cafein קפאין',umb='#d8cba8',tbl='#8a6541',plants=1),
+'הפריקסה של חיימיקו':dict(b='#3b2216',f='#e8a640',k='c',awn='#c2261f',fridge='#c8242c'),
+'האומנות שבריהוט':dict(b='#d9b56a',f='#3a2412',k='g',side='#8a5a33'),
 'גארדיני ריהוט גן':dict(b='#8a5034',f='#46c4b2',k='g',text='GARDINI ריהוט גן',side='#8a5034',plants=1),
 'חן החנות שלנו':dict(b='#efe6cf',f='#b5322a',k='g',text='חן החנות שלנו',fr='#2f8a86',racks=1),
 'קינג סטור':dict(b='#c9252c',f='#f5e04a',k='k',text='KING STORE',side='#c9252c',stripe='#f0c42a',racks=1),
@@ -19,7 +26,7 @@ OR='#e8953f';ORP='#c8542a';ST='#d8c8a8'
 A=dict(k='arch',d=2.7,y1=3.3,y2=4.7,bay=3.7,col=OR,post=ORP)
 CFG=[
  dict(n='בית גרמה',c=(-1528,-327),fl=2,wc='#e39144',chamfer=[((-1534.4,-305.3),8.5,4,2)],faces=[
-  dict(h=39,min=20,**A,glz=1,shops=[('סודוך',26.5,6.4),('חומוס נרי',18.5,6.4),('עולם ה שקל',11,6)]),
+  dict(h=39,min=20,**A,glz=1,shops=[('סודוך',26.5,6.4),('חומוס נרי',18.5,6.4),('עולם ה שקל',11,6),('הפריקסה של חיימיקו',4.4,5)]),
   dict(h=48,min=5,**A,gab='בית גרמה',sl='a',shops=[('בית גרמה ',2.75,4.5)]),
   dict(h=100,min=3,**A,gab=' ',sl='b',shops=[('סביחוס',1.98,3.3)]),
   dict(h=129,**{**A,'bay':3.5},pots=1,shops=[('נתן שירותי סיעוד',3.05,3.5),('ראש הנרגילה',6.8,3.8),("צ'יטה שופס",11.4,3.9)])]),
@@ -67,4 +74,13 @@ CFG=[
  dict(n='נצבא סנטר',c=(-1877,946),auto=dict(k='flat',o=.3,y1=3.05,y2=3.8,col='#c9cdd0',fr='#1c1f22',open=1)),
  dict(n='שילה 90',c=(-319,-863),auto=dict(k='flat',o=.12,y1=3.0,y2=3.1,col='#dcd3c4',fr='#2f8a86')),
  dict(n='שוק בעיר',c=(-887,-896),wc='#cfc6b4',auto=dict(k='flat',o=.2,y1=3.05,y2=3.5,col='#b9ae9a')),
+ # the Partner building: seven floors of beige stone, long ribbon windows
+ dict(n='פרטנר, עמל 8',c=(327,1228),wc='#d3bd97',auto=dict(k='flat',o=.3,y1=3.05,y2=4.2,col='#d3bd97',stone=2,wall='#d3bd97',fr='#2a3034',open=1)),
+ dict(n='טכנו דרור',c=(-918,-946),wc='#e2692a',auto=dict(k='flat',o=.12,y1=3.0,y2=3.1,col='#e2692a',wall='#e2692a')),
+ dict(n='בית מרקחת לב הארץ',c=(-811,1156),auto=dict(k='flat',o=.3,y1=3.05,y2=4.4,col='#6b7176',wall='#8a9094',fr='#1c1f22',open=1)),
+ dict(n='עדן אריזות',c=(-984,1335),auto=dict(k='flat',o=.3,y1=3.05,y2=4.0,col='#c9cbc8',work=1)),
+ # no picture of the building itself was found for these: a plain ground floor in the manner of their street
+ *[dict(n='פארק אפק (הערכה)',c=c,auto=dict(k='flat',o=.3,y1=3.05,y2=4.0,col='#cfc8ba',wall='#cfc8ba',fr='#2a3034',open=1)) for c in((373,1447),(488,1416),(543,1219),(636,1130),(694,1093),(773,1215),(230,1430),(356,1337))],
+ *[dict(n='לב הארץ והאזור הישן (הערכה)',c=c,auto=dict(k='flat',o=.3,y1=3.05,y2=3.8,col='#c4bfb4',work=1)) for c in((-686,1068),(-798,993),(-2168,1329))],
+ *[dict(n='פסגות ונווה אפק (הערכה)',c=c,auto=dict(k='flat',o=.3,y1=3.05,y2=4.0,col='#dccfb4',stone=2,wall='#dccfb4',fr='#1c1f22',open=1)) for c in((1337,-1109),(1152,-237))],
 ]

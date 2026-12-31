@@ -14,3 +14,5 @@ _K("window.__t={","window.__t={RM,")
 # nothing stands in the middle doorway of a big shop
 _K("const u=a0+(a1-a0)*(i+.5)/m;if(!free(u,.7,.2))continue;","const u=a0+(a1-a0)*(i+.5)/m;if(big&&Math.abs(u)<1.65||!free(u,.7,.2))continue;")
 _K("const u=a0+(a1-a0)*q;if(!free(u,.85,.2))continue;","const u=a0+(a1-a0)*q;if(big&&Math.abs(u)<1.65||!free(u,.85,.2))continue;")
+# a house number that would hang in a shop window goes above the board
+_K("y=H(x0+f[0],z0+f[1])+2.05;g.oy=y;","y=H(x0+f[0],z0+f[1])+(SHZ.some(q=>{const dx=x0-q[0],dz=z0-q[1];return Math.abs(dx*q[2]+dz*q[3])<1.8&&Math.abs(dx*q[3]-dz*q[2])<q[4]/2+.4&&q[2]*f[0]+q[3]*f[1]>.7})?4.85:2.05);g.oy=y;")
