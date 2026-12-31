@@ -12,7 +12,12 @@ for k,D in T.items():
 SH={}
 for x in json.load(open('/tmp/shops_o.json')): SH.setdefault(x[2],[]).append(x)
 SF=json.load(open('/home/claude/gt/src2/shops100.json'))
+for x in SH.get('קינג סטור',[]): x[6]=140
+SH['חן החנות שלנו']=[[*x[:2],'חן החנות שלנו',*x[3:]] for x in SH['בילו בייקס Bilu Bikes']]
+
 BLD=json.load(open('/tmp/blds.json'))
+for b_ in BLD:
+    if 'בילו בייקס Bilu Bikes' in b_['shops']: b_['shops'].append('חן החנות שלנו')
 exec(open('/tmp/com_cfg.py').read())
 out=[];rm=[];add=[];bl=[]
 for C in CFG:
@@ -97,6 +102,7 @@ for f in J['f']:
     q=lambda u,o:(a[0]+t[0]*u+nm[0]*o,a[1]+t[1]*u+nm[1]*o)
     W_=17 if f['k']=='arch' and f.get('gab') is not None or f.get('pots') else 3.6
     SO.append(Polygon([q(-.6,-d-.4),q(L+.6,-d-.4),q(L+.6,W_),q(-.6,W_)]))
+_n=(.772,.636);SO.append(Polygon([(-141.8-.3,630.3-.3),(-129.2-.3,615-.3),(-129.2+_n[0]*6.5,615+_n[1]*6.5),(-141.8+_n[0]*6.5,630.3+_n[1]*6.5)]))
 SU=unary_union(SO)
 for k,D in T.items():
     i,j=map(int,k.split('_'));ox,oy=i*320,j*320

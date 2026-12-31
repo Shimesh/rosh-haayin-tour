@@ -1,5 +1,5 @@
 REMOVE=[]
-ADD=[[-1811.2,60.3,218,60,'מאפיית הכפר',1,1]]
+ADD=[[-1811.2,60.3,218,60,'מאפיית הכפר',1,1],[791.0,1003.8,-62,90,'Hyundai Israel יונדאי',1,1]]
 NEWSF={
 'בית גרמה ':dict(b='#16233f',f='#f4f4f2',k='g',dark=1,text='בית גרמה'),
 'סודוך':dict(b='#141414',f='#f4f4f2',k='g',dark=1),
@@ -7,6 +7,9 @@ NEWSF={
 'ראש הנרגילה':dict(b='#f1ece6',f='#c8242c',k='g',dark=1),
 "צ'יטה שופס":dict(b='#17181a',f='#f2c21a',k='g',dark=1),
 "ג'ונסון קלין":dict(b='#17181a',f='#f4f4f2',k='g',text='Johnson Clean',racks=1,fr='#1b1c1e'),
+'גארדיני ריהוט גן':dict(b='#8a5034',f='#46c4b2',k='g',text='GARDINI ריהוט גן',side='#8a5034',plants=1),
+'חן החנות שלנו':dict(b='#efe6cf',f='#b5322a',k='g',text='חן החנות שלנו',fr='#2f8a86',racks=1),
+'קינג סטור':dict(b='#c9252c',f='#f5e04a',k='k',text='KING STORE',side='#c9252c',stripe='#f0c42a',racks=1),
 'שופרסל אקספרס':dict(b='#8a2038',f='#ffffff',k='g',text='שופרסל שלי פסגות אפק',side='#8a2038',racks=1),
 'קצבוס':dict(b='#1b1b1c',f='#f4f4f2',k='g',text='קצב׳וס',dark=1,side='#d3c3a0'),
 'טכנו דרור':dict(b='#1c1c1e',f='#f4f4f2',k='k',text='טמבור · טכנו דרור',awn='#e07a3a',tubs=1,side='#e2692a'),
@@ -17,9 +20,9 @@ A=dict(k='arch',d=2.7,y1=3.3,y2=4.7,bay=3.7,col=OR,post=ORP)
 CFG=[
  dict(n='בית גרמה',c=(-1528,-327),fl=2,wc='#e39144',chamfer=[((-1534.4,-305.3),8.5,4,2)],faces=[
   dict(h=39,min=20,**A,glz=1,shops=[('סודוך',26.5,6.4),('חומוס נרי',18.5,6.4),('עולם ה שקל',11,6)]),
-  dict(h=48,min=5,**A,gab='בית גרמה',sl='a',shops=[('בית גרמה ',3.2,5)]),
-  dict(h=100,min=3,**A,gab=' ',sl='b',shops=[('סביחוס',2.6,4)]),
-  dict(h=129,**{**A,'bay':3.5},pots=1,shops=[('נתן שירותי סיעוד',2.6,3.6),('ראש הנרגילה',6.8,3.8),("צ'יטה שופס",11.4,3.9)])]),
+  dict(h=48,min=5,**A,gab='בית גרמה',sl='a',shops=[('בית גרמה ',2.75,4.5)]),
+  dict(h=100,min=3,**A,gab=' ',sl='b',shops=[('סביחוס',1.98,3.3)]),
+  dict(h=129,**{**A,'bay':3.5},pots=1,shops=[('נתן שירותי סיעוד',3.05,3.5),('ראש הנרגילה',6.8,3.8),("צ'יטה שופס",11.4,3.9)])]),
  # שבזי 55: stone podium with four tall bays, the tower steps back above
  dict(n='שבזי 55',c=(-1493,-289),fl=6,wc='#e2ddd1',faces=[dict(h=213,min=20,k='pier',d=.7,y1=3.5,y2=5.6,bay=4.9,pw=1.1,col=ST,stone=2,shops=[('מזרחי טפחות',None,5.4)])]),
  dict(n='שבזי 49',c=(-1539,-221),fl=7,wc='#eceae4',faces=[dict(h=214,k='pier',d=.6,y1=3.5,y2=5.2,bay=5.7,pw=1.2,col='#dddad2',stone=2,shops=[("ג'ונסון קלין",5.7,7)])]),
@@ -44,8 +47,8 @@ CFG=[
  dict(n='זכריה משה',c=(-1624,98),wc='#e6e2d8',auto=dict(k='flat',y1=3,y2=3.1,col='#d9d5ca')),
  # Lev HaAretz: white boxes with narrow dark windows over black glass (Take It, the leasing photographs)
  *[dict(n='לב הארץ',c=c,auto=dict(k='pier',d=2.2,y1=3.5,y2=5,bay=7,pw=.5,pd=.5,col='#eff1f1',post='#3b4046',fr='#1c1f22',open=1)) for c in((-1106,1539),(-1181,1408),(-717,1292),(-504,1354))],
- # King Mall: white slanted sheeting, a red-orange stripe and a brown wooden band over the shops
- *[dict(n='קינג מול',c=c,auto=dict(k='flat',o=.35,y1=3.05,y2=4.75,col='#8d5534',band=[[4.95,.7,'#d9532b']],open=1)) for c in((-1151,1724),(-1097,1699))],
+ # King Store: white slanted sheeting, a red-orange stripe and a brown wooden band over the shops
+ *[dict(n='קינג סטור',c=c,auto=dict(k='flat',o=.35,y1=3.05,y2=4.75,col='#8d5534',band=[[4.95,.7,'#d9532b']],open=1)) for c in((-1151,1724),(-1097,1699))],
  dict(n='רמי לוי',c=(-563,1211),auto=dict(k='flat',o=.35,y1=3.05,y2=4.9,col='#d8b893',open=1)),
  dict(n='העבודה 11',c=(-2019,1127),auto=dict(k='flat',o=.35,y1=3.05,y2=4.2,col='#6b7278',band=[[4.5,.9,'#2c3338']],open=1)),
  dict(n='המלאכה 4',c=(371,1394),auto=dict(k='pier',d=.8,y1=3.3,y2=4.7,bay=5.4,pw=.8,col='#cdbb95',stone=2)),
@@ -60,4 +63,8 @@ CFG=[
  dict(n='ויקטורי עמל 2',c=(181,1353),auto=dict(k='flat',o=.4,y1=3.1,y2=4.6,col='#dcc68c',open=1)),
  dict(n='הבוסתן',c=(-536,1068),auto=dict(k='pier',d=2.6,y1=2.95,y2=3.2,bay=3.6,pw=.16,pd=.16,col='#7a5a3c',post='#7a5a3c',open=1)),
  *[dict(n='פסגות אפק: קומת מסחר',c=c,auto=dict(k='flat',o=.3,y1=3.05,y2=4.3,col='#dccfb4',stone=2,wall='#dccfb4',fr='#1c1f22',open=1)) for c in((38,-1210),(442,-1256),(477,-1256),(378,-1308),(107,-1290),(147,-1366),(394,-1345),(101,-1239),(130,-1244))],
+ dict(n='גארדיני',c=(-1218,1612),auto=dict(k='flat',o=.3,y1=3.05,y2=4.7,col='#8a5034',open=1)),
+ dict(n='נצבא סנטר',c=(-1877,946),auto=dict(k='flat',o=.3,y1=3.05,y2=3.8,col='#c9cdd0',fr='#1c1f22',open=1)),
+ dict(n='שילה 90',c=(-319,-863),auto=dict(k='flat',o=.12,y1=3.0,y2=3.1,col='#dcd3c4',fr='#2f8a86')),
+ dict(n='שוק בעיר',c=(-887,-896),wc='#cfc6b4',auto=dict(k='flat',o=.2,y1=3.05,y2=3.5,col='#b9ae9a')),
 ]
