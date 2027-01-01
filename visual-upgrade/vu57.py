@@ -47,3 +47,28 @@ _K("D.cm=COM.f.filter(f=>{","D.cm=COM.f.filter(f=>{if(f.a[0]===-1593&&f.a[1]===1
 _K("function lotTile(T,ox,oy){const D=T.D;","function lotTile(T,ox,oy){const D=T.D;if(!D.sy&&oy===0&&(ox===-1920||ox===-1600)){D.sy=1;const inS=(X,Y)=>{const x=ox+X/10+1593.1,y=Y/10-170,u=x*-.528+y*.849,o=x*.849+y*.528;return u>-1&&u<58&&o>-1&&o<17.5};for(const k of ['d','z','sl'])if(D[k])D[k]=D[k].filter(q=>!inS((q[0]+q[2])/2,(q[1]+q[3])/2));const near=l=>{let k=0;for(let i=0;i<l.length;i+=2){const x=ox+l[i]/10,y=oy+l[i+1]/10;if(x>-1615&&x<-1569&&y>193&&y<246)k++}return k*4>=l.length};D.s=(D.s||[]).filter(l=>!near(l));D.f=(D.f||[]).filter(l=>!near(l));D.t=(D.t||[]).filter(q=>{const x=ox+q[0]/10+1593.1,y=q[1]/10-170,u=x*-.528+y*.849,o=x*.849+y*.528;return!(u>0&&u<58&&o>-2&&o<19)})}")
 _K("-1605.18,189.68,56,56,","-1600.5,216.2,-262,56,")
 for _a,_b in ((-15938,1961),(-15913,1917),(-15858,1822),(-15833,1779)): _K(f"[{_a},{_b},-1051,4]",f"[{_a+81},{_b+50},-1051,4]")
+# 11.3 the Symphony hall can be entered: its own room in the same player as the Culture Hall
+_K("b:'כניסה להיכל התרבות'}];","b:'כניסה להיכל התרבות'},{k:'symph',x:-1602,z:-201,r:24,b:'כניסה לאולם סימפוניה'}];")
+_K("new URL(k==='hall'?'./hall/':'./'","new URL(k==='hall'||k==='symph'?'./hall/':'./'")
+_K("import(b+(k==='hall'?'hall.js'","import(b+(k==='hall'||k==='symph'?'hall.js'")
+_K("await(k==='hall'?m.openHall({THREE,","await(k==='hall'||k==='symph'?m.openHall({v:k,THREE,")
+_K("$('hallb').onclick=()=>enterHall();","$('hallb').onclick=()=>enterHall();{const b=document.createElement('button');b.id='in-sym';b.style.setProperty('--c','#d9a27c');b.innerHTML='<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 17.500V5.500l10-2v12M9 9l10-2\"/><circle cx=\"6.500\" cy=\"17.500\" r=\"2.500\"/><circle cx=\"16.500\" cy=\"15.500\" r=\"2.500\"/></svg><b>אולם סימפוניה</b>';b.onclick=()=>enterHall(undefined,'symph');$('hallb').after(b)}")
+# the sports hall beside the Yovel school (Begin 69), by the photographs and the picture from above
+_K("'-1_2':[[2424,878,49]]}","'-1_2':[[2424,878,49]],'-1_0':[[2894,2773,51,2.5]]}")
+_K("spec>=41&&spec<=50)","spec>=41&&spec<=51)")
+_K("spec===50?'#ece7df':","spec===50?'#ece7df':spec===51?'#d8cbb0':")
+_K("spec>=48&&spec<=50))&&(apt","spec>=48&&spec<=51))&&(apt")
+_K("signs.push({t:name,x:front.m[0]+front.n[0]*.14,z:front.m[1]+front.n[1]*.14,y:F0+HB-.75,","signs.push({t:name,x:front.m[0]+front.n[0]*.14,z:front.m[1]+front.n[1]*.14,y:F0+HB-.75,",1) if 0 else None
+_K("\n if(spec===50){const q=E.find(","""
+ if(spec===51){const q=E.find(e=>e.n[1]>.7);if(q){const {t,n,l}=q,at=(u,o)=>[q.a[0]+t[0]*u+n[0]*o,q.a[1]+t[1]*u+n[1]*o],M=12,D=26.2;for(let i=0;i<M;i++)g.box(at(l/2,-D*(i+.9)/M-.4),t,n,l-2.4,D/M*.52,HB+.02,HB+.16+.05*Math.min(i,M-1-i),i===5||i===6?'#f4f5f4':'#eef0ef',SLAT,1);
+  signs.push({t:'היכל פיס לספורט',x:at(l*.44,.2)[0],z:at(l*.44,.2)[1],y:F0+HB-2.05,ry:Math.atan2(n[0],n[1]),s:7})}}
+ if(spec===50){const q=E.find(""")
+_K(" if(k===50){const WH=",""" if(k===51){const ST='#dccfb2',PB='#c9d8de',BU='#2f5fae',Y=3.9;F(g,l/2,l,0,Y,0,ST,STONE,l/1.9,Y/1.9);F(g,l/2,l,Y,HB,0,PB,SLAT,l/.9,(HB-Y)/.9);Bx(l/2,l+.1,.16,Y-.08,Y+.1,'#b9ad92',PLAST);Bx(l/2,l+.16,.22,HB-.18,HB+.2,BU,PLAST);if(l<4)return;
+  const S_=n[1]>.7,N=Math.round(l/4.6),c=l/N;if(!S_){for(let i=0;i<N;i++){win((i+.5)*c,c-1.1,HB-2.5,HB-1,i,'#4d5a63');if(hi)Bx((i+1)*c,.22,.14,Y,HB-.2,'#a9bcc4',PLAST)}return}
+  for(let i=0;i<7;i++){const u=l*.70+i*1.55-3,V=q=>{const p=at(u+Math.cos(q)*.55,.03);return[p[0],HB-3.15+Math.sin(q)*.3,p[1]]},o=at(u,.03);for(let j=0;j<12;j++){const a=j*Math.PI/6,b=a+Math.PI/6;g.tri([o[0],HB-3.15,o[1]],V(a),V(b),'#5d7f92',WHITE,[0,0],[1,0],[0,1]);g.tri([o[0],HB-3.15,o[1]],V(b),V(a),'#5d7f92',WHITE,[0,0],[1,0],[0,1])}}
+  const A=l*.43;Bx(A/2,A,5.6,-2.2,3.35,ST,STONE,1.9);Bx(A/2,A+.16,5.76,3.35,3.6,'#b9ad92',PLAST);const e0=A+3.6,W2=l-e0;Bx(e0+W2/2,W2,10.2,-2.2,3.75,ST,STONE,1.9);Bx(e0+W2/2,W2+.16,10.36,3.75,4.0,'#b9ad92',PLAST);
+  for(let i=0;i<3;i++){F(g,2.4+i*4,2.3,1.1,2.4,5.63,'#f0efe9',WHITE);F(gl,2.4+i*4,2.1,1.2,2.3,5.65,GC[i%3],lit())}for(let i=0;i<4;i++){F(g,e0+2+i*(W2-3)/3.2,1.9,1.3,2.5,10.23,'#f0efe9',WHITE);F(gl,e0+2+i*(W2-3)/3.2,1.7,1.4,2.4,10.25,GC[i%3],lit())}
+  Bx(A+1.8,3.6,3.4,2.9,3.15,BU,PLAST);Bx(A+1.8,3.6,3.6,-2.2,.06,'#c9b79a',PLAST);F(g,A+1.8,3.2,0,2.8,1.2,BU,PLAST);F(gl,A+1.8,2.6,.15,2.5,1.24,GC[1],.85);for(const d of[-1.6,1.6])Bx(A+1.8+d,.16,.16,0,2.95,BU,PLAST,1,3.2);if(hi)for(let i=0;i<5;i++)Bx(A+1.8-1.2+i*.6,.05,.04,.1,2.5,BU,WHITE,1,1.26);return}
+ if(k===50){const WH=""")
+# what stands out of their walls stops a walker too
+_K("if(solid&&!UPL)solid(P);","if(solid&&!UPL){solid(P);const k=b[8];if(b[7]===7&&(k===50||k===51)){let A_=0;P.forEach((a,i)=>{const q=P[(i+1)%P.length];A_+=a[0]*q[1]-q[0]*a[1]});for(let i=0;i<P.length;i++){let a=P[i],q=P[(i+1)%P.length];if(A_>0)[a,q]=[q,a];const l=Math.hypot(q[0]-a[0],q[1]-a[1]),t=[(q[0]-a[0])/l,(q[1]-a[1])/l],n=[-t[1],t[0]],at=(u,o)=>[a[0]+t[0]*u+n[0]*o,a[1]+t[1]*u+n[1]*o],R=(u,v,o)=>solid([at(u,0),at(v,0),at(v,o),at(u,o)]);if(k===50&&l>40&&n[0]>.7){R(23,25.2,4.6);R(35.1,38.5,4.6)}if(k===51&&n[1]>.7){R(0,l*.43,5.6);R(l*.43+3.6,l,10.2)}}}}")
