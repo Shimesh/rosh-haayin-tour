@@ -31,11 +31,14 @@ def tree(seed,h,Ht,Rd,w,cells,cs,nL,nS,nT,prof,shell=70,sag=.0,seg=8,lean=.15):
                 t=.35+.65*(m+1)/nT;o=at(Q,t);a3=math.atan2(o.z,o.x)+U(-.5,.5);d=Vector((math.cos(a3),U(-.15,.9),math.sin(a3))).normalized();tips.append((o,(d+(Q[-1]-Q[-2]).normalized()*.7).normalized()))
     for i in range(shell):
         v=(i+.5)/shell;v=.04+.95*v;a=i*2.39996+U(-.4,.4);k=U(.52,.86);o=surf(a,v,k);d=Vector((math.cos(a),(v-.32)*1.5+U(-.4,.4),math.sin(a))).normalized();tips.append((o,d))
+    for i in range(int(shell*.3)):
+        a=i*2.39996;k=math.sqrt((i+.5)/(shell*.3))*.62;o=Vector((math.cos(a)*Rd*k,h+(Ht-h)*(.93-.42*k*k-U(0,.13)),math.sin(a)*Rd*k));tips.append((o,Vector((math.cos(a)*(.4+k),U(.1,.8),math.sin(a)*(.4+k))).normalized()))
     for i in range(nL*2): o=at(ld,U(.55,1));tips.append((o,Vector((U(-1,1),U(.5,1.4),U(-1,1))).normalized()))
     cen=Vector((0,h+(Ht-h)*.45,0))
     for o,d in tips:
         for s in range(3):
             f=(d+Vector((U(-.75,.75),U(-.55,.55)-sag,U(-.75,.75)))).normalized();L=cs*U(.72,1.15)*(1 if s else .9);side=f.cross(Vector((U(-1,1),U(-.35,1),U(-1,1))));side=side.normalized() if side.length>.05 else Vector((1,0,0));cards.append((o-f*L*.06,f,side,L,r.choice(cells)))
+    if h>1.5: cards=[q for q in cards if min(q[0].y,(q[0]+q[1]*q[3]).y)-q[3]*.18>1.95]
     V=[];N=[];UV=[];I=[];F=[]
     for o,f,sd,L,c in cards:
         up=sd.cross(f);up=up if up.y>0 else -up;rr,cc=divmod(c,3);b=len(V);mid=o+f*L*.5
@@ -87,7 +90,11 @@ out=[];B=bytearray()
 def put(a): 
     while len(B)%4: B.append(0)
     o=len(B);B.extend(a.tobytes());return [o,a.size,{'i2':'Int16Array','u2':'Uint16Array','i1':'Int8Array','u1':'Uint8Array'}[a.dtype.str[1:]]]
+HG={0:(6.5,5.6),8:(8.8,8.6),4:(3.3,3.4),3:(9.2,6.4),2:(8.6,7.)}
 for k,(L,Bk) in K:
+    hh=max(v.y for v in L[0]);rr=max(max(abs(v.x),abs(v.z)) for v in L[0]);sy=min(1.04,HG[k][0]*.99/hh);sx=min(1.04,HG[k][1]*.495/rr);print(k,'scale',round(sx,3),round(sy,3))
+    for q in (L[0],Bk[0]):
+        for v in q: v.x*=sx;v.z*=sx;v.y*=sy
     e={'k':k}
     for nm,(p,n,u,c,i),us in (('leaf',L,65535),('bark',Bk,8192)):
         n4=np.zeros((len(n),4));n4[:,:3]=np.array([list(x) for x in n])
