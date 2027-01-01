@@ -19,3 +19,6 @@ _K("Y+2.2,'#5f7480',0,.08,gl,.9)","Y+2.2,'#5f7480',0,.08,gl,.85)")
 _K("Z(.12,2.02,DK,gl,.9)","Z(.12,2.02,DK,gl,.85)")
 _K("float lb=step(.775,gT.z)*step(gT.z,.825);","float lb=step(.775,gT.z)*step(gT.z,.865),lh=step(.835,gT.z);")
 _K("if(ex<.70&&y<2.25)c=","if(lh>.5)ex=9.;if(ex<.70&&y<2.25)c=")
+# the mall is unpacked in small steps and its walls go up in portions; a material asks the chip its questions before it is first seen
+_K("for(const o of L)if(o.isMesh){await aFrame();toChip([o])}","for(const o of L)if(o.isMesh){await aFrame();toChip([o]);while(CHIP.q.length){await aFrame();portion()}}")
+_K("if(sowPic()){SOW.hot=1;return}","for(const p of ren.info.programs)if(!p.sown){if(p.isReady&&!p.isReady())continue;p.sown=1;try{p.getUniforms();p.getAttributes()}catch(e){}SOW.hot=1;return}if(sowPic()){SOW.hot=1;return}")
