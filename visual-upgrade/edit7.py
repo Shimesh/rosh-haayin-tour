@@ -229,7 +229,7 @@ exec(open('src2/afek70p.py').read())
 exec(open('src2/move71.py').read())
 exec(open('src2/smooth76.py').read())
 import os as _os
-for _n in range(1,int(_os.environ.get('VU','56'))+1): exec(open('src2/vu%d.py'%_n).read())   # the visual upgrade: part of the main build since 7.7
+for _n in range(1,int(_os.environ.get('VU','57'))+1): exec(open('src2/vu%d.py'%_n).read())   # the visual upgrade: part of the main build since 7.7
 open(p,'w').write(s)
 h=open('pages/app/index.html').read()
 if '#labels .r4' not in h:
@@ -272,6 +272,6 @@ for _f in ('pages/app/index.html','site5/index.html'):
         assert 'מפה: © OpenStreetMap contributors.' in h; h=h.replace('מפה: © OpenStreetMap contributors.','מגדל צדק מבפנים: לפי מאמר החפירה באתר ASOR וצילומי BibleWalks. שפיר סנטר ואגם הצלילים: לפי צילומים במפות Google ותצלום אוויר 2026 ב-GovMap. פנים החנויות, הבמה וההופעה הם הדמיה. מפה: © OpenStreetMap contributors.',1); open(_f,'w').write(h)
 exec(open('src2/ui52h.py').read())
 
-if int(_os.environ.get('VU','56'))>13: exec(open('src2/ui81.py').read())
-if int(_os.environ.get('VU','56'))>20: exec(open('src2/ui82.py').read())
-if int(_os.environ.get('VU','56'))>43: exec(open('src2/ui100.py').read())
+if int(_os.environ.get('VU','57'))>13: exec(open('src2/ui81.py').read())
+if int(_os.environ.get('VU','57'))>20: exec(open('src2/ui82.py').read())
+if int(_os.environ.get('VU','57'))>43: exec(open('src2/ui100.py').read())
