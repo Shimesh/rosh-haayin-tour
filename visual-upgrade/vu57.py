@@ -19,3 +19,31 @@ _K(" if(k>=41&&k<=43){const WH='#f0ede5',",""" if(k===44){const BL='#4f86b5',TQ=
  if(k===48){wall(CON48,PLAST,2.2);if(hi)for(let y=.5;y<HB;y+=.5)F(g,l/2,l,y,y+.025,.012,'#a09b8f',WHITE);Bx(l/2,l,.16,HB-.1,HB+.35,CON48,PLAST);if(l>12.8&&l<13.9&&n[1]>.4)for(const u of [2.6,5.6]){F(g,u,2.1,.5,2.6,.03,'#35332f',WHITE);for(let i=0;i<8;i++){const a=i*Math.PI/8,b=(i+1)*Math.PI/8,V=(q)=>{const p=at(u+Math.cos(q)*1.05,.03);return[p[0],2.6+Math.sin(q)*1.05,p[1]]},o=at(u,.03);g.tri([o[0],2.6,o[1]],V(a),V(b),'#35332f',WHITE,[0,0],[1,0],[0,1]);g.tri([o[0],2.6,o[1]],V(b),V(a),'#35332f',WHITE,[0,0],[1,0],[0,1])}}return}
  if(k===49){wall('#ccd1d5',PLAST,3);F(g,l/2,l,0,1.3,.02,'#d9d6cd',PLAST,l/3,.4);const N=Math.max(1,Math.round(l/4.4)),c=l/N;for(let i=0;i<N;i++){const u=(i+.5)*c;if(l>3&&hi)for(const d of [-.24,.24])win(u+d*c,c*.3,.35,1.1,i,'#2f4a42');Bx(u,c-.5,.55,1.35,HB+.5,'#dfe3e6',PLAST,3.2);if(i)F(gl,i*c,.5,1.4,HB-.1,.05,GC[i%3],lit())}Bx(l/2,l,.62,1.25,1.42,'#c6cacc',PLAST);return}
  if(k>=41&&k<=43){const WH='#f0ede5',""")
+# 11.2 Symphony hall and conservatory, Zekharya Moshe 9, by the photographs: a copper gate, white walls with slit windows, a paved square
+_K("const PB={'-6_0':[","const PB={'-6_0':[[2944,1836,50,2],")
+_K("spec>=41&&spec<=49)","spec>=41&&spec<=50)")
+_K("spec===44?'#eef0ee'","spec===50?'#ece7df':spec===44?'#eef0ee'")
+_K("spec===23||spec===24))&&(apt","spec===23||spec===24||spec>=48&&spec<=50))&&(apt")
+_K("].map(img)].map(count)).catch(fail);\nCITY.extra=CITY.extra.filter(","].map(img)].map(count)).catch(fail);\n{const p=CITY.places.find(p=>/^סימפוניה/.test(p[0]));if(p){p[0]='אולם סימפוניה';p[1]=-1609;p[2]=196;p[4]='זכריה משה 9'}}\nCITY.extra=CITY.extra.filter(")
+_K("spot('היכל התרבות',-1480,130,-1518,134,'אולם המופעים העירוני')","spot('היכל התרבות',-1480,130,-1518,134,'אולם המופעים העירוני');spot('אולם סימפוניה',-1610,196,-1590,209,'אולם מופעים וקונסרבטוריון')")
+_K("stripe(D.sl||[],1.7,'#e2e0d8');","""stripe(D.sl||[],1.7,'#e2e0d8');
+ if((T.i===-6||T.i===-5)&&T.j===0){const E=[-1593.1-T.i*S,170],t=[-.528,.849],n=[.849,.528],Q=(u,o)=>[E[0]+t[0]*u+n[0]*o,E[1]+t[1]*u+n[1]*o],pl=(u0,u1,o0,o1,c,s=1.6)=>{const N=Math.max(1,Math.round((u1-u0)/6)),M=Math.max(1,Math.round((o1-o0)/6));for(let i=0;i<N;i++)for(let j=0;j<M;j++){const a=u0+(u1-u0)*i/N,b=u0+(u1-u0)*(i+1)/N,d=o0+(o1-o0)*j/M,e=o0+(o1-o0)*(j+1)/M;drape(g,T,[Q(a,e),Q(b,e),Q(b,d),Q(a,d)],rgb(c),BRICKS,s)}};pl(1,57,.1,17,'#d3c1a8');for(let i=0;i<10;i++)pl(3+i*5.6,3.9+i*5.6,.1,17,'#66615d')}""")
+_K("\n if(spec===48||spec===49){","""
+ if(spec===50){const q=E.find(e=>e.n[0]>.7&&e.l>40);if(q){const {a,t,n}=q,at=(u,o)=>[a[0]+t[0]*u+n[0]*o,a[1]+t[1]*u+n[1]*o];g.box(at(31,-33),t,n,22,24,HB-.2,HB+2.9,'#d9d5cd',PLAST,3);g.box(at(31,-32.6),t,n,21.2,23.2,HB+2.9,HB+2.95,'#a9a69f',PLAST,3);g.box(at(12,-31),t,n,13,16,HB-.2,HB+1.5,'#dedad2',PLAST,3);
+  if(hi){const W=T_=>H(T_[0],T_[1])-F0;for(const [u,o,r_] of [[20,7,.3],[24,13,1.4],[28.5,9.5,2.2],[33,15,.8],[39,8,2.9],[43,13,1.1],[48,8.5,.2]]){const c=at(u,o),y=W(c),R=.62,A=[];for(let i=0;i<=5;i++){const p=-Math.PI/2+i*Math.PI/5*.86;A.push([Math.cos(p)*R*(i===5?.5:1),y+.5+Math.sin(p)*.5])}for(let i=0;i<5;i++)for(let k=0;k<10;k++){const f=k*Math.PI/5,h=f+Math.PI/5,V=(r,yy,f)=>[c[0]+Math.cos(f)*r,yy+(r>.1&&yy>y+.7?Math.cos(f-r_)*.22:0),c[1]+Math.sin(f)*r],[r0,y0]=A[i],[r1,y1]=A[i+1];g.quad(V(r0,y0,h),V(r0,y0,f),V(r1,y1,f),V(r1,y1,h),'#57534f',PLAST)}for(let k=0;k<10;k++){const f=k*Math.PI/5,h=f+Math.PI/5,[r1,y1]=A[5];g.tri([c[0]+Math.cos(h)*r1,y1+Math.cos(h-r_)*.22,c[1]+Math.sin(h)*r1],[c[0]+Math.cos(f)*r1,y1+Math.cos(f-r_)*.22,c[1]+Math.sin(f)*r1],[c[0],y1-.12,c[1]],'#4a4643',PLAST,[0,0],[1,0],[.5,1])}}}}}
+ if(spec===48||spec===49){""")
+_K("const CON48='#b9b4a8';","const CON48='#b9b4a8';")
+_K(" if(k===44){const BL=",""" if(k===50){const WH='#ece7df',slit=(u,w,y0,y1,i)=>{F(g,u,w+.12,y0-.06,y1+.06,.02,'#4a4540',WHITE);const a=y0+(y1-y0)*(.3+(i%3)*.05),b=a+(y1-y0)*(.18+(i%4)*.07);F(gl,u,w,y0,a-.05,.04,GC[i%3],i%4===1?0:.85);F(g,u,w,a,b,.045,'#6f6a63',PLAST);F(gl,u,w,b+.05,y1,.04,GC[(i+1)%3],.85)},run=(u0,u1)=>{const N=Math.max(1,Math.round((u1-u0)/2));for(let i=0;i<N;i++){const z=(i*7+3)%5;slit(u0+(i+.5)*(u1-u0)/N+((i*3)%4-1.5)*.14,z%2?.5:.72,.95+(z%3)*.12,HB-1.9+((i*5)%4)*.28,i)}};
+  wall(WH,PLAST,3.4);Bx(l/2,l,.12,HB-.1,HB+.25,'#ddd7cd',PLAST);if(hi)F(g,l/2,l,HB*.47,HB*.47+.03,.014,'#cfc8bc',WHITE);if(l<4)return;
+  if(n[0]>.7&&l>40){const u0=23,u1=38.5,CU='#86685c',D=4.6,T=HB+1.9,Y=5,o=0;run(1,u0-.6);run(u1+.8,l-.8);
+   Bx((u0+u1)/2,u1-u0,D,Y,T,CU,PLAST,3,o);Bx(u1-1.7,3.4,D,0,Y,CU,PLAST,3,o);Bx(u0+1.1,2.2,D,0,Y,CU,PLAST,3,o);
+   const G0=u0+2.2,G1=u1-3.4,w=G1-G0,m=(G0+G1)/2;F(g,m,w,0,Y,.05,'#5b564f',WHITE);F(gl,m,w-.1,.08,Y-.1,.08,GC[0],.85);if(hi){for(let i=0;i<=8;i++)Bx(G0+w*i/8,i%3?.07:.16,.16,0,Y,i%3?'#3c3a37':'#7d7a74',WHITE,1,.16);F(g,m,w,2.35,2.45,.12,'#3c3a37',WHITE);
+    for(let u=u0+.9,i=0;u<u1;u+=.95+(i++%3)*.22)F(g,u,.035,u>G0&&u<G1?Y:.05,T-.05,D+.02,'#5e3f35',WHITE);F(g,(u0+u1)/2,u1-u0,Y+(T-Y)*.45,Y+(T-Y)*.45+.035,D+.02,'#5e3f35',WHITE)}return}
+  if(l>12)run(l*.08,l*.92);return}
+ if(k===44){const BL=""")
+# the square in front of it is open: no yard walls round the cafe, no parking on the paving, no row of shops in the wall
+_K("[-16056,1991],[-15840,2113],[-15663,1804],[-15879,1682]","[-15922,2075],[-15840,2113],[-15663,1804],[-15745,1766]")
+_K("D.cm=COM.f.filter(f=>{","D.cm=COM.f.filter(f=>{if(f.a[0]===-1593&&f.a[1]===170.06)return false;")
+_K("function lotTile(T,ox,oy){const D=T.D;","function lotTile(T,ox,oy){const D=T.D;if(!D.sy&&oy===0&&(ox===-1920||ox===-1600)){D.sy=1;const inS=(X,Y)=>{const x=ox+X/10+1593.1,y=Y/10-170,u=x*-.528+y*.849,o=x*.849+y*.528;return u>-1&&u<58&&o>-1&&o<17.5};for(const k of ['d','z','sl'])if(D[k])D[k]=D[k].filter(q=>!inS((q[0]+q[2])/2,(q[1]+q[3])/2));const near=l=>{let k=0;for(let i=0;i<l.length;i+=2){const x=ox+l[i]/10,y=oy+l[i+1]/10;if(x>-1615&&x<-1569&&y>193&&y<246)k++}return k*4>=l.length};D.s=(D.s||[]).filter(l=>!near(l));D.f=(D.f||[]).filter(l=>!near(l));D.t=(D.t||[]).filter(q=>{const x=ox+q[0]/10+1593.1,y=q[1]/10-170,u=x*-.528+y*.849,o=x*.849+y*.528;return!(u>0&&u<58&&o>-2&&o<19)})}")
+_K("-1605.18,189.68,56,56,","-1600.5,216.2,-262,56,")
+for _a,_b in ((-15938,1961),(-15913,1917),(-15858,1822),(-15833,1779)): _K(f"[{_a},{_b},-1051,4]",f"[{_a+81},{_b+50},-1051,4]")
