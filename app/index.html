@@ -269,7 +269,7 @@ const how=()=>{const box=/FBAN|FBAV|FB_IAB|Instagram|TikTok|musical_ly|Bytedance
 const put=async()=>{if(!ask)return how();const p=ask;ask=null;p.prompt();try{if((await p.userChoice).outcome==='accepted')A.forEach(e=>e.hidden=true)}catch{}};
 b.onclick=put;E('iin').onclick=put;E('dlb').onclick=()=>{E('about').hidden=true;put()};E('insx').onclick=()=>E('ins').hidden=true;E('ins').onclick=e=>{if(e.target===E('ins'))E('ins').hidden=true};addEventListener('keydown',e=>{if(e.key==='Escape')E('ins').hidden=true});
 // the system may drop the 3D view while the app is in the background
-document.getElementById('gl').addEventListener('webglcontextlost',e=>{e.preventDefault();window.__heavy?.();const go=()=>{let t=0;try{t=+sessionStorage.lost||0;sessionStorage.lost=Date.now()}catch{return}if(Date.now()-t>20000)location.reload()};document.hidden?document.addEventListener('visibilitychange',go,{once:true}):go()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)window.__vis=performance.now()});document.getElementById('gl').addEventListener('webglcontextlost',e=>{e.preventDefault();if(!document.hidden&&performance.now()-(window.__vis||-9e9)>5000)window.__heavy?.();const go=()=>{let t=0;try{t=+sessionStorage.lost||0;sessionStorage.lost=Date.now()}catch{return}if(Date.now()-t>20000)location.reload()};document.hidden?document.addEventListener('visibilitychange',go,{once:true}):go()});
 addEventListener('contextmenu',e=>e.preventDefault())})();
 </script>
 </body></html>

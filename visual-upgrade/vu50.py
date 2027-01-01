@@ -22,3 +22,5 @@ _K("{a=Math.min(a,L[i]);b=Math.max(b,L[i+1]);L.splice(i,2);i=-2}L.push(a,b)}","{
 # shadows: copies and single objects each keep a program of their own, instead of swapping one back and forth
 _K("const SMP={on:","const DMI=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking}),dmi=()=>{for(const o of scene.children)if(o.isInstancedMesh&&o.castShadow&&!o.customDepthMaterial&&!Array.isArray(o.material)&&!(o.material.alphaTest>0)&&!o.material.alphaMap&&!o.material.transparent)o.customDepthMaterial=DMI};const SMP={on:")
 _K("function nearTrees(){nearTufts();","function nearTrees(){if(!DMI.userData.d||DMI.userData.d!==scene.children.length){DMI.userData.d=scene.children.length;dmi()}nearTufts();")
+# a page that lost the graphics chip while it was in the background did not crash; and the verdicts given for that are void
+_K("heavy54","heavy55",3)
