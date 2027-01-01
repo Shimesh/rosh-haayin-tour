@@ -21,4 +21,8 @@ _K("float lb=step(.775,gT.z)*step(gT.z,.825);","float lb=step(.775,gT.z)*step(gT
 _K("if(ex<.70&&y<2.25)c=","if(lh>.5)ex=9.;if(ex<.70&&y<2.25)c=")
 # the mall is unpacked in small steps and its walls go up in portions; a material asks the chip its questions before it is first seen
 _K("for(const o of L)if(o.isMesh){await aFrame();toChip([o])}","for(const o of L)if(o.isMesh){await aFrame();toChip([o]);while(CHIP.q.length){await aFrame();portion()}}")
-_K("if(sowPic()){SOW.hot=1;return}","for(const p of ren.info.programs)if(!p.sown){if(p.isReady&&!p.isReady())continue;p.sown=1;try{p.getUniforms();p.getAttributes()}catch(e){}SOW.hot=1;return}if(sowPic()){SOW.hot=1;return}")
+_K("if(CHIP.q.length){if(!jobs.length)portion();return}if(++SOW.n%12","if(CURT.on&&CURT.on<3&&++SOW.n%6===0)askAll();if(CHIP.q.length){if(!jobs.length)portion();return}if(++SOW.n%12")
+_K("if(sowPic()){SOW.hot=1;return}","if(askAll()){SOW.hot=1;return}if(sowPic()){SOW.hot=1;return}")
+# each first question waits for everything the chip has been given, so all the new materials ask together, and those of the opening ask behind the loading screen
+_K("function sow(){","function askAll(){let n=0;for(const p of ren.info.programs)if(!p.sown){if(p.isReady&&!p.isReady())continue;p.sown=1;n++;try{p.getUniforms();p.getAttributes()}catch(e){}}return n}function sow(){")
+_K("DLN.open=true;$('intro')","askAll();DLN.open=true;$('intro')")
