@@ -13,7 +13,7 @@ export function perfHud(ren, T, mode) {
   const sync = mode === 'sync', px = new Uint8Array(4), mc = new MessageChannel(); let job = null, raf = f => requestAnimationFrame(f); mc.port1.onmessage = () => { const f = job; job = null; f?.(performance.now()) };
   const own = () => { if (!sync) return; window.__hold = 1; raf = f => { job = f; mc.port2.postMessage(0) } };
   let seg = null, last = 0, calls = 0, tris = 0, frame = null;
-  const line = (n, d, c, t) => { const w = [...d].sort((a, b) => b - a).slice(0, Math.max(1, d.length / 100 | 0)), q = Math.max(1, d.length / 5 | 0); return `${n}: ${(1000/(fps(d)||1)).toFixed(1)}ms avg ${fps(d).toFixed(1)} low ${fps(w).toFixed(0)} start ${fps(d.slice(0, q)).toFixed(0)} end ${fps(d.slice(-q)).toFixed(0)} | calls ${c} tris ${(t / 1e6).toFixed(2)}M | dpr ${ren.getPixelRatio().toFixed(2)} fx ${T.POST.on ? 1 : 0}` };
+  const line = (n, d, c, t) => { const w = [...d].sort((a, b) => b - a).slice(0, Math.max(1, d.length / 100 | 0)), q = Math.max(1, d.length / 5 | 0); return `${n}: ${(1000/(fps(d)||1)).toFixed(1)}ms avg ${fps(d).toFixed(1)} low ${fps(w).toFixed(0)} start ${fps(d.slice(0, q)).toFixed(0)} end ${fps(d.slice(-q)).toFixed(0)} | calls ${c} tris ${(t / 1e6).toFixed(2)}M | dpr ${ren.getPixelRatio().toFixed(2)} fx ${T.POST.on ? 1 : 0}${window.__fxms ? ' (' + window.__fxms + ')' : ''}` };
   const foot = () => `${ren.domElement.width}x${ren.domElement.height} | lite ${T.LITE} | v ${document.querySelector('.byv,#ver,[data-v]')?.textContent || ''}\nGPU ${gpu}\n${navigator.userAgent}`;
   const tick = now => {
     if (sync && window.__hold) { try { T.frame1(now) } catch (e) { console.warn(e) } gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px) }
@@ -51,14 +51,34 @@ export function perfHud(ren, T, mode) {
       for (let i = 0; i < 7; i++) { one(); a.push(one()); V[n][0](); one(); b.push(one()); V[n][1](); await wait(15) } } catch (e) { res.push(n + ' ' + String(e).slice(0, 60)); continue }
       res.push(`${n}: ${med(a).toFixed(1)} -> ${med(b).toFixed(1)} ms`) }
     text.textContent = ['DONE', ...res, foot()].join('\n'); window.__perfDone = text.textContent; copy.hidden = false; window.__hold = 0 };
+  // ?perf=check: nobody touches anything. A walk that notes what every long frame was busy with, then one place with one thing taken away at a time
+  const check = async () => {
+    const H = [], R0 = ren.render.bind(ren); let cpu = 0, sh = 0, pr = ren.info.programs.length, tx = 0, ge = 0, jb = 0, prev = 0;
+    ren.render = (...a) => { const t = performance.now(); if (ren.shadowMap.needsUpdate) sh = 1; R0(...a); cpu += performance.now() - t };
+    const P = [[60, 120], [69, 100], [40, 60], [-20, 30], [-60, 90], [-80, 190], [-60, 300]], L = P.map((p, i) => i ? Math.hypot(p[0] - P[i - 1][0], p[1] - P[i - 1][1]) : 0), all = L.reduce((a, b) => a + b);
+    T.setDrone(false); T.setScene?.('calm'); T.setTime(12); T.goTo(60, 120, 0); text.textContent = 'preparing...'; { const t = performance.now(); await wait(4000); while (performance.now() - t < 25000 && T.busy()) await wait(300) }
+    let u = 0, k = 1, at = performance.now(); const js0 = [];
+    frame = dt => { const now = performance.now(), d = now - at; at = now; const p2 = ren.info.programs.length, m = ren.info.memory; if (prev && d > 70 && d < 2000) H.push([d | 0, cpu | 0, sh, p2 - pr, m.textures > tx ? 1 : 0, m.geometries > ge ? 1 : 0, jb]); else if (prev) js0.push(cpu); prev = 1; cpu = 0; sh = 0; pr = p2; tx = m.textures; ge = m.geometries; jb = T.busy() ? 1 : 0;
+      u += k * Math.min(dt, .1) * 6; if (u > all - 1) k = -1; if (u < 1) k = 1; let s = Math.max(.5, Math.min(all - .5, u)), i = 1; while (s > L[i] && i < P.length - 1) s -= L[i++]; const a = P[i - 1], b = P[i], f = s / L[i]; T.st.x = a[0] + (b[0] - a[0]) * f; T.st.z = a[1] + (b[1] - a[1]) * f; T.st.yaw = Math.atan2(-(b[0] - a[0]) * k, -(b[1] - a[1]) * k); T.st.pitch = 0 };
+    at = performance.now(); await run('walk', 45); frame = null;
+    const c = f => H.filter(f).length, sum = f => H.filter(f).reduce((a, h) => a + h[0], 0) / Math.max(1, c(f)) | 0; out.push(`long ${H.length}: shadow ${c(h => h[2])}(${sum(h => h[2])}) new-program ${c(h => h[3] > 0)}(${sum(h => h[3] > 0)}) upload ${c(h => h[4] || h[5])}(${sum(h => h[4] || h[5])}) building ${c(h => h[6])}(${sum(h => h[6])}) none ${c(h => !h[2] && !(h[3] > 0) && !h[4] && !h[5] && !h[6])} | cpu in them ${H.length ? H.reduce((a, h) => a + h[1], 0) / H.length | 0 : 0}`, 'worst ' + [...H].sort((a, b) => b[0] - a[0]).slice(0, 5).map(h => h.join('/')).join(' '));
+    T.goTo(60, 120, 0); T.st.yaw = -.4; await wait(5000); window.__hold = 1; await wait(400); T.st.x = 60; T.st.z = 120; T.st.yaw = -.45; T.st.pitch = 0; T.step(.016); T.nearTrees();
+    const S = T.scene.children, one = s => { ren.shadowMap.needsUpdate = !!s; const a = performance.now(); T.draw(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); return performance.now() - a }, hide = L => { const v = L.map(o => o.visible); return [() => L.forEach(o => { o.visible = false }), () => L.forEach((o, i) => { o.visible = v[i] })] };
+    const leaf = S.filter(o => o.isInstancedMesh && /LEAF/.test(o.material.userData?.def || '') && o !== T.HDG.m && !(T.TUF.m || []).includes(o)), D = ren.getPixelRatio(), size = d => { ren.setPixelRatio(d); ren.setSize(innerWidth, innerHeight, false) }, city = S.filter(o => !o.isInstancedMesh && o.userData.bb), med = a => a.sort((x, y) => x - y)[a.length >> 1], res = [];
+    const V = { leaves: hide(leaf), hedges: hide([T.HDG.m].filter(Boolean)), weeds: hide(T.TUF.m || []), 'other copies': hide(S.filter(o => o.isInstancedMesh && !leaf.includes(o) && o !== T.HDG.m && !(T.TUF.m || []).includes(o))), 'city and ground': hide(city), sky: hide(S.filter(o => o.renderOrder === -200)), 'dpr 1': [() => size(1), () => size(D)] };
+    for (const n in V) { text.textContent = [...out, n].join('\n'); await wait(60); V[n][0](); one(); one(); V[n][1](); one(); const a = [], b = []; for (let i = 0; i < 7; i++) { one(); a.push(one()); V[n][0](); one(); b.push(one()); V[n][1](); await wait(12) } res.push(`-${n} ${med(a).toFixed(1)}>${med(b).toFixed(1)}`) }
+    { await wait(60); T.allPlain(1); await T.ripe(S.concat ? T.scene : T.scene, null); const b = []; for (let i = 0; i < 7; i++) { one(); b.push(one()) } T.allPlain(0); T.step(.016); res.push(`plain ${med(b).toFixed(1)}`) }
+    { const a = [], b = []; for (let i = 0; i < 7; i++) { a.push(one(1)); b.push(one()) } res.push(`shadow pass ${med(a).toFixed(1)} vs ${med(b).toFixed(1)}`) }
+    { const a = []; for (let i = 0; i < 9; i++) { const t = performance.now(); T.nearTrees(); a.push(performance.now() - t) } res.push(`nearTrees cpu ${med(a).toFixed(1)}`) }
+    out.push('ms: ' + res.join(' | ')); window.__hold = 0; ren.render = R0; done() };
   const calm = async () => { const t = performance.now(); await wait(2500); while (T.busy() && performance.now() - t < 25000) await wait(300); await wait(4000) }; // near detail built, quality settled
   // a fixed sum: when it takes longer at the end than at the start, the phone itself slowed down (heat, charging, other apps)
   const bench = () => { let m = 1e9; for (let k = 0; k < 5; k++) { const t = performance.now(); let x = 1.1; for (let i = 0; i < 3e6; i++) x = x * 1.0000001 + (i & 7) * 1e-9; m = Math.min(m, performance.now() - t + (x > 1e9 ? 1 : 0)) } return m.toFixed(1) }; let b0 = 0;
   (async () => {
     const t0 = performance.now(); while (document.getElementById('go')?.hidden !== false && performance.now() - t0 < 1800000) await wait(300);
-    if (mode !== 'auto' && mode !== 'ab' && !sync) { while (T.st.mode === 'intro') await wait(300); await wait(1500); await run('free', 60); return done() }
+    if (mode !== 'auto' && mode !== 'ab' && mode !== 'check' && !sync) { while (T.st.mode === 'intro') await wait(300); await wait(1500); await run('free', 60); return done() }
     await wait(1500); b0 = bench(); if (T.st.mode === 'intro') T.begin('walk'); if (sync) { own(); raf(tick) }
-    if (mode === 'ab') return ab();
+    if (mode === 'ab') return ab(); if (mode === 'check') { if (T.st.mode === 'intro') T.begin('walk'); return check() }
     // Tapuach street, up and down at a walking pace
     const P = [[-64.8, 264.8], [-83.7, 223], [-91, 192.3], [-89.3, 186.1], [-83.9, 181.9], [-51.6, 178.3]], L = P.map((p, i) => i ? Math.hypot(p[0] - P[i - 1][0], p[1] - P[i - 1][1]) : 0), all = L.reduce((a, b) => a + b);
     const walk = () => { let u = 0, k = 1; frame = dt => { u += k * Math.min(dt, .1) * 5; if (u > all - 1) k = -1; if (u < 1) k = 1; let s = Math.max(.5, Math.min(all - .5, u)), i = 1; while (s > L[i] && i < P.length - 1) s -= L[i++]; const a = P[i - 1], b = P[i], f = s / L[i]; T.st.x = a[0] + (b[0] - a[0]) * f; T.st.z = a[1] + (b[1] - a[1]) * f; T.st.yaw = Math.atan2(-(b[0] - a[0]) * k, -(b[1] - a[1]) * k) } };

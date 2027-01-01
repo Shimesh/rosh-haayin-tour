@@ -24,3 +24,20 @@ _K("const SMP={on:","const DMI=new THREE.MeshDepthMaterial({depthPacking:THREE.R
 _K("function nearTrees(){nearTufts();","function nearTrees(){if(!DMI.userData.d||DMI.userData.d!==scene.children.length){DMI.userData.d=scene.children.length;dmi()}nearTufts();")
 # a page that lost the graphics chip while it was in the background did not crash; and the verdicts given for that are void
 _K("heavy54","heavy55",3)
+# a phone pays for every leaf it draws and then hides: the nearest first, after the walls, and fewer of them
+_K("for(let [x,z,k,s,j,a,gy,pk] of T.trees)if((x-st.x)**2+(z-st.z)**2<R*R&&n[k]<CAP[k]){","if((NTR.push(...T.trees.filter(t=>(t[0]-st.x)**2+(t[1]-st.z)**2<R*R)),0));NTR.sort((a,b)=>(a[0]-st.x)**2+(a[1]-st.z)**2-(b[0]-st.x)**2-(b[1]-st.z)**2);for(let [x,z,k,s,j,a,gy,pk] of NTR)if(n[k]<CAP[k]){")
+_K("function nearTrees(){if(!DMI","const NTR=[];function nearTrees(){NTR.length=0;if(!DMI")
+_K("touch?130:260;if(N.length>M)","touch?90:260;if(N.length>M)")
+_K("LITE?42:weak?48:touch?60:80","LITE?42:weak?48:touch?52:80")
+_K("o.count=0;if(!i)o.setColorAt(0,C.set('#fff'));S3.add(o)","o.count=0;if(!i){o.setColorAt(0,C.set('#fff'));o.renderOrder=.2}S3.add(o)")
+_K("m.castShadow=false;m.receiveShadow=true;m.frustumCulled=false;m.count=0;scene.add(m);this.m=m","m.castShadow=false;m.receiveShadow=true;m.frustumCulled=false;m.renderOrder=.2;m.count=0;scene.add(m);this.m=m")
+_K("o.receiveShadow=true;o.castShadow=false;o.frustumCulled=false;o.count=0;scene.add(o);return o});treeAt","o.receiveShadow=true;o.castShadow=false;o.frustumCulled=false;o.renderOrder=.2;o.count=0;scene.add(o);return o});treeAt")
+_K("touch||weak?2200:4200","touch||weak?1500:4200")
+_K("touch||weak?20:32,MX","touch||weak?17:32,MX")
+_K("touch||weak?24:38;let bud","touch||weak?18:38;let bud")
+_K("L.onBeforeCompile=s=>{f0(s);s.uniforms.nT","L.onBeforeCompile=s=>{f0(s);if(touch)return;s.uniforms.nT")
+# the effects are weighed on the loading screen, not in the street: switching later means preparing the whole city again on the move
+_K("if(FXQ.can&&FXQ.m==='fast')POST.on=false;","if(FXQ.can&&FXQ.m==='fast')POST.on=false;try{if(touch&&FXQ.m==='auto'&&+localStorage.fxoff>Date.now()-6048e5)POST.on=false}catch{}const fxNo=()=>{try{localStorage.fxoff=Date.now()}catch{}};")
+_K("if(!Q.sw){Q.sw=1;ripe(scene).then(()=>{","if(!Q.sw){Q.sw=1;fxNo();ripe(scene,null,touch?1:3).then(()=>{")
+_K("for(let i=0;i<3;i++){ren.shadowMap.needsUpdate=true;draw();await wait(0)}","""for(let i=0;i<3;i++){ren.shadowMap.needsUpdate=true;draw();await wait(0)}
+ if(touch&&POST.on&&FXQ.m==='auto'){say('מתאים את התמונה לטלפון…');const gl=ren.getContext(),b4=new Uint8Array(4),B=()=>{const a=[];for(let i=0;i<7;i++){const t=performance.now();draw();gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,b4);a.push(performance.now()-t)}return a.sort((x,y)=>x-y)[3]};B();await wait(0);let m=B();const m0=m;if(m>21&&dpr>1.25){dpr=PQ.b=1.25;PQ.cap=1;ren.setPixelRatio(dpr);size();B();await wait(0);m=B()}if(m>21){POST.on=false;fxNo();await Promise.race([ripe(scene,null,6),wait(40000)]);if(POST.k){POST.k.rt.dispose();POST.k.ar.dispose()}paint(true);draw()}window.__fxms=m0.toFixed(1)+'>'+m.toFixed(1)}""")
