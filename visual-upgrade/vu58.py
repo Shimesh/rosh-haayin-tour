@@ -1,0 +1,6 @@
+# 11.4: inside the sports hall at Begin 69 (hall/sport.js)
+_K("b:'כניסה לאולם סימפוניה'}];","b:'כניסה לאולם סימפוניה'},{k:'sport',x:-41.5,z:-259,r:16,b:'כניסה להיכל הספורט'}];")
+_K("k==='hall'||k==='symph'?'./hall/'","k==='hall'||k==='symph'||k==='sport'?'./hall/'")
+_K("k==='hall'||k==='symph'?'hall.js'","k==='sport'?'sport.js':k==='hall'||k==='symph'?'hall.js'")
+_K("k==='hall'||k==='symph'?m.openHall({v:k,","k==='hall'||k==='symph'||k==='sport'?m.openHall({v:k,")
+_K("$('hallb').after(b)}","$('hallb').after(b);const s=document.createElement('button');s.id='in-spo';s.style.setProperty('--c','#f0a15c');s.innerHTML='<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"8.500\"/><path d=\"M3.500 12h17M12 3.500v17M6 6c3.300 3.300 3.300 8.700 0 12M18 6c-3.300 3.300-3.300 8.700 0 12\"/></svg><b>היכל הספורט</b>';s.onclick=()=>enterHall(undefined,'sport');b.after(s)}")
