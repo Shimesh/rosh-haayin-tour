@@ -10,7 +10,7 @@ _K("if(R<.5&&s<4){for(const h of [.18,1.02])","""if(apt){const Z=(u0,o,w,d,a,b,c
      else if(BT===1){F(.12,0,.05,.5,wc,wallL,sc(wallL));F(.14,0,.5,.54,'#e9e0cf');for(const h of [.72,.98])F(.045,0,h,h+.045,ALU);for(const q of [-1,-.33,.33,1])Z(q*(bw/2-.04),bd-.06,.045,.045,.5,1,ALU)}
      else if(BT===2){for(let j=0;j<6;j++)F(.035,0,.14+j*.15,.25+j*.15,ALU);for(const q of [-1,0,1])Z(q*(bw/2-.05),bd-.07,.05,.05,.05,1.06,ALU)}
      else{F(.13,0,.05,.86,wc,wallL,sc(wallL));F(.17,0,.86,.9,'#e9e0cf');F(.045,0,1.02,1.065,ALU);for(const q of [-1,0,1])Z(q*(bw/2-.1),bd-.1,.04,.04,.88,1.04,ALU)}
-     const h1=hz(100+s*9+i+l),h2=hz(140+s*7+i+l);if(h1<.34){const c=['#b5623f','#e5e0d4','#5c6a70'][h2*3|0],x=(h2<.5?-1:1)*(bw/2-.4);Z(x,bd-.55,.32,.32,.05,.4,c);for(let j=0;j<5;j++)Z(x+(hz(j+s)-.5)*.34,bd-.56+hz(j+9+s)*.16,.2,.2,.38,.62+hz(j+i)*.6,['#55703a','#6b7c45','#47602f'][j%3],HEDGE,1.1)}
+     const h1=hz(100+s*9+i+l),h2=hz(140+s*7+i+l);if(h1<.34){const c=['#b5623f','#e5e0d4','#5c6a70'][h2*3|0],x=(h2<.5?-1:1)*(bw/2-.4);Z(x,bd-.55,.32,.32,.05,.4,c);for(let j=0;j<5;j++)Z(x+(hz(j+s)-.5)*.34,bd-.56+hz(j+9+s)*.16,.2,.2,.38,.62+hz(j+i)*.6,['#6b8a45','#86a35c','#58763a'][j%3])}
      else if(h1<.55){const x=(h2-.5)*bw*.4;Z(x,.62,.46,.46,.44,.48,'#eceae4');Z(x,.6,.46,.04,.48,.95,'#eceae4');for(const a of [-.2,.2])for(const o of [.64,1.04])Z(x+a,o,.035,.035,.05,.44,'#dedbd3')}
      else if(h1<.68)Z((h2<.5?-1:1)*(bw/2-.55),.05,.82,.32,.15,.75,'#e6e6e2');
      if(h1>.8&&s<fl-1){const V=(a,o,h)=>{const m=at(u+a,o);return[m[0],y+h,m[1]]},H2=bw/2-.06,c=['#d8cfbb','#b7a88c','#8b9086','#c9b08a'][h2*4|0],K=[V(-H2,bd-.02,1.45+h2*.6),V(H2,bd-.02,1.45+h2*.6),V(H2,bd-.1,fh-.16),V(-H2,bd-.1,fh-.16)];g.quad(...K,c,PLAST,1.5,.5);g.quad(K[1],K[0],K[3],K[2],c,PLAST,1.5,.5,.6,.6)}
