@@ -1,0 +1,25 @@
+# 10.7 fronts of the houses: windows set into the wall all over the city, apartment blocks with order, railings and laundry screens
+_K("rec=hi&&house&&!lev&&!old&&TRY.at(cx,cz)","rec=hi&&(TRY.at(cx,cz)&&house&&!lev&&!old||!LITE&&(house||apt)&&!lev&&!old&&!twr&&!nit&&!ind&&sty!==7),hz=q=>Math.abs(Math.sin((cx*7.13+cz*3.71+q*13.7)*12.9898)*43758.5)%1,BT=apt?hz(1)*4|0:0,ALU=['#3a3e42','#8f9496','#5b4a3c','#e3e1da'][hz(2)*4|0],LSC=['#d8d4ca','#b9b2a5','#8d7358','#e6e4de'][hz(3)*4|0],STR=apt&&hz(4)<.4")
+# the same window above the same window
+_K("if(!pub&&!balc&&z>.88)continue;","const hw=apt?hz(20+i+l*.37):z2,lc=apt&&e!==front&&k>1&&fl>2?hz(50+l)*k|0:-1;if(s>0&&i===lc&&s<7){const q=Math.min(.95,st*.3),ya=y+.12,yb=y+fh-.3;if(free(u-q,u+q,ya,yb)){oc.push([u-q-.1,u+q+.1,ya-.05,yb+.1]);g.box(at(u,0),t,n,q*2,hi?.40:.46,ya,yb,hi?'#4c4843':LSC,WHITE,1,false);if(hi){const V=(a,o,y)=>{const m=at(u+a,o);return[m[0],y,m[1]]},N_=s<4?15:9,dh=(yb-ya)/N_;for(let j=0;j<N_;j++){const y0=ya+j*dh,y1=y0+dh*.86;g.quad(V(-q,.475,y0),V(q,.475,y0),V(q,.41,y1),V(-q,.41,y1),LSC,WHITE,1,1,1,.72)}for(const c of [-1,1])g.box(at(u+c*q,0),t,n,.06,.49,ya-.03,yb+.03,LSC,WHITE,1,false);for(const h of [ya-.05,yb])g.box(at(u,0),t,n,q*2+.06,.49,h,h+.05,LSC,WHITE,1,false);g.box(at(u,.465),t,n,.04,.02,ya,yb,LSC,WHITE,1,false)}continue}}\n   if(!pub&&!balc&&(apt&&s>0?hz(80+i+l)>.93:z>.88))continue;")
+_K("w=pub?st*.8:big?2.2:[.9,1.25,1.5][z2*3|0]","w=pub?st*.8:big?2.2:[.9,1.25,1.5][hw*3|0]")
+# balconies: bars, a low wall with rails, lying boards, or a full wall under a rail of metal; things people keep there
+_K("if(R<.5&&s<4){for(const h of [.18,1.02])","""if(apt){const Z=(u0,o,w,d,a,b,c,L=WHITE,s=1)=>g.box(at(u+u0,o),t,n,w,d,y+a,y+b,c,L,s,false),F=(o,h,a,b,c,L=WHITE,s=1)=>{Z(0,bd-o,bw,o,a,b,c,L,s);for(const q of [-1,1])g.box(at(u+q*(bw/2-o/2),bd/2),n,[t[0]*q,t[1]*q],bd,o/2,y+a,y+b,c,L,s,true)},sd=(u0,o,w,c)=>Z(u0,o,w,w,.05,1.02,c);
+     g.box(at(u,bd-.05),t,n,bw+.05,.07,y-.17,y+.07,'#dcd3c2',WHITE,1,false);
+     if(BT===0){F(.045,0,.16,.2,ALU);F(.05,0,1.0,1.05,ALU);if(s<5){const nb=Math.round(bw/.14),ns=Math.round(bd/.16);for(let j=0;j<=nb;j++)Z(-bw/2+.02+(bw-.04)*j/nb,bd-.04,.02,.02,.05,1.02,ALU);for(const q of [-1,1])for(let j=1;j<ns;j++)Z(q*(bw/2-.02),bd*j/ns,.02,.02,.05,1.02,ALU)}}
+     else if(BT===1){F(.12,0,.05,.5,wc,wallL,sc(wallL));F(.14,0,.5,.54,'#e9e0cf');for(const h of [.72,.98])F(.045,0,h,h+.045,ALU);for(const q of [-1,-.33,.33,1])Z(q*(bw/2-.04),bd-.06,.045,.045,.5,1,ALU)}
+     else if(BT===2){for(let j=0;j<6;j++)F(.035,0,.14+j*.15,.25+j*.15,ALU);for(const q of [-1,0,1])Z(q*(bw/2-.05),bd-.07,.05,.05,.05,1.06,ALU)}
+     else{F(.13,0,.05,.86,wc,wallL,sc(wallL));F(.17,0,.86,.9,'#e9e0cf');F(.045,0,1.02,1.065,ALU);for(const q of [-1,0,1])Z(q*(bw/2-.1),bd-.1,.04,.04,.88,1.04,ALU)}
+     const h1=hz(100+s*9+i+l),h2=hz(140+s*7+i+l);if(h1<.34){const c=['#b5623f','#e5e0d4','#5c6a70'][h2*3|0],x=(h2<.5?-1:1)*(bw/2-.4);Z(x,bd-.55,.32,.32,.05,.4,c);for(let j=0;j<5;j++)Z(x+(hz(j+s)-.5)*.34,bd-.56+hz(j+9+s)*.16,.2,.2,.38,.62+hz(j+i)*.6,['#55703a','#6b7c45','#47602f'][j%3],HEDGE,1.1)}
+     else if(h1<.55){const x=(h2-.5)*bw*.4;Z(x,.62,.46,.46,.44,.48,'#eceae4');Z(x,.6,.46,.04,.48,.95,'#eceae4');for(const a of [-.2,.2])for(const o of [.64,1.04])Z(x+a,o,.035,.035,.05,.44,'#dedbd3')}
+     else if(h1<.68)Z((h2<.5?-1:1)*(bw/2-.55),.05,.82,.32,.15,.75,'#e6e6e2');
+     if(h1>.8&&s<fl-1){const V=(a,o,h)=>{const m=at(u+a,o);return[m[0],y+h,m[1]]},H2=bw/2-.06,c=['#d8cfbb','#b7a88c','#8b9086','#c9b08a'][h2*4|0],K=[V(-H2,bd-.02,1.45+h2*.6),V(H2,bd-.02,1.45+h2*.6),V(H2,bd-.1,fh-.16),V(-H2,bd-.1,fh-.16)];g.quad(...K,c,PLAST,1.5,.5);g.quad(K[1],K[0],K[3],K[2],c,PLAST,1.5,.5,.6,.6)}
+    }else if(R<.5&&s<4){for(const h of [.18,1.02])""")
+# the entrance of a block is glass
+_K("g.box(at(u+.42,D+.13),t,n,.05,.05,1.05,1.3,'#c9c9c6');","if(apt)for(const q of [-.27,.27]){const p=at(u+q-.21,D+.137),m=at(u+q+.21,D+.137);gl.quad([p[0],.3,p[1]],[m[0],.3,m[1]],[m[0],2.24,m[1]],[p[0],2.24,p[1]],glassC[0],.35)}g.box(at(u+.42,D+.13),t,n,.05,.05,1.05,1.3,'#c9c9c6');")
+# a band at every floor
+_K("  if(hi&&!pub&&!shed)clutter(","  if(hi&&STR)for(let s=1;s<fl&&s<7;s++)g.box([e.m[0],e.m[1]],t,n,l+.02,.025,s*fh-.13,s*fh+.02,'#efe9dc',WHITE,1,false);\n  if(hi&&!pub&&!shed)clutter(")
+# the door of a house is pressed metal, not a board
+_K("g.box(at(u+.42,D+.13),t,n,.05,.05,1.05,1.3,'#c9c9c6');g.box(at(u,0),t,n,2.7","if(!apt){for(const y of [.62,1.06,1.5,1.94])g.box(at(u-.06,D+.13),t,n,.66,.012,y,y+.03,'#1f2022',WHITE,1,false);if(z2<.5)g.box(at(u+.40,D+.13),t,n,.02,.012,.3,2.2,'#b9bcbb',WHITE,1,false)}g.box(at(u+.42,D+.13),t,n,.05,.05,1.05,1.3,'#c9c9c6');g.box(at(u,0),t,n,2.7")
+# the sides of an iron balcony have bars too
+_K("for(const q of [-1,1])g.box(at(u+q*(bw/2-.02),bd/2-.02),n,t,bd,.045,y+1.0,y+1.05,'#3a3e42')","for(const q of [-1,1]){g.box(at(u+q*(bw/2-.02),bd/2-.02),n,t,bd,.045,y+1.0,y+1.05,'#3a3e42');g.box(at(u+q*(bw/2-.02),bd/2-.02),n,t,bd,.03,y+.18,y+.22,'#3a3e42',WHITE,1,false);for(let j=1;j<9;j++)g.box(at(u+q*(bw/2-.02),bd*j/9),t,n,.022,.022,y+.05,y+1.02,'#3a3e42',WHITE,1,false)}")
