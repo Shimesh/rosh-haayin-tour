@@ -85,10 +85,32 @@ def spray(kind,seed):
 NDL=leafmat('ndl',[(.035,.075,.022),(.055,.105,.03),(.08,.14,.04)],(.05,.09,.03),(.08,.14,.04));PLM=leafmat('plm',[(.06,.105,.03),(.085,.14,.04),(.12,.17,.06)],(.10,.14,.06),(.14,.19,.07))
 base=spray
 def spray(kind,seed):
-    if kind not in('ndl','plm'): return base(kind,seed)
+    if kind not in('ndl','plm','cyp','bou'): return base(kind,seed)
     for o in list(S.collection.objects):
         if o not in (cam,sun): bpy.data.objects.remove(o)
     rng=random.Random(seed)
+    if kind=='cyp':
+        lf=leafmesh('cy',lambda t:1-.8*t,.030,.011,.1,.05,CYP,3);main,a=shoot((0,0,0),0,.93,rng.uniform(-.1,.1),rng,14);stem(main,.008,.002);Q=[(main,0)]
+        for i in range(34):
+            k=int(.5+i*.38);sd=1 if i%2 else -1;L=.40*(1-.55*i/34)*rng.uniform(.75,1.15);P,_=shoot(main[min(k,13)],sd*rng.uniform(.45,.85),L,-sd*rng.uniform(.25,.6),rng,8,rng.uniform(-.25,.25));stem(P,.0035,.001);Q.append((P,0))
+            for q in (2,4,6): P2,_=shoot(P[q],sd*rng.uniform(-.3,1.1),L*.36,0,rng,4,rng.uniform(-.2,.2));Q.append((P2,0))
+        for P,_ in Q:
+            for i in range(len(P)-1):
+                d=P[i+1]-P[i];a=math.atan2(d.x,d.y);n=max(1,int(d.length/.009))
+                for j in range(n):
+                    p=P[i].lerp(P[i+1],j/n)
+                    for s in (-1,1): put(lf,p,a+s*rng.uniform(.3,.8),rng.uniform(-.5,.3),0,rng.uniform(.8,1.2))
+        return
+    if kind=='bou':
+        pt=leafmesh('bp',rnd,.060,.050,.25,.25,BOU,6);lf=leafmesh('bl',ell,.07,.042,.25,.2,CIT,6);main,a=shoot((0,0,0),0,.90,rng.uniform(-.2,.2),rng,14);stem(main,.006,.002);Q=[main]
+        for i in range(13): sd=1 if i%2 else -1;P,_=shoot(main[1+i],sd*rng.uniform(.7,1.2),.36*(1.1-.05*i)*rng.uniform(.8,1.1),-sd*.3,rng,8,rng.uniform(-.2,.3));stem(P,.003,.001);Q.append(P)
+        for P in Q:
+            for i in range(1,len(P)):
+                for _ in range(3):
+                    c=P[i]+Vector((rng.gauss(0,.03),rng.gauss(0,.03),rng.uniform(.0,.05)));a=rng.uniform(0,6.28)
+                    if rng.random()<.24: put(lf,c-Vector((0,0,.03)),a,rng.uniform(-.4,.4),rng.uniform(-.5,.5),rng.uniform(.8,1.1));continue
+                    for k in range(3): put(pt,c,a+k*2.094+rng.uniform(-.2,.2),rng.uniform(.1,.6),rng.uniform(-.3,.3),rng.uniform(.75,1.1))
+        return
     if kind=='plm':
         lf=leafmesh('pl',lambda t:max(.03,min(1,t*9)*(1-t**2.5)),.50,.022,.35,.10,PLM,5);P=[Vector((0,i/12*.84,0)) for i in range(13)];stem(P,.011,.003)
         for i in range(62):
@@ -101,7 +123,8 @@ def spray(kind,seed):
         if i%3==0: P2,a2=shoot(P[3],a+sd*.8,.16,0,rng,4);stem(P2,.003,.002);E.append((P2[-1],a2))
     for p,a in E:
         for q in range(74): put(lf,p-Vector((math.sin(a),math.cos(a),0))*rng.uniform(0,.07),a+rng.gauss(0,.72),rng.uniform(-.9,.9),0,rng.uniform(.7,1.05))
-cells=[('fic',3),('fic',11),('lgt',5),('pin',7),('cit',9),('lgt',21),('ndl',4),('ndl',13),('plm',2)]
+CYP=leafmat('cyp',[(.030,.065,.022),(.045,.09,.03),(.07,.125,.04)],(.05,.085,.03),(.06,.11,.035));BOU=leafmat('bou',[(.42,.012,.16),(.58,.03,.26),(.72,.07,.38)],(.5,.04,.25),(.6,.06,.3))
+cells=[('fic',3),('fic',11),('lgt',5),('cyp',7),('cit',9),('bou',21),('ndl',4),('ndl',13),('plm',2)]
 A=np.zeros((CELL*3,CELL*3,4),np.float32);NN=np.zeros((CELL*3,CELL*3,3),np.float32);NN[...,2]=1
 S.use_nodes=False;S.render.image_settings.file_format='OPEN_EXR_MULTILAYER' if 0 else 'OPEN_EXR';
 def img(path):
