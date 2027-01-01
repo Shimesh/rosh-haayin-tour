@@ -47,3 +47,9 @@ _K("D.cm=COM.f.filter(f=>{","D.cm=COM.f.filter(f=>{if(f.a[0]===-1593&&f.a[1]===1
 _K("function lotTile(T,ox,oy){const D=T.D;","function lotTile(T,ox,oy){const D=T.D;if(!D.sy&&oy===0&&(ox===-1920||ox===-1600)){D.sy=1;const inS=(X,Y)=>{const x=ox+X/10+1593.1,y=Y/10-170,u=x*-.528+y*.849,o=x*.849+y*.528;return u>-1&&u<58&&o>-1&&o<17.5};for(const k of ['d','z','sl'])if(D[k])D[k]=D[k].filter(q=>!inS((q[0]+q[2])/2,(q[1]+q[3])/2));const near=l=>{let k=0;for(let i=0;i<l.length;i+=2){const x=ox+l[i]/10,y=oy+l[i+1]/10;if(x>-1615&&x<-1569&&y>193&&y<246)k++}return k*4>=l.length};D.s=(D.s||[]).filter(l=>!near(l));D.f=(D.f||[]).filter(l=>!near(l));D.t=(D.t||[]).filter(q=>{const x=ox+q[0]/10+1593.1,y=q[1]/10-170,u=x*-.528+y*.849,o=x*.849+y*.528;return!(u>0&&u<58&&o>-2&&o<19)})}")
 _K("-1605.18,189.68,56,56,","-1600.5,216.2,-262,56,")
 for _a,_b in ((-15938,1961),(-15913,1917),(-15858,1822),(-15833,1779)): _K(f"[{_a},{_b},-1051,4]",f"[{_a+81},{_b+50},-1051,4]")
+# 11.3 the Symphony hall can be entered: its own room in the same player as the Culture Hall
+_K("b:'כניסה להיכל התרבות'}];","b:'כניסה להיכל התרבות'},{k:'symph',x:-1602,z:-201,r:24,b:'כניסה לאולם סימפוניה'}];")
+_K("new URL(k==='hall'?'./hall/':'./'","new URL(k==='hall'||k==='symph'?'./hall/':'./'")
+_K("import(b+(k==='hall'?'hall.js'","import(b+(k==='hall'||k==='symph'?'hall.js'")
+_K("await(k==='hall'?m.openHall({THREE,","await(k==='hall'||k==='symph'?m.openHall({v:k,THREE,")
+_K("$('hallb').onclick=()=>enterHall();","$('hallb').onclick=()=>enterHall();{const b=document.createElement('button');b.id='in-sym';b.style.setProperty('--c','#d9a27c');b.innerHTML='<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 17.500V5.500l10-2v12M9 9l10-2\"/><circle cx=\"6.500\" cy=\"17.500\" r=\"2.500\"/><circle cx=\"16.500\" cy=\"15.500\" r=\"2.500\"/></svg><b>אולם סימפוניה</b>';b.onclick=()=>enterHall(undefined,'symph');$('hallb').after(b)}")
