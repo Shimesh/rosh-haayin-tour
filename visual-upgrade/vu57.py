@@ -30,6 +30,7 @@ _K("stripe(D.sl||[],1.7,'#e2e0d8');","""stripe(D.sl||[],1.7,'#e2e0d8');
  if((T.i===-6||T.i===-5)&&T.j===0){const E=[-1593.1-T.i*S,170],t=[-.528,.849],n=[.849,.528],Q=(u,o)=>[E[0]+t[0]*u+n[0]*o,E[1]+t[1]*u+n[1]*o],pl=(u0,u1,o0,o1,c,s=1.6)=>{const N=Math.max(1,Math.round((u1-u0)/6)),M=Math.max(1,Math.round((o1-o0)/6));for(let i=0;i<N;i++)for(let j=0;j<M;j++){const a=u0+(u1-u0)*i/N,b=u0+(u1-u0)*(i+1)/N,d=o0+(o1-o0)*j/M,e=o0+(o1-o0)*(j+1)/M;drape(g,T,[Q(a,e),Q(b,e),Q(b,d),Q(a,d)],rgb(c),BRICKS,s)}};pl(1,57,.1,17,'#d3c1a8');for(let i=0;i<10;i++)pl(3+i*5.6,3.9+i*5.6,.1,17,'#66615d')}""")
 _K("\n if(spec===48||spec===49){","""
  if(spec===50){const q=E.find(e=>e.n[0]>.7&&e.l>40);if(q){const {a,t,n}=q,at=(u,o)=>[a[0]+t[0]*u+n[0]*o,a[1]+t[1]*u+n[1]*o];g.box(at(31,-33),t,n,22,24,HB-.2,HB+2.9,'#d9d5cd',PLAST,3);g.box(at(31,-32.6),t,n,21.2,23.2,HB+2.9,HB+2.95,'#a9a69f',PLAST,3);g.box(at(12,-31),t,n,13,16,HB-.2,HB+1.5,'#dedad2',PLAST,3);
+  if(solid)for(const [u,v] of [[23,25.2],[35.1,38.5]])solid([at(u,0),at(v,0),at(v,4.6),at(u,4.6)]);
   if(hi){const W=T_=>H(T_[0],T_[1])-F0;for(const [u,o,r_] of [[20,7,.3],[24,13,1.4],[28.5,9.5,2.2],[33,15,.8],[39,8,2.9],[43,13,1.1],[48,8.5,.2]]){const c=at(u,o),y=W(c),R=.62,A=[];for(let i=0;i<=5;i++){const p=-Math.PI/2+i*Math.PI/5*.86;A.push([Math.cos(p)*R*(i===5?.5:1),y+.5+Math.sin(p)*.5])}for(let i=0;i<5;i++)for(let k=0;k<10;k++){const f=k*Math.PI/5,h=f+Math.PI/5,V=(r,yy,f)=>[c[0]+Math.cos(f)*r,yy+(r>.1&&yy>y+.7?Math.cos(f-r_)*.22:0),c[1]+Math.sin(f)*r],[r0,y0]=A[i],[r1,y1]=A[i+1];g.quad(V(r0,y0,h),V(r0,y0,f),V(r1,y1,f),V(r1,y1,h),'#57534f',PLAST)}for(let k=0;k<10;k++){const f=k*Math.PI/5,h=f+Math.PI/5,[r1,y1]=A[5];g.tri([c[0]+Math.cos(h)*r1,y1+Math.cos(h-r_)*.22,c[1]+Math.sin(h)*r1],[c[0]+Math.cos(f)*r1,y1+Math.cos(f-r_)*.22,c[1]+Math.sin(f)*r1],[c[0],y1-.12,c[1]],'#4a4643',PLAST,[0,0],[1,0],[.5,1])}}}}}
  if(spec===48||spec===49){""")
 _K("const CON48='#b9b4a8';","const CON48='#b9b4a8';")
@@ -53,3 +54,21 @@ _K("new URL(k==='hall'?'./hall/':'./'","new URL(k==='hall'||k==='symph'?'./hall/
 _K("import(b+(k==='hall'?'hall.js'","import(b+(k==='hall'||k==='symph'?'hall.js'")
 _K("await(k==='hall'?m.openHall({THREE,","await(k==='hall'||k==='symph'?m.openHall({v:k,THREE,")
 _K("$('hallb').onclick=()=>enterHall();","$('hallb').onclick=()=>enterHall();{const b=document.createElement('button');b.id='in-sym';b.style.setProperty('--c','#d9a27c');b.innerHTML='<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 17.500V5.500l10-2v12M9 9l10-2\"/><circle cx=\"6.500\" cy=\"17.500\" r=\"2.500\"/><circle cx=\"16.500\" cy=\"15.500\" r=\"2.500\"/></svg><b>אולם סימפוניה</b>';b.onclick=()=>enterHall(undefined,'symph');$('hallb').after(b)}")
+# the sports hall beside the Yovel school (Begin 69), by the photographs and the picture from above
+_K("'-1_2':[[2424,878,49]]}","'-1_2':[[2424,878,49]],'-1_0':[[2894,2773,51,2.5]]}")
+_K("spec>=41&&spec<=50)","spec>=41&&spec<=51)")
+_K("spec===50?'#ece7df':","spec===50?'#ece7df':spec===51?'#d8cbb0':")
+_K("spec>=48&&spec<=50))&&(apt","spec>=48&&spec<=51))&&(apt")
+_K("signs.push({t:name,x:front.m[0]+front.n[0]*.14,z:front.m[1]+front.n[1]*.14,y:F0+HB-.75,","signs.push({t:name,x:front.m[0]+front.n[0]*.14,z:front.m[1]+front.n[1]*.14,y:F0+HB-.75,",1) if 0 else None
+_K("\n if(spec===50){const q=E.find(","""
+ if(spec===51){const q=E.find(e=>e.n[1]>.7);if(q){const {t,n,l}=q,at=(u,o)=>[q.a[0]+t[0]*u+n[0]*o,q.a[1]+t[1]*u+n[1]*o],M=12,D=26.2;for(let i=0;i<M;i++)g.box(at(l/2,-D*(i+.9)/M-.4),t,n,l-2.4,D/M*.52,HB+.02,HB+.16+.05*Math.min(i,M-1-i),i===5||i===6?'#f4f5f4':'#eef0ef',SLAT,1);
+  if(solid){const A=l*.43,e=A+3.6;solid([at(0,0),at(A,0),at(A,5.6),at(0,5.6)]);solid([at(e,0),at(l,0),at(l,10.2),at(e,10.2)])}
+  signs.push({t:'היכל פיס לספורט',x:at(l*.44,.2)[0],z:at(l*.44,.2)[1],y:F0+HB-2.05,ry:Math.atan2(n[0],n[1]),s:7})}}
+ if(spec===50){const q=E.find(""")
+_K(" if(k===50){const WH=",""" if(k===51){const ST='#dccfb2',PB='#c9d8de',BU='#2f5fae',Y=3.9;F(g,l/2,l,0,Y,0,ST,STONE,l/1.9,Y/1.9);F(g,l/2,l,Y,HB,0,PB,SLAT,l/.9,(HB-Y)/.9);Bx(l/2,l+.1,.16,Y-.08,Y+.1,'#b9ad92',PLAST);Bx(l/2,l+.16,.22,HB-.18,HB+.2,BU,PLAST);if(l<4)return;
+  const S_=n[1]>.7,N=Math.round(l/4.6),c=l/N;if(!S_){for(let i=0;i<N;i++){win((i+.5)*c,c-1.1,HB-2.5,HB-1,i,'#4d5a63');if(hi)Bx((i+1)*c,.22,.14,Y,HB-.2,'#a9bcc4',PLAST)}return}
+  for(let i=0;i<7;i++){const u=l*.70+i*1.55-3,V=q=>{const p=at(u+Math.cos(q)*.55,.03);return[p[0],HB-3.15+Math.sin(q)*.3,p[1]]},o=at(u,.03);for(let j=0;j<12;j++){const a=j*Math.PI/6,b=a+Math.PI/6;g.tri([o[0],HB-3.15,o[1]],V(a),V(b),'#5d7f92',WHITE,[0,0],[1,0],[0,1]);g.tri([o[0],HB-3.15,o[1]],V(b),V(a),'#5d7f92',WHITE,[0,0],[1,0],[0,1])}}
+  const A=l*.43;Bx(A/2,A,5.6,-2.2,3.35,ST,STONE,1.9);Bx(A/2,A+.16,5.76,3.35,3.6,'#b9ad92',PLAST);const e0=A+3.6,W2=l-e0;Bx(e0+W2/2,W2,10.2,-2.2,3.75,ST,STONE,1.9);Bx(e0+W2/2,W2+.16,10.36,3.75,4.0,'#b9ad92',PLAST);
+  for(let i=0;i<3;i++){F(g,2.4+i*4,2.3,1.1,2.4,5.63,'#f0efe9',WHITE);F(gl,2.4+i*4,2.1,1.2,2.3,5.65,GC[i%3],lit())}for(let i=0;i<4;i++){F(g,e0+2+i*(W2-3)/3.2,1.9,1.3,2.5,10.23,'#f0efe9',WHITE);F(gl,e0+2+i*(W2-3)/3.2,1.7,1.4,2.4,10.25,GC[i%3],lit())}
+  Bx(A+1.8,3.6,3.4,2.9,3.15,BU,PLAST);Bx(A+1.8,3.6,3.6,-2.2,.06,'#c9b79a',PLAST);F(g,A+1.8,3.2,0,2.8,1.2,BU,PLAST);F(gl,A+1.8,2.6,.15,2.5,1.24,GC[1],.85);for(const d of[-1.6,1.6])Bx(A+1.8+d,.16,.16,0,2.95,BU,PLAST,1,3.2);if(hi)for(let i=0;i<5;i++)Bx(A+1.8-1.2+i*.6,.05,.04,.1,2.5,BU,WHITE,1,1.26);return}
+ if(k===50){const WH=""")
