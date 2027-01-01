@@ -6,15 +6,15 @@ with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-sandbox'])
     g=b.new_context(viewport=dict(width=500,height=400)).new_page(); g.on('pageerror',lambda e:print('PE',str(e)[:300]))
     g.route('**/*',shot5.route); g.add_init_script('window.__hold=1'); g.goto('http://t.test/'); g.wait_for_selector('#go:not([hidden])',timeout=120000)
-    r=g.evaluate("""async()=>{const T=__t;for(let i=0;i<300&&!(T.T3[2]);i++)await new Promise(r=>setTimeout(r,100));const THREE=await import('./three.module.min.js');
-    const ren=T.ren,c=512,K=[0,2,3,4,8],rt=new THREE.WebGLRenderTarget(c,c,{samples:4}),s=new THREE.Scene,o=new THREE.OrthographicCamera(-1,1,1,-1,.1,90);s.add(new THREE.HemisphereLight(0xffffff,0xb4b4a8,15.6));const d=new THREE.DirectionalLight(0xffffff,5);d.position.set(1,3,2);s.add(d);
+    r=g.evaluate("""async()=>{const T=__t;for(let i=0;i<300&&!(T.T3[2]);i++)await new Promise(r=>setTimeout(r,100));T.setTime(12);Object.assign(T.WT_,{rain:0,cloud:0});T.draw();const THREE=await import('./three.module.min.js');
+    const ren=T.ren,c=512,K=[0,1,2,3,4,5,6,7,8],rt=new THREE.WebGLRenderTarget(c,c,{samples:4}),s=new THREE.Scene,o=new THREE.OrthographicCamera(-1,1,1,-1,.1,90);s.add(new THREE.HemisphereLight(0xffffff,0xb4b4a8,15.6));const d=new THREE.DirectionalLight(0xffffff,5);d.position.set(1,3,2);s.add(d);
     const tm=ren.toneMapping;ren.toneMapping=THREE.NoToneMapping;ren.setClearColor(0,0);ren.shadowMap.autoUpdate=false;const out=[];
     for(const k of K){const P=T.pool[T.T3[k][0]],M=P.map((m,i)=>new THREE.Mesh(m.geometry,new THREE.MeshStandardMaterial({map:m.material.map,color:i?m.material.color:m.material.color.clone().multiply(new THREE.Color(.62,.72,.62)),vertexColors:true,alphaTest:i?0:.3,side:THREE.DoubleSide,roughness:1})));s.add(...M);
      for(let v=0;v<4;v++){const e=v*Math.PI/6,w=T.WID[k]/2,h=T.HGT[k],hh=(h*Math.cos(e)+T.WID[k]*Math.sin(e))/2;Object.assign(o,{left:-w,right:w,top:hh,bottom:-hh});o.up.set(0,v===3?0:1,v===3?-1:0);o.position.set(0,h/2+Math.sin(e)*40,Math.cos(e)*40);o.lookAt(0,h/2,0);o.updateProjectionMatrix();ren.setRenderTarget(rt);ren.clear();ren.render(s,o);const b=new Uint8Array(c*c*4);ren.readRenderTargetPixels(rt,0,0,c,c,b);let q='';for(let i=0;i<b.length;i+=8192)q+=String.fromCharCode(...b.subarray(i,i+8192));out.push(btoa(q))}s.remove(...M)}
     ren.setRenderTarget(null);ren.toneMapping=tm;return out}""")
     b.close()
 from scipy.ndimage import distance_transform_edt
-A=np.zeros((2048,1280,3),np.uint8);old=None
+A=np.zeros((2048,2304,3),np.uint8);old=None
 for n,q in enumerate(r):
     a=np.frombuffer(base64.b64decode(q),np.uint8).reshape(512,512,4).astype(np.float32);k,v=divmod(n,4)
     al=a[...,3:]/255;pm=a[...,:3]  # premultiplied by coverage after the resolve
