@@ -1,4 +1,4 @@
-# the version of the tour: android:versionName="11.7"
+# the version of the tour: android:versionName="11.8"
 cd /home/claude/gt; set -e
 python3 - <<'P'
 import re,json,hashlib,shutil,os
